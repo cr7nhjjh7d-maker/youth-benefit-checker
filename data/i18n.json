@@ -149,7 +149,8 @@
       "total_row_start": "{n}개월 차부터",
       "total_row_forgone": "겹친 기간 {m} 미지급",
       "total_plan_label": "계획 전체(추정)",
-      "dd_closed_short": "마감"
+      "dd_closed_short": "마감",
+      "total_wait_hint": "⏳ 12개월 뒤에 들어오는 금액은 아래 '계획 전체'에 함께 있어요"
     }
   },
   "en": {
@@ -302,7 +303,8 @@
       "total_row_start": "from month {n}",
       "total_row_forgone": "{m} not paid while overlapping",
       "total_plan_label": "whole plan (estimate)",
-      "dd_closed_short": "Closed"
+      "dd_closed_short": "Closed",
+      "total_wait_hint": "⏳ Amounts that arrive after 12 months are in the whole-plan figure below"
     },
     "phrases": {
       "지금 중복": "Overlapping now",
@@ -952,7 +954,8 @@
       "total_row_start": "{n}か月目から",
       "total_row_forgone": "重複期間 {m} 不支給",
       "total_plan_label": "計画全体（推計）",
-      "dd_closed_short": "終了"
+      "dd_closed_short": "終了",
+      "total_wait_hint": "⏳ 12か月より後に受け取る分は下の「計画全体」に含まれます"
     },
     "phrases": {
       "지금 중복": "現在重複",
@@ -1602,7 +1605,8 @@
       "total_row_start": "从第{n}个月起",
       "total_row_forgone": "重叠期间 {m} 未发放",
       "total_plan_label": "整个计划（估算）",
-      "dd_closed_short": "已结束"
+      "dd_closed_short": "已结束",
+      "total_wait_hint": "⏳ 12个月之后领取的部分已计入下方“整个计划”"
     },
     "phrases": {
       "지금 중복": "目前重复",
