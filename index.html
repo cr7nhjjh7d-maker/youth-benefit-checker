@@ -2296,14 +2296,28 @@ a{color:var(--blue)}
     ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
     zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
   };
-  function pickLang() {
-    var l = '';
-    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
-    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e2) {} }
+  function normLang(l) {
+    l = String(l || '').toLowerCase().replace(/^"|"$/g, '');
     if (l.indexOf('zh') === 0) return 'zh';
     if (l.indexOf('ja') === 0) return 'ja';
     if (l.indexOf('en') === 0) return 'en';
-    return 'ko';
+    return '';
+  }
+  function pickLang() {
+    var l = '';
+    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
+    var got = normLang(l);
+    if (got) return got;
+    /* 앱이 html lang 을 바꾸기 전(logical: 첫 로드)에는 저장된 언어 설정을 참고한다 */
+    try {
+      var keys = ['bg.lang', 'ybc.lang', 'tf27.lang', 'hp.lang', 'eq.lang'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = window.localStorage.getItem(keys[i]);
+        if (v && v !== 'ko' && v !== '"ko"') { var g2 = normLang(v); if (g2) return g2; }
+      }
+    } catch (e2) {}
+    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e3) {} }
+    return normLang(l) || 'ko';
   }
   var LANG = pickLang();
   function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
@@ -2395,11 +2409,35 @@ a{color:var(--blue)}
       var host = document.body;
       if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
       if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
+      chipKind = kind;
+      refreshChipText();
+    });
+  }
+  var chipKind = '';
+  function refreshChipText() {
+    safe(function () {
+      if (!chipEl) return;
+      var nl = pickLang();
+      if (nl !== LANG) { LANG = nl; }
+      var tx = chipEl.querySelector ? chipEl.querySelector('.pwa-tx') : null;
+      if (tx) tx.textContent = chipKind === 'install' ? S('install') : chipKind === 'ios' ? S('ios') : S('inapp');
+      var go = chipEl.querySelector ? chipEl.querySelector('.pwa-go') : null;
+      if (go) go.textContent = chipKind === 'install' ? S('install') : S('copy');
+      var x = chipEl.querySelector ? chipEl.querySelector('.pwa-x') : null;
+      if (x) x.setAttribute('aria-label', S('close'));
+    });
+  }
+  function watchLang() {
+    safe(function () {
+      if (typeof MutationObserver !== 'function' || !document.documentElement) return;
+      var mo = new MutationObserver(function () { refreshChipText(); });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     });
   }
 
   function init() {
     safe(registerSW);
+    watchLang();
     if (!document || !document.body) return;
     if (isStandalone()) return;
     if (store(dismissKey()) === '1') return;
