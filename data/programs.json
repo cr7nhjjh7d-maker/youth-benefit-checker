@@ -24,7 +24,8 @@
         "name": "자산형성지원 콜센터(청년내일저축계좌)",
         "tel": "1522-3690"
       }
-    ]
+    ],
+    "total_note": "합산은 공개된 최대 금액을 기준으로 한 추정치입니다. 실제 수령액은 소득·재산·선발 결과·참여 기간에 따라 달라지므로 공식 신청 전 확인이 필요합니다."
   },
   "programs": [
     {
@@ -59,7 +60,18 @@
           "url": "https://www.moel.go.kr/local/seoul/news/notice/noticeView.do?bbs_seq=20261200105"
         }
       ],
-      "step_tip": "참여 신청 → 수급자격 심사(약 1개월) → 전담 상담사와 취업활동계획(IAP) 수립. 내일배움카드 훈련은 IAP 수립 뒤에 시작해야 자부담이 경감됩니다."
+      "step_tip": "참여 신청 → 수급자격 심사(약 1개월) → 전담 상담사와 취업활동계획(IAP) 수립. 내일배움카드 훈련은 IAP 수립 뒤에 시작해야 자부담이 경감됩니다.",
+      "apply": {
+        "type": "always",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 650000,
+        "months": 6,
+        "lump": 1500000,
+        "lump_at": "end",
+        "duration": 6
+      }
     },
     {
       "id": "nep2",
@@ -88,7 +100,18 @@
           "url": "https://1350.moel.go.kr/rtmview.do?id=1000315588"
         }
       ],
-      "step_tip": "Ⅰ유형 신청 → 탈락하면 Ⅱ유형 전환을 상담하세요. Ⅱ유형은 참여수당이 1회성이라 Ⅰ유형과 금액 차이가 큽니다."
+      "step_tip": "Ⅰ유형 신청 → 탈락하면 Ⅱ유형 전환을 상담하세요. Ⅱ유형은 참여수당이 1회성이라 Ⅰ유형과 금액 차이가 큽니다.",
+      "apply": {
+        "type": "always",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 0,
+        "months": 0,
+        "lump": 350000,
+        "lump_at": "end",
+        "duration": 6
+      }
     },
     {
       "id": "card",
@@ -117,7 +140,18 @@
           "url": "https://1350.moel.go.kr/rtmview.do?id=1000315588"
         }
       ],
-      "step_tip": "국취(또는 청년 첫취업지원제도) 참여 확정·IAP 수립 뒤에 과정을 결제·시작하세요. 먼저 시작하면 자부담 경감은 소급되지 않습니다."
+      "step_tip": "국취(또는 청년 첫취업지원제도) 참여 확정·IAP 수립 뒤에 과정을 결제·시작하세요. 먼저 시작하면 자부담 경감은 소급되지 않습니다.",
+      "apply": {
+        "type": "always",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 116000,
+        "months": 6,
+        "lump": 0,
+        "credit": 3000000,
+        "duration": 6
+      }
     },
     {
       "id": "unemp",
@@ -146,7 +180,18 @@
           "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564"
         }
       ],
-      "step_tip": "이직일 다음 날부터 12개월 안에 소정급여일수를 모두 받아야 하므로 가장 먼저 수급자격을 확인하세요."
+      "step_tip": "이직일 다음 날부터 12개월 안에 소정급여일수를 모두 받아야 하므로 가장 먼저 수급자격을 확인하세요.",
+      "apply": {
+        "type": "always",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 2054400,
+        "months": 4,
+        "lump": 0,
+        "duration": 4,
+        "conservative": true
+      }
     },
     {
       "id": "pubwork",
@@ -169,7 +214,17 @@
       "source_name": "고용24 국민취업지원제도 참여 제한 (재정지원 일자리사업 참여자)",
       "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do",
       "extra_sources": [],
-      "step_tip": "참여 중·종료 후 6개월은 국취 Ⅰ유형 신청이 막힙니다. 국취를 우선하려면 공공근로를 미루거나 포기하세요."
+      "step_tip": "참여 중·종료 후 6개월은 국취 Ⅰ유형 신청이 막힙니다. 국취를 우선하려면 공공근로를 미루거나 포기하세요.",
+      "apply": {
+        "type": "local",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "months": 0,
+        "lump": 0,
+        "duration": 5,
+        "variable": true
+      }
     },
     {
       "id": "savings",
@@ -198,7 +253,27 @@
           "url": "https://hope.welfareinfo.or.kr/bsns/dplctBsns.do"
         }
       ],
-      "step_tip": "신청·선정 뒤 하나은행에서 계좌 개설. 3년 근로 유지·자립역량교육 10시간·자금활용계획서가 만기 지급 요건입니다."
+      "step_tip": "신청·선정 뒤 하나은행에서 계좌 개설. 3년 근로 유지·자립역량교육 10시간·자금활용계획서가 만기 지급 요건입니다.",
+      "apply": {
+        "type": "window",
+        "start": "2026-05-04",
+        "end": "2026-05-20",
+        "round": 1,
+        "next": {
+          "start": "2027-05-01",
+          "estimated": true
+        },
+        "source_name": "보건복지부 2026년 청년내일저축계좌 신규 모집 보도자료(2026-05-03)",
+        "source_url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156759644",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 300000,
+        "months": 36,
+        "lump": 0,
+        "duration": 36,
+        "self_monthly": 100000
+      }
     },
     {
       "id": "leap",
@@ -226,7 +301,21 @@
           "url": "https://www.fsc.go.kr/no010101/87106"
         }
       ],
-      "step_tip": "이미 도약계좌를 갖고 있다면 미래적금 신청·계좌개설을 먼저 마친 뒤 '청년미래적금 가입 목적의 특별중도해지'를 신청하세요. 먼저 해지하면 기여금·비과세를 잃습니다."
+      "step_tip": "이미 도약계좌를 갖고 있다면 미래적금 신청·계좌개설을 먼저 마친 뒤 '청년미래적금 가입 목적의 특별중도해지'를 신청하세요. 먼저 해지하면 기여금·비과세를 잃습니다.",
+      "apply": {
+        "type": "ended",
+        "end": "2025-12-31",
+        "source_name": "서민금융진흥원 청년도약계좌 안내(운영 종료 상품)",
+        "source_url": "https://fill4young.kinfa.or.kr/",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 33000,
+        "months": 60,
+        "lump": 0,
+        "duration": 60,
+        "self_monthly": 700000
+      }
     },
     {
       "id": "future",
@@ -254,7 +343,27 @@
           "url": "https://fill4young.kinfa.or.kr/yfs/main"
         }
       ],
-      "step_tip": "갈아타기는 ① 미래적금 가입 신청·승인 → ② 미래적금 계좌 개설 → ③ 청년도약계좌 특별중도해지 순서. 도약계좌를 먼저 해지하면 갈아타기 불가."
+      "step_tip": "갈아타기는 ① 미래적금 가입 신청·승인 → ② 미래적금 계좌 개설 → ③ 청년도약계좌 특별중도해지 순서. 도약계좌를 먼저 해지하면 갈아타기 불가.",
+      "apply": {
+        "type": "window",
+        "start": "2026-10-07",
+        "end": "2026-10-16",
+        "round": 2,
+        "next": {
+          "start": null,
+          "estimated": true
+        },
+        "source_name": "금융위원회 청년미래적금 출시·가입신청 안내(2026-06-22)",
+        "source_url": "https://www.fsc.go.kr/no010101/87158",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 60000,
+        "months": 36,
+        "lump": 0,
+        "duration": 36,
+        "self_monthly": 500000
+      }
     },
     {
       "id": "rent",
@@ -284,7 +393,26 @@
           "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&page=1&seqNo=21496"
         }
       ],
-      "step_tip": "복지로 또는 주소지 행정복지센터에 본인 신청. 임대차계약서·월세 이체 내역을 미리 모아 두세요."
+      "step_tip": "복지로 또는 주소지 행정복지센터에 본인 신청. 임대차계약서·월세 이체 내역을 미리 모아 두세요.",
+      "apply": {
+        "type": "window",
+        "start": "2026-03-30",
+        "end": "2026-05-29",
+        "round": 1,
+        "next": {
+          "start": "2027-03-01",
+          "estimated": true
+        },
+        "source_name": "한국장학재단 2027년 주거안정장학금 통합·확대 안내(2026-11-17)",
+        "source_url": "https://www.kosaf.go.kr/ko/notice.do?ctgrId1=0000000002&ctgrId2=0000000022&mode=view&page=1&searchStr=&searchType=&seqNo=21496",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 200000,
+        "months": 24,
+        "lump": 0,
+        "duration": 24
+      }
     },
     {
       "id": "jobleap",
@@ -313,7 +441,18 @@
           "url": "https://1350.moel.go.kr/rtmview.do?id=1000296065"
         }
       ],
-      "step_tip": "취업한 회사가 참여 신청을 했는지, 채용일부터 3개월 안에 신청했는지 인사담당자에게 확인하세요."
+      "step_tip": "취업한 회사가 참여 신청을 했는지, 채용일부터 3개월 안에 신청했는지 인사담당자에게 확인하세요.",
+      "apply": {
+        "type": "always",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 600000,
+        "months": 12,
+        "lump": 0,
+        "duration": 12,
+        "employer": true
+      }
     },
     {
       "id": "firstjob",
@@ -343,7 +482,20 @@
           "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977467"
         }
       ],
-      "step_tip": "세부 공고가 나오면 고용24에서 신청. 지금 급하면 현행 국민취업지원제도로 먼저 상담·신청할 수 있습니다."
+      "step_tip": "세부 공고가 나오면 고용24에서 신청. 지금 급하면 현행 국민취업지원제도로 먼저 상담·신청할 수 있습니다.",
+      "apply": {
+        "type": "pending",
+        "source_name": "고용노동부 〔2027 국민예산〕 청년첫취업지원제도 카드뉴스(2026-12-15)",
+        "source_url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200685",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 650000,
+        "months": 6,
+        "lump": 250000,
+        "lump_at": "start",
+        "duration": 6
+      }
     },
     {
       "id": "challenge",
@@ -372,7 +524,18 @@
           "url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2732689&mode=2&ofiClsCd=350101"
         }
       ],
-      "step_tip": "고용24 신청 → 운영기관 기초상담·문답표 → 과정 배정. 사업 신청일 기준 '최근 6개월' 이력을 봅니다."
+      "step_tip": "고용24 신청 → 운영기관 기초상담·문답표 → 과정 배정. 사업 신청일 기준 '최근 6개월' 이력을 봅니다.",
+      "apply": {
+        "type": "live",
+        "verified_date": "2026-12-16"
+      },
+      "cash": {
+        "monthly": 0,
+        "months": 0,
+        "lump": 3500000,
+        "lump_at": "end",
+        "duration": 6
+      }
     }
   ],
   "relations": [
