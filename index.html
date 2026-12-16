@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none';">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="2027 청년 지원금 제도의 중복·탈락 함정과 손해 안 보는 신청 순서를 3초 만에 확인하는 무료 참고 도구. 개인정보 입력 없음.">
+<title>2027 청년 지원금 순서·중복 체커</title>
+<style>/* 2027 청년 지원금 순서·중복 체커 — 환승 노선도(transfer map) 컨셉 */
+:root{
+  --bg:#F3EEE2;
+  --bg2:#E9E1CF;
+  --surface:#FFFDF7;
+  --surface2:#F8F3E7;
+  --ink:#191A1F;
+  --ink2:#43454F;
+  --muted:#6E7079;
+  --line:#D9D0BB;
+  --line2:#ECE5D4;
+  --red:#C9342B; --red-bg:#FBE7E3; --red-line:#F0B4AC;
+  --amber:#9A5A00; --amber-bg:#FCEFD2; --amber-line:#EBCB86;
+  --green:#0B7445; --green-bg:#E0F2E7; --green-line:#A6D9BD;
+  --blue:#2A50C4; --blue-bg:#E7EDFC;
+  --shadow:0 1px 0 rgba(25,26,31,.04), 0 14px 34px -22px rgba(25,26,31,.35);
+  --r:18px; --r-s:12px;
+  --font-read:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-disp:'Black Han Sans', 'Pretendard', sans-serif;
+  --font-num:'Barlow Condensed', 'Pretendard', sans-serif;
+  --max:560px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111216; --bg2:#17191E; --surface:#1B1D24; --surface2:#22252E;
+    --ink:#F4F1E8; --ink2:#C8C7C1; --muted:#9A9EAB; --line:#2E323D; --line2:#262A33;
+    --red:#FF8278; --red-bg:#3A1F1D; --red-line:#6A3330;
+    --amber:#FFC46B; --amber-bg:#382A12; --amber-line:#5E461C;
+    --green:#56DB96; --green-bg:#153121; --green-line:#28573C;
+    --blue:#93B0FF; --blue-bg:#1C2745;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 16px 36px -24px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-read); font-size:15px; line-height:1.55;
+  word-break:keep-all; overflow-wrap:anywhere;
+  background-image:radial-gradient(900px 420px at 85% -80px, var(--bg2), transparent 70%);
+  min-height:100vh;
+}
+button{font:inherit; color:inherit; cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 16px 0}
+.app{max-width:var(--max); margin:0 auto; padding:18px 16px 0}
+
+/* ── 헤더 ── */
+.topbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 8px; margin-bottom:14px}
+.lang-switch{display:inline-flex; align-items:center; gap:2px; padding:2px; border:1px solid var(--line); border-radius:999px; background:var(--surface); flex:0 0 auto}
+.lang-switch button{border:0; background:transparent; padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap}
+.lang-switch button[aria-pressed="true"]{background:var(--ink); color:var(--surface)}
+.hero-badges{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.ai-wrap{margin:12px 0 0}
+.btn-ai{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:52px; padding:12px 14px; border-radius:15px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font-size:14.5px; font-weight:800; text-align:center; text-decoration:none; box-shadow:var(--shadow); line-height:1.35}
+.btn-ai:active{transform:scale(.985)}
+.ai-note{margin:6px 2px 0; font-size:11.5px; color:var(--muted)}
+.prompt-box{margin:8px 0 0; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface2); font-family:var(--font-read); font-size:12px; line-height:1.55; white-space:pre-wrap; word-break:break-word; user-select:all; -webkit-user-select:all; max-height:280px; overflow:auto}
+.kicker{display:inline-flex; align-items:center; gap:6px; min-width:0; font-size:12px; font-weight:700; letter-spacing:.02em; color:var(--muted)}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink2);white-space:nowrap}
+.hero-head{margin-bottom:16px}
+body.in-result .hero-head{display:none}
+body.in-result .topbar{margin-bottom:6px}
+.hero-head h1{
+  font-family:var(--font-disp); font-weight:400; font-size:clamp(34px, 10.2vw, 44px);
+  line-height:1.02; letter-spacing:-.01em; margin:6px 0 8px;
+}
+.hero-head h1 .yr{display:inline-block; font-family:var(--font-num); font-size:.52em; letter-spacing:.02em; vertical-align:middle; padding:2px 8px 1px; margin-right:6px; border-radius:8px; background:var(--ink); color:var(--surface); transform:translateY(-4px)}
+.hero-head h1 .mark{background:linear-gradient(transparent 58%, var(--amber-line) 58%, var(--amber-line) 94%, transparent 94%); padding:0 1px}
+.hero-head p.lead{margin:0 0 10px; color:var(--ink2); font-size:14.5px}
+.hero-head p.lead b{color:var(--ink)}
+.privacy{display:inline-flex;align-items:center;gap:6px; font-size:12px; font-weight:700; color:var(--green); background:var(--green-bg); border:1px solid var(--green-line); padding:5px 10px; border-radius:999px}
+
+/* ── 카드·섹션 ── */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.sec{margin:18px 0 0}
+.sec-head{display:flex; align-items:center; gap:8px; margin:0 2px 10px}
+.sec-head .ic{display:grid; place-items:center; width:30px; height:30px; border-radius:10px; font-size:16px; background:var(--surface); border:1px solid var(--line)}
+.sec-head h2{font-size:17.5px; margin:0; letter-spacing:-.01em}
+.sec-head .cnt{margin-left:auto; font-size:12px; font-weight:700; color:var(--muted)}
+.sec-sub{margin:-4px 2px 10px; font-size:12.5px; color:var(--muted)}
+
+/* ── 제도 고르기 ── */
+.pick-card{padding:14px 14px 12px; margin-bottom:12px}
+.pick-top{display:flex; align-items:baseline; gap:8px; margin-bottom:2px}
+.pick-top .num{font-family:var(--font-num); font-size:24px; line-height:1; color:var(--amber)}
+.pick-top h2{font-size:16.5px; margin:0}
+.pick-top .counter{margin-left:auto; font-size:12px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--surface2); border:1px solid var(--line); color:var(--ink2)}
+.pick-hint{margin:0 0 10px; font-size:12.5px; color:var(--muted)}
+.chips{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+.chip{
+  position:relative; display:flex; align-items:center; gap:8px; text-align:left;
+  padding:9px 9px; min-height:52px; border-radius:14px;
+  border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+  transition:transform .08s ease, background .12s ease, border-color .12s ease;
+}
+.chip:active{transform:scale(.97)}
+.chips.fut .chip{border-style:dashed}
+.chip .em{font-size:19px; line-height:1; flex:0 0 auto}
+.chip .tx{display:flex; flex-direction:column; min-width:0; gap:1px}
+.chip .nm{font-size:13px; font-weight:800; line-height:1.2; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chip .sb{font-size:10.5px; color:var(--muted); line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chip .sb.st-planned{color:var(--amber)}
+.chip .sb.st-closed{color:var(--red)}
+.chip .ck{position:absolute; top:5px; right:6px; font-size:11px; font-weight:900; display:none}
+.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); border-style:solid; color:var(--surface)}
+.chip[aria-pressed="true"] .sb{color:rgba(255,253,247,.62)}
+.chip[aria-pressed="true"] .ck{display:block}
+.chip[aria-pressed="true"] .sb.st-planned{color:var(--amber-line)}
+.chip[disabled]{opacity:.34; cursor:not-allowed}
+.preset-wrap{margin:2px 0 12px}
+.preset-title{font-size:12px; font-weight:800; color:var(--muted); margin:0 2px 6px}
+.presets{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.presets::-webkit-scrollbar{display:none}
+.preset{flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:8px 12px; border-radius:12px; border:1px solid var(--line); background:var(--surface); box-shadow:var(--shadow)}
+.preset b{font-size:12.5px; white-space:nowrap}
+.preset span{font-size:10.5px; color:var(--muted); font-weight:700; white-space:nowrap}
+.preset:active{transform:scale(.97)}
+
+.cta-bar{position:sticky; bottom:0; z-index:20; padding:12px 0 calc(10px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 62%, rgba(243,238,226,0)); }
+@media (prefers-color-scheme: dark){ .cta-bar{background:linear-gradient(to top, var(--bg) 62%, rgba(17,18,22,0));} }
+.btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:54px; padding:14px 16px; border-radius:16px; border:0; font-size:16px; font-weight:800; letter-spacing:-.01em; background:var(--ink); color:var(--surface); box-shadow:var(--shadow); transition:transform .08s ease, opacity .12s}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.4; box-shadow:none}
+.btn.ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line); box-shadow:none}
+.btn .cnt{display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:999px; font-family:var(--font-num); font-size:15px; background:var(--amber-line); color:var(--ink)}
+
+/* ── 결과: 3초 판정 ── */
+.result-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.back{border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:800}
+.verdict{position:relative; overflow:hidden; padding:16px 16px 14px; border-radius:22px; border:1.5px solid var(--line); background:var(--surface); box-shadow:var(--shadow)}
+.verdict::before{content:''; position:absolute; left:0; top:0; bottom:0; width:7px; background:var(--muted)}
+.verdict.v-danger{border-color:var(--red-line); background:linear-gradient(180deg, var(--red-bg), var(--surface) 72%)}
+.verdict.v-danger::before{background:var(--red)}
+.verdict.v-warn{border-color:var(--amber-line); background:linear-gradient(180deg, var(--amber-bg), var(--surface) 72%)}
+.verdict.v-warn::before{background:var(--amber)}
+.verdict.v-ok{border-color:var(--green-line); background:linear-gradient(180deg, var(--green-bg), var(--surface) 72%)}
+.verdict.v-ok::before{background:var(--green)}
+.v-kicker{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+.v-kicker .sp{width:3px;height:3px;border-radius:50%;background:currentColor}
+.v-head{font-family:var(--font-disp); font-weight:400; font-size:27px; line-height:1.12; letter-spacing:-.01em; margin:6px 0 8px}
+.v-danger .v-head{color:var(--red)}
+.v-warn .v-head{color:var(--amber)}
+.v-ok .v-head{color:var(--green)}
+.v-big{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin:2px 0 6px}
+.v-big strong{font-family:var(--font-num); font-weight:700; font-size:46px; line-height:.95; letter-spacing:-.01em}
+.v-big span{font-size:12.5px; font-weight:700; color:var(--muted)}
+.v-sub{margin:0; font-size:13.5px; color:var(--ink2); font-weight:600}
+.v-fix{margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--surface); border:1px dashed var(--line); font-size:13px; line-height:1.5}
+.v-fix b{display:block; font-size:10.5px; letter-spacing:.06em; color:var(--muted); margin-bottom:2px}
+.stat-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.stat{display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; font-size:12px; font-weight:800; border:1px solid var(--line); background:var(--surface); white-space:nowrap}
+.stat.red{color:var(--red); border-color:var(--red-line); background:var(--red-bg)}
+.stat.amber{color:var(--amber); border-color:var(--amber-line); background:var(--amber-bg)}
+.stat.green{color:var(--green); border-color:var(--green-line); background:var(--green-bg)}
+
+/* ── 결과: 이슈 카드 ── */
+.issue{padding:14px 14px 12px; margin-bottom:10px; border-left:5px solid var(--line)}
+.issue.danger{border-left-color:var(--red)}
+.issue.warn{border-left-color:var(--amber)}
+.issue.info{border-left-color:var(--blue)}
+.issue-top{display:flex; align-items:center; gap:6px; margin-bottom:8px}
+.badge{display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:900; letter-spacing:.01em; border:1px solid transparent}
+.badge.danger{background:var(--red); color:#fff; border-color:var(--red)}
+.badge.warn{background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line)}
+.badge.info{background:var(--blue-bg); color:var(--blue); border-color:transparent}
+.badge.ok{background:var(--green-bg); color:var(--green); border-color:var(--green-line)}
+@media (prefers-color-scheme: dark){ .badge.danger{color:#2a0d0b} }
+.conf{margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap}
+.pair{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-bottom:8px}
+.mini{display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:9px; font-size:12px; font-weight:800; background:var(--surface2); border:1px solid var(--line)}
+.mini.cur{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.mini.cur .st{color:var(--amber-line)}
+.mini .st{font-size:9.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+.pair-x{font-weight:900; color:var(--muted); font-size:13px}
+.issue h3{margin:0 0 5px; font-size:16px; line-height:1.35; letter-spacing:-.01em}
+.why{margin:0 0 9px; font-size:13.2px; color:var(--ink2)}
+.box{padding:9px 11px; border-radius:11px; font-size:12.8px; line-height:1.5; margin-top:7px}
+.box b{display:inline-block; font-size:10.5px; letter-spacing:.05em; padding:1px 6px; border-radius:6px; margin-right:5px; vertical-align:1px}
+.box.penalty{background:var(--red-bg); border:1px solid var(--red-line); color:var(--ink)}
+.box.penalty b{background:var(--red); color:#fff}
+.box.warnbox{background:var(--amber-bg); border:1px solid var(--amber-line)}
+.box.warnbox b{background:var(--amber); color:#fff}
+.box.fix{background:var(--green-bg); border:1px solid var(--green-line)}
+.box.fix b{background:var(--green); color:#fff}
+.box.caveat-box{background:var(--surface2); border:1px solid var(--line); color:var(--ink2)}
+.box.caveat-box b{background:var(--muted); color:var(--surface)}
+.src{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin-top:9px; font-size:11.5px; color:var(--muted)}
+.src a{font-weight:800; text-decoration:none; border-bottom:1px solid currentColor; margin-left:auto; white-space:nowrap}
+.src .date{width:100%; font-size:11px; opacity:.9}
+details.caveat{margin-top:8px; font-size:12px; color:var(--ink2)}
+details.caveat summary{cursor:pointer; font-weight:800; color:var(--muted); font-size:11.5px}
+details.caveat p{margin:6px 0 0; padding:8px 10px; border-radius:10px; background:var(--surface2); border:1px solid var(--line2)}
+.empty{padding:14px; text-align:center; font-size:13px; color:var(--muted); border-radius:var(--r); border:1px dashed var(--line); background:var(--surface2)}
+
+/* ── 결과: 타임라인 ── */
+.tl-card{padding:14px 14px 6px}
+.now-block{display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 12px; border-radius:13px; background:var(--ink); color:var(--surface); margin-bottom:14px}
+.now-block .lbl{font-family:var(--font-num); font-size:15px; letter-spacing:.06em; color:var(--amber-line); margin-right:2px}
+.now-block .now-item{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:800; padding:3px 8px; border-radius:8px; background:rgba(255,253,247,.13)}
+.now-note{width:100%; font-size:11.5px; color:rgba(255,253,247,.66); margin-top:2px}
+.excl{margin:0 0 12px; padding:9px 11px; border-radius:11px; font-size:12.5px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--ink)}
+.excl.transfer{background:var(--blue-bg); border-color:transparent}
+.timeline{list-style:none; margin:0; padding:0}
+.tl-step{position:relative; display:grid; grid-template-columns:36px minmax(0,1fr); gap:10px; padding-bottom:12px}
+.tl-step::before{content:''; position:absolute; left:17px; top:36px; bottom:-2px; width:2px; background:var(--line); border-radius:2px}
+.tl-step:last-child{padding-bottom:4px}
+.tl-step:last-child::before{display:none}
+.tl-node{position:relative; z-index:1; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-family:var(--font-num); font-size:21px; font-weight:700; background:var(--ink); color:var(--surface); border:3px solid var(--surface); box-shadow:0 0 0 1.5px var(--ink)}
+.tl-step.waiting .tl-node{background:var(--amber-bg); color:var(--amber); box-shadow:0 0 0 1.5px var(--amber-line)}
+.tl-body{padding:10px 12px; border-radius:14px; border:1px solid var(--line); background:var(--surface)}
+.tl-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.tl-head .em{font-size:17px}
+.tl-head b{font-size:14.5px; letter-spacing:-.01em}
+.tl-head .full{width:100%; font-size:11px; color:var(--muted); margin-top:-2px}
+.tl-wait{display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:4px 8px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line)}
+.tl-imm{display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:4px 8px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--green-bg); color:var(--green); border:1px solid var(--green-line)}
+.tl-tip{margin:6px 0 0; font-size:12.5px; color:var(--ink2)}
+.tl-foot{margin:12px 2px 0; font-size:11.5px; color:var(--muted)}
+
+/* ── 결과: 근거 카드 ── */
+.evidence{padding:14px; margin-bottom:10px}
+.ev-head{display:flex; align-items:center; gap:9px; margin-bottom:6px}
+.ev-em{display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:var(--surface2); border:1px solid var(--line); font-size:19px; flex:0 0 auto}
+.ev-head h3{margin:0; font-size:15px; line-height:1.3}
+.ev-status{margin:1px 0 0; font-size:11px; font-weight:800; color:var(--muted)}
+.ev-status.st-planned{color:var(--amber)}
+.ev-status.st-closed{color:var(--red)}
+.ev-amount{margin:4px 0 8px; font-size:13.5px; font-weight:800}
+.ev-elig{margin:0 0 4px; padding-left:16px; font-size:12.5px; color:var(--ink2)}
+.ev-elig li{margin-bottom:2px}
+.ev-src{display:flex; flex-direction:column; gap:4px; margin-top:9px; font-size:12px}
+.ev-src a{font-weight:700; text-decoration:none; border-bottom:1px solid rgba(42,80,196,.35); width:fit-content}
+.ev-src .date{font-size:11px; color:var(--muted)}
+
+/* ── 면책·푸터 ── */
+.disclaim{margin:18px 0 0; padding:12px 14px; border-radius:14px; background:var(--surface2); border:1px solid var(--line); font-size:12px; color:var(--ink2); line-height:1.55}
+.disclaim b{display:block; font-size:11px; letter-spacing:.05em; color:var(--muted); margin-bottom:3px}
+.help{margin:8px 0 0; font-size:11.5px; color:var(--muted)}
+.foot{padding:18px 2px 10px; font-size:11px; color:var(--muted); text-align:center}
+.foot a{color:var(--muted)}
+.foot-fb{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.feedback{margin:14px 0 0; text-align:center}
+.btn-feedback{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; max-width:100%; padding:10px 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font-size:13px; font-weight:800; text-align:center; text-decoration:none; box-shadow:var(--shadow); line-height:1.35}
+.btn-feedback:active{transform:scale(.985)}
+.feedback-note{margin:6px 0 0; font-size:11px; color:var(--muted)}
+
+/* ── 토스트 ── */
+.toast{position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px); opacity:0; pointer-events:none; padding:9px 14px; border-radius:999px; background:var(--ink); color:var(--surface); font-size:12.5px; font-weight:800; z-index:60; transition:opacity .18s ease, transform .18s ease; max-width:90vw; text-align:center}
+.toast.on{opacity:1; transform:translate(-50%, 0)}
+
+/* ── 넓은 화면 ── */
+@media (min-width:760px){
+  .app{max-width:880px; padding-top:26px}
+  .hero-head h1{font-size:46px}
+  .pick-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
+  .pick-grid .pick-card{margin-bottom:0}
+  .chips{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .result-cols{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:14px; align-items:start}
+  .result-cols .sec:first-child{margin-top:18px}
+  .result-cols .col-a > .sec:first-child, .result-cols .col-b > .sec:first-child{margin-top:18px}
+  .v-head{font-size:31px}
+  .cta-bar .btn{max-width:420px; margin:0 auto}
+}
+@media (max-width:359px){ .chips{grid-template-columns:1fr} }
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="topbar">
+    <span class="kicker"><span class="dot"></span><span id="kicker"></span></span>
+    <div class="lang-switch" id="lang-switch" role="group" aria-label="Language"></div>
+  </div>
+
+  <header class="hero-head" id="hero-head">
+    <h1 id="hero-title"></h1>
+    <p class="lead" id="hero-lead"></p>
+    <div class="hero-badges">
+      <span class="privacy" id="hero-privacy"></span>
+      <span class="pill" id="hero-verified"></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-pick" class="view" aria-label="제도 고르기"><div id="pick-root"></div></section>
+    <section id="view-result" class="view" aria-label="판정 결과" hidden><div id="result-body"></div></section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>window.YBC_TARGET = 'web';</script>
+<script>window.YBC_DATA = {"meta": {"id": "youth-benefit-checker", "title": "2027 청년 지원금 순서·중복 체커", "version": "2026-12-16", "verified_date": "2026-12-16", "disclaimer": "본 도구는 공개 지침 기반 참고용 시뮬레이터이며, 최종 수급 자격·중복 여부는 관할 고용센터 또는 복지로에서 반드시 확인하세요.", "privacy_note": "이름·연락처·지역·소득 같은 개인정보를 받지 않습니다. 고른 제도 표시는 서버로 보내지 않고 이 기기에만 저장됩니다.", "loss_note": "손해액은 공개된 금액을 기준으로 한 최대치 추정이며, 실제 수급액은 개인 상황에 따라 달라집니다.", "help_numbers": [{"name": "고용노동부 고객상담센터", "tel": "1350"}, {"name": "보건복지부 복지로", "tel": "129"}, {"name": "서민금융진흥원(청년미래적금)", "tel": "1397"}, {"name": "자산형성지원 콜센터(청년내일저축계좌)", "tel": "1522-3690"}]}, "programs": [{"id": "nep1", "name": "국민취업지원제도 Ⅰ유형", "short": "국취 Ⅰ유형", "emoji": "💰", "group": "취업·소득", "status": "open", "status_label": "2027 월 65만 원 반영", "amount": "구직촉진수당 월 65만 원×6개월(최대 390만 원) + 취업성공수당 최대 150만 원", "amount_value": 3900000, "order_rank": 32, "eligibility": ["만 15~69세 (청년특례는 만 15~34세, 병역 이행기간 최대 3년 가산)", "요건심사형: 가구 기준 중위소득 60% 이하 · 재산 4억 원(청년 5억 원) 이하 · 최근 2년 내 100일 또는 800시간 이상 일한 경험", "선발형(청년특례): 가구 기준 중위소득 120% 이하 · 재산 5억 원 이하 · 취업 경험 무관, 예산 범위에서 선발", "본인 월평균 소득이 1인 가구 기준 중위소득 60% 미만"], "caveat": "2027년부터 15~34세 청년 유형은 '청년 첫취업지원제도'로 확대·개편됩니다(고용노동부 공고 제2026-552호). 12월 3일 확정예산 보도자료는 월 65만 원을 청년 첫취업지원제도 항목에만 표기해, 2027년 Ⅰ유형 전체 적용 여부와 예산 규모는 2027년 본 공고·고용24 금액 표기로 다시 확인해야 합니다. 부양가족(18세 이하·70세 이상·중증장애인) 1명당 월 10만 원, 최대 40만 원 가산.", "verified_date": "2026-12-16", "confidence": 0.8, "source_name": "고용24 국민취업지원제도 취업지원신청 소개", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "extra_sources": [{"name": "고용노동부 〔2027 국민예산〕 청년첫취업지원제도 카드뉴스 (2026-12-15)", "url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200685"}, {"name": "고용노동부 공고 제2026-552호 2027년도 국민취업지원제도 민간위탁기관 모집 공고 (2026-12-02)", "url": "https://www.moel.go.kr/local/seoul/news/notice/noticeView.do?bbs_seq=20261200105"}], "step_tip": "참여 신청 → 수급자격 심사(약 1개월) → 전담 상담사와 취업활동계획(IAP) 수립. 내일배움카드 훈련은 IAP 수립 뒤에 시작해야 자부담이 경감됩니다."}, {"id": "nep2", "name": "국민취업지원제도 Ⅱ유형", "short": "국취 Ⅱ유형", "emoji": "🪙", "group": "취업·소득", "status": "open", "status_label": "청년은 소득 무관", "amount": "현금 수당 없음 · 참여수당 15만 원 + 프로그램 수당 3~10만 원 + 참여장려수당 최대 10만 원 (최대 35만 원)", "amount_value": 350000, "order_rank": 34, "eligibility": ["청년(만 15~34세, 병역 가산): 소득·재산·취업경험과 무관하게 참여 가능", "중장년(35~69세): 가구 기준 중위소득 100% 이하, 특정계층은 소득 기준 완화", "매달 구직촉진수당은 없고 상담·훈련·일경험 등 취업지원 서비스는 Ⅰ유형과 동일"], "caveat": "2026년 1월 1일 이후 신청자부터 기존 훈련참여지원수당(월 최대 28만 4천 원)이 폐지되고 참여수당·참여장려수당 구조로 바뀌었습니다(고용노동부 공고 제2025-401호). 2027년 세부 수당·지침은 공고로 다시 확인해야 합니다.", "verified_date": "2026-12-16", "confidence": 0.8, "source_name": "고용24 국민취업지원제도 취업지원신청 소개", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "extra_sources": [{"name": "고용노동부 고객상담센터 1350 — 국민내일배움카드·국민취업지원제도 병행 문의 (2026-01-26)", "url": "https://1350.moel.go.kr/rtmview.do?id=1000315588"}], "step_tip": "Ⅰ유형 신청 → 탈락하면 Ⅱ유형 전환을 상담하세요. Ⅱ유형은 참여수당이 1회성이라 Ⅰ유형과 금액 차이가 큽니다."}, {"id": "card", "name": "국민내일배움카드", "short": "내일배움카드", "emoji": "🎓", "group": "훈련·자격", "status": "open", "status_label": "5년 300만 원 한도", "amount": "훈련비 5년 300만 원(요건 충족 시 최대 500만 원) · 훈련장려금 월 최대 11만 6천 원", "amount_value": 3000000, "order_rank": 60, "eligibility": ["실업자·재직자 등 구직·직무능력 향상이 필요한 사람", "카드 발급과 국민취업지원제도 참여는 별개이며 함께 쓸 수 있음", "자부담률은 과정의 3년 평균 취업률 구간별로 다름: 일반 15~55%, 국취 Ⅰ유형·Ⅱ유형 특정계층 0~20%, Ⅱ유형 청년·중장년 15~50%"], "caveat": "훈련장려금은 총 훈련시간 140시간 이상·단위기간 출석률 80% 이상 과정(일반 실업자)이 대상이고, 원격훈련·외국어·법정직무 과정은 지급되지 않습니다. 국취 Ⅰ유형은 훈련시간과 무관하게 출석률 80% 이상이면 대상이지만 구직촉진수당 수급 기간과 겹치면 미지급됩니다(국민내일배움카드 운영규정 제50조, 고용노동부고시 제2026-39호). 정확한 자부담액은 고용24 과정 화면의 '자비부담액'으로 확인.", "verified_date": "2026-12-16", "confidence": 0.85, "source_name": "국민내일배움카드 운영규정 (고용노동부고시 제2026-39호)", "source_url": "https://law.go.kr/admRulInfoR.do?admRulSeq=2100000279150", "extra_sources": [{"name": "고용노동부 고객상담센터 1350 — 국취 선정·IAP 이전 훈련 시작 시 자부담 소급 불가 (2026-01-26)", "url": "https://1350.moel.go.kr/rtmview.do?id=1000315588"}], "step_tip": "국취(또는 청년 첫취업지원제도) 참여 확정·IAP 수립 뒤에 과정을 결제·시작하세요. 먼저 시작하면 자부담 경감은 소급되지 않습니다."}, {"id": "unemp", "name": "실업급여(구직급여)", "short": "실업급여", "emoji": "🧾", "group": "취업·소득", "status": "open", "status_label": "2027 하한 68,480원", "amount": "이직 전 평균임금의 60% × 소정급여일수 120~270일 (2027년 이직자 1일 하한 68,480원)", "amount_value": null, "order_rank": 10, "eligibility": ["이직 전 18개월 중 고용보험 피보험단위기간 180일 이상", "비자발적 이직 등 수급자격 요건 충족", "재취업활동(실업인정) 이행"], "caveat": "2027년 1월 1일 이후 이직자 하한액은 68,480원(최저임금 10,700원×80%×8시간)으로 확정됐지만, 상한액(현행 68,100원)은 하한액의 103% 연동 시행령 개정 전입니다. 주 6일 지급·보험료율 인상 등 고용보험 제도개편은 2026-12-16 기준 국회·시행령 절차가 끝나지 않았습니다. 자발적 이직 청년 생애 1회 지급은 2027년 예산안에 반영되지 않았습니다.", "verified_date": "2026-12-16", "confidence": 0.85, "source_name": "대한민국 정책브리핑 〔2027년 고용노동부 예산안〕 실업급여 제도개편 (2026-09-30)", "source_url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148972806", "extra_sources": [{"name": "고용노동부 고시 제2026-60호 2027년 적용 최저임금 고시 (국가법령정보센터)", "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564"}], "step_tip": "이직일 다음 날부터 12개월 안에 소정급여일수를 모두 받아야 하므로 가장 먼저 수급자격을 확인하세요."}, {"id": "pubwork", "name": "지자체 공공근로·직접일자리", "short": "공공근로", "emoji": "🧹", "group": "일자리", "status": "open", "status_label": "지자체별 모집", "amount": "지자체별 시급·근로시간에 따라 다름 (사업 공고 확인)", "amount_value": null, "order_rank": 70, "eligibility": ["거주지 시·군·구 공고의 연령·소득·가구 요건", "재정지원 직접일자리사업(재정지원일자리사업 통합정보전산망에서 직접일자리로 분류)"], "caveat": "지자체 공고마다 선발 제외 대상(실업급여 수급자, 국민취업지원제도 참여자 등)과 근로기간이 다릅니다. 신청 전 해당 시·군·구 공고의 '선발 제외 대상'을 반드시 확인하세요.", "verified_date": "2026-12-16", "confidence": 0.85, "source_name": "고용24 국민취업지원제도 참여 제한 (재정지원 일자리사업 참여자)", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "extra_sources": [], "step_tip": "참여 중·종료 후 6개월은 국취 Ⅰ유형 신청이 막힙니다. 국취를 우선하려면 공공근로를 미루거나 포기하세요."}, {"id": "savings", "name": "청년내일저축계좌", "short": "내일저축계좌", "emoji": "🏦", "group": "자산형성", "status": "planned", "status_label": "2027 1분기 공고 예정", "amount": "본인 월 10만 원 + 정부 근로소득장려금 월 30만 원 → 3년 1,440만 원 + 이자", "amount_value": 10800000, "order_rank": 44, "eligibility": ["만 15~39세 (신청 월 기준)", "가구 소득인정액 기준 중위소득 50% 이하", "본인 근로·사업소득 월 10만 원 이상"], "caveat": "2026년부터 중위소득 50% 초과~100% 구간 신규 모집은 중단됐습니다. 2027년 신규 3만 5천 명 규모 예산은 확정됐지만 가입 일정·세부 기준은 2027년 1분기 공고 전입니다. 실업급여·공공근로(인건비 전액 지원 일자리)·근로장학금·육아휴직급여는 근로소득으로 인정되지 않습니다.", "verified_date": "2026-12-16", "confidence": 0.8, "source_name": "자산형성포털(자산e룸터) 사업소개", "source_url": "https://hope.welfareinfo.or.kr/bsns/bsnsIntrcnAcc.do", "extra_sources": [{"name": "자산형성포털 유사사업(중복가능) 목록", "url": "https://hope.welfareinfo.or.kr/bsns/dplctBsns.do"}], "step_tip": "신청·선정 뒤 하나은행에서 계좌 개설. 3년 근로 유지·자립역량교육 10시간·자금활용계획서가 만기 지급 요건입니다."}, {"id": "leap", "name": "청년도약계좌", "short": "청년도약계좌", "emoji": "📈", "group": "자산형성", "status": "closed", "status_label": "신규 가입 종료", "amount": "5년 만기 · 월 최대 70만 원 · 정부기여금 최대 월 3.3만 원 + 이자소득 비과세", "amount_value": null, "order_rank": 46, "eligibility": ["2025년 12월 31일까지 가입한 기존 가입자만 유지·만기 수령 가능", "신규 가입은 종료(비과세 일몰)"], "caveat": "2025년 12월 신규 가입이 끝났습니다. 이미 보유한 경우에만 '만기까지 유지' 또는 '청년미래적금으로 갈아타기'를 선택할 수 있습니다.", "verified_date": "2026-12-16", "confidence": 0.9, "source_name": "서민금융진흥원 청년미래적금 상품 안내 (청년도약계좌 연계가입)", "source_url": "https://fill4young.kinfa.or.kr/yfs/main", "extra_sources": [{"name": "금융위원회 청년도약계좌→청년미래적금 갈아타기 절차 안내 (2026-06-15)", "url": "https://www.fsc.go.kr/no010101/87106"}], "step_tip": "이미 도약계좌를 갖고 있다면 미래적금 신청·계좌개설을 먼저 마친 뒤 '청년미래적금 가입 목적의 특별중도해지'를 신청하세요. 먼저 해지하면 기여금·비과세를 잃습니다."}, {"id": "future", "name": "청년미래적금", "short": "청년미래적금", "emoji": "🌱", "group": "자산형성", "status": "planned", "status_label": "3차 모집 2027 1분기 예정", "amount": "3년 만기 · 월 최대 50만 원 · 정부기여금 일반형 6%·우대형 12% (2027년 우대형 15% 예정) + 비과세", "amount_value": null, "order_rank": 42, "eligibility": ["만 19~34세 (병역 이행기간 최대 6년 가산)", "2026년 기준 일반형은 총급여 7,500만 원 이하 등 → 2027년 3차부터 일반형 소득요건 폐지 예정"], "caveat": "2026년 2차 모집(계좌개설 11월 16~27일)은 마감됐고, 3차 모집은 2027년 1분기 예정입니다. 일반형 소득요건 폐지·우대형 기여금 15%(지방 중소기업 25%)는 예산 확정 사항이지만 조세특례제한법 시행령 개정과 3차 공고를 거쳐야 효력이 생깁니다. 3차 갈아타기 허용 여부도 공고 전입니다.", "verified_date": "2026-12-16", "confidence": 0.85, "source_name": "금융위원회 청년미래적금 2차 가입신청 기간 안내 (2026-10-15)", "source_url": "https://www.fsc.go.kr/no010101/87933", "extra_sources": [{"name": "서민금융진흥원 청년미래적금 상품 안내", "url": "https://fill4young.kinfa.or.kr/yfs/main"}], "step_tip": "갈아타기는 ① 미래적금 가입 신청·승인 → ② 미래적금 계좌 개설 → ③ 청년도약계좌 특별중도해지 순서. 도약계좌를 먼저 해지하면 갈아타기 불가."}, {"id": "rent", "name": "청년월세 지원", "short": "청년월세", "emoji": "🏠", "group": "주거", "status": "planned", "status_label": "2027 예산 확정 · 3월 신청 예정", "amount": "실제 월세 범위에서 월 최대 20만 원 × 24개월 (최대 480만 원, 기초·차상위 48개월)", "amount_value": 4800000, "order_rank": 40, "eligibility": ["만 18~34세 (군 복무 기간만큼 최대 37세)", "부모와 별도 거주하는 무주택 청년", "청년가구 기준 중위소득 100% 이하(1인가구 월 274만 원)·재산 1억 2,200만 원 이하", "원가구 기준 중위소득 140% 이하·재산 4억 7천만 원 이하"], "caveat": "2027년 예산(2,694억 원)은 확정됐지만 세부 자격·재산 기준과 신청 일정은 국토교통부 모집 공고(2027년 3월 예정, 잠정)로 최종 결정됩니다. 국토부·지자체 청년월세를 받는 중에는 신청할 수 없고, 주거급여 수급자는 월세분을 뺀 금액만 받습니다. 2027년부터 대학생 주거안정장학금은 청년월세로 통합됩니다.", "verified_date": "2026-12-16", "confidence": 0.8, "source_name": "대한민국 정책브리핑 2027년 국토교통부 예산안 — 청년월세 지원 확대 (2026-09-16)", "source_url": "https://www.korea.kr/news/policyFocusView.do?newsId=148971987", "extra_sources": [{"name": "한국장학재단 2027년 주거안정장학금 통합·확대 안내 (2026-11-17)", "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&page=1&seqNo=21496"}], "step_tip": "복지로 또는 주소지 행정복지센터에 본인 신청. 임대차계약서·월세 이체 내역을 미리 모아 두세요."}, {"id": "jobleap", "name": "청년일자리도약장려금", "short": "일자리도약장려금", "emoji": "🧑‍💼", "group": "일자리", "status": "open", "status_label": "2027 예산 확정 · 지침 확인", "amount": "사업주 지원 월 60만 원×최대 12개월(최대 720만 원) + 비수도권 청년 근속 인센티브(2026년 최대 720만 원 → 2027년 정부안 최대 1,800만 원)", "amount_value": 7200000, "order_rank": 50, "eligibility": ["만 15~34세 정규직 신규 채용 청년 (병역 이행 시 최고 만 39세)", "5인 이상 우선지원대상기업 등 사업주가 신청", "주 소정근로시간 28시간 이상, 최저임금 이상, 월평균 급여 450만 원 이하 (2026 기준)"], "caveat": "청년이 직접 신청하는 제도가 아니라 사업주가 신청합니다. 2027년 인원(16만 명)·예산(9,810억 원)은 확정됐지만 1명당 지급액·지원 기업 범위·요건은 2027년 사업운영 지침에서 확정됩니다(비수도권 최대 1,800만 원·수도권 480만 원은 정부안).", "verified_date": "2026-12-16", "confidence": 0.8, "source_name": "고용노동부 〔2027 국민예산〕 청년일자리도약장려금 카드뉴스 (2026-12-15)", "source_url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200688", "extra_sources": [{"name": "고용노동부 1350 상담 — 청년일자리도약장려금·국취 취업성공수당 중복 가능 (2025-12-16)", "url": "https://1350.moel.go.kr/rtmview.do?id=1000296065"}], "step_tip": "취업한 회사가 참여 신청을 했는지, 채용일부터 3개월 안에 신청했는지 인사담당자에게 확인하세요."}, {"id": "firstjob", "name": "2027 청년 첫취업지원제도 (K-유스개런티)", "short": "청년 첫취업지원", "emoji": "🚀", "group": "취업·소득", "status": "planned", "status_label": "예산 확정 · 세부 공고 대기", "amount": "구직촉진수당 월 65만 원×6개월(12만 명) + 참여수당 최대 25만 원(4만 명) + 취업지원 서비스 · 예산 3,793억 원", "amount_value": 3900000, "order_rank": 30, "eligibility": ["만 15~34세 (병역 이행기간 가산)", "소득·재산 요건 충족 청년 12만 명: 구직촉진수당 (가구 중위 120% 이하·재산 5억 원 이하, 정부안 기준)", "소득·재산 미달 청년 4만 명: 취업지원 서비스 + 참여수당 최대 25만 원", "취업 경험이 없어도 참여 가능"], "caveat": "2026-12-16 기준 예산만 확정됐고 세부 시행 공고 전입니다. 정확한 대상·소득·재산 기준, 지급 기간, 신청 시작일, 기존 국민취업지원제도와의 관계는 후속 공고와 고용24에서 확인해야 합니다. 2027년부터 기존 국민취업지원제도 Ⅰ·Ⅱ유형의 청년 유형은 이 제도로 확대·개편됩니다.", "verified_date": "2026-12-16", "confidence": 0.7, "source_name": "고용노동부 〔2027 국민예산〕 청년첫취업지원제도 카드뉴스 (2026-12-15)", "source_url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200685", "extra_sources": [{"name": "대한민국 정책브리핑 〔2027 국민예산〕 청년 첫 취업 지원제도 (2026-12-08)", "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977467"}], "step_tip": "세부 공고가 나오면 고용24에서 신청. 지금 급하면 현행 국민취업지원제도로 먼저 상담·신청할 수 있습니다."}, {"id": "challenge", "name": "청년도전지원사업 (2027 청년도전성장지원사업)", "short": "청년도전", "emoji": "🧭", "group": "취업·소득", "status": "planned", "status_label": "2027 통합 개편 예정", "amount": "2026년 기준 단기 50만 원 / 중기 최대 220만 원 / 장기 최대 350만 원 (2027년 지침 확인)", "amount_value": 3500000, "order_rank": 20, "eligibility": ["만 18~34세 (병역 이행 시 최고 만 39세)", "신청일 이전 6개월 이상 취업·교육·직업훈련 이력이 없을 것", "구직단념청년 상담원 문답표 21점 이상(30점 만점)"], "caveat": "2027년부터 청년성장프로젝트와 통합해 '청년도전성장지원사업'으로 운영될 예정입니다(정부안 903억 원·6.7만 명). 참여수당·모집 일정·세부 기준은 2027년 시행 지침 전입니다. 고등학교 졸업(예정) 후 진학하지 않은 경우 등 6개월 요건 예외가 있습니다.", "verified_date": "2026-12-16", "confidence": 0.75, "source_name": "고용24 고용정책 — 청년도전지원사업", "source_url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000319", "extra_sources": [{"name": "법제처 중앙부처 1차 해석 — 청년도전지원사업 참여기준 (고용노동부, 2026-07-13)", "url": "https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=2732689&mode=2&ofiClsCd=350101"}], "step_tip": "고용24 신청 → 운영기관 기초상담·문답표 → 과정 배정. 사업 신청일 기준 '최근 6개월' 이력을 봅니다."}], "relations": [{"id": "unemp__nep1", "a": "unemp", "b": "nep1", "kind": "block", "title": "실업급여 수급 중·종료 후 6개월은 국취 Ⅰ유형 참여 불가", "why": "구직급여를 받고 있거나 마지막으로 받은 날 다음 날부터 6개월이 지나지 않으면 국민취업지원제도 Ⅰ유형(청년특례 포함) 수급자격을 인정하지 않습니다. 반대로 국취 Ⅰ유형에 참여 중이면 실업급여와 중복 지급되지 않아 참여를 정리한 뒤에야 실업급여를 받을 수 있습니다.", "penalty": "구직촉진수당 6개월분(최대 390만 원) 지연·상실 위험", "fix": "실업급여를 먼저 끝까지 받은 뒤 6개월이 지난 다음 국취 Ⅰ유형을 신청하세요. 급하면 실업급여가 끝나는 날 바로 Ⅱ유형(최대 35만 원)으로 전환할 수 있습니다.", "loss_won": 3900000, "loss_label": "구직촉진수당 6개월분(월 65만 원)", "a_blocks_b": 6, "b_blocks_a": 0, "prefer_first": "a", "avoidable": false, "confidence": 0.95, "verified_date": "2026-12-16", "basis": "고용24 국민취업지원제도 참여 제한 · 고용24 FAQ · 구직자취업촉진법 제7조", "source_name": "고용24 — 실업급여 수급 중 국민취업지원제도 참여 가능 여부 FAQ", "source_url": "https://m.work24.go.kr/cm/c/a/0130/selectBbttInfo.do?bbsClCd=VJQMx%2Fa2p6AfqLQqwR8sSQ%3D%3D&ntceStno=31", "caveat": "지자체 공고·개인 소득·재산에 따라 Ⅰ유형 선발 여부가 달라지고, 청년특례는 예산 범위에서 선발됩니다. 2027년 청년 유형은 청년 첫취업지원제도로 개편 예정이라 공고 재확인 필요.", "fix_now": "지금 실업급여를 받는 중이라면 끝까지 받은 뒤 6개월이 지나야 국취 Ⅰ유형을 신청할 수 있습니다. 급하면 실업급여가 끝나는 날 바로 Ⅱ유형(최대 35만 원)으로 전환하세요."}, {"id": "unemp__nep2", "a": "unemp", "b": "nep2", "kind": "block", "title": "실업급여 수급 중엔 국취 Ⅱ유형도 불가 — 끝나면 바로 가능", "why": "Ⅱ유형은 구직급여 수급 중에는 참여할 수 없지만, 구직급여 수급이 끝나면 6개월을 기다리지 않고 바로 참여할 수 있습니다.", "penalty": "참여수당 등 최대 35만 원 지연", "fix": "실업급여 수급을 마치면 곧바로 국취 Ⅱ유형을 신청하세요.", "loss_won": 350000, "loss_label": "Ⅱ유형 참여수당 등 최대 35만 원", "a_blocks_b": 0, "b_blocks_a": 0, "prefer_first": "a", "avoidable": false, "confidence": 0.95, "verified_date": "2026-12-16", "basis": "고용24 국민취업지원제도 참여 제한 · 고용24 FAQ", "source_name": "고용24 — 국민취업지원제도 참여 제한", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "caveat": "Ⅱ유형은 소득 기준이 지자체·특정계층에 따라 달라질 수 있고, 수급 종료 후 즉시 참여 가능 여부는 관할 고용센터 확인이 필요합니다.", "fix_now": "지금 실업급여를 받는 중이라면 수급이 끝나는 날 바로 국취 Ⅱ유형을 신청하세요."}, {"id": "unemp__challenge", "a": "unemp", "b": "challenge", "kind": "block", "title": "실업급여 수급 중·종료 후 6개월은 청년도전지원사업 불가", "why": "구직급여를 받고 있거나 지급이 끝난 날부터 6개월이 지나지 않으면 청년도전지원사업에 참여할 수 없습니다(수급 자격만 있고 실제로 받지 않은 경우는 참여 가능).", "penalty": "청년도전 참여수당(2026년 장기 최대 350만 원) 지연", "fix": "실업급여를 받은 뒤에는 6개월이 지난 시점에 청년도전지원사업을 신청하세요.", "loss_won": 3500000, "loss_label": "청년도전 장기 참여수당 최대 350만 원(2026 기준)", "a_blocks_b": 6, "b_blocks_a": null, "prefer_first": "a", "avoidable": false, "confidence": 0.85, "verified_date": "2026-12-16", "basis": "2026년 청년도전지원사업 참여 제한 대상(지자체 모집 공고) · 고용24 제도안내", "source_name": "인천테크노파크 2025 청년도전지원사업 참여 제한대상 안내(동일 기준)", "source_url": "https://youth.incheon.go.kr/bbs/bbsMsgFileDown.do?bcd=yic_notice&fileno=1&msg_seq=3709", "caveat": "청년도전 참여 제한은 운영기관·지자체 공고에 따라 세부 기준이 다를 수 있으며, 구직급여 수급 자격만 있고 실제 수급하지 않은 경우는 예외입니다.", "fix_now": "지금 실업급여를 받는 중이라면 지급이 끝난 날부터 6개월이 지난 뒤 청년도전지원사업을 신청하세요."}, {"id": "unemp__card", "a": "unemp", "b": "card", "kind": "loss", "title": "실업급여 받는 동안엔 훈련장려금 0원 (훈련 수강은 가능)", "why": "구직급여 수급 중 국민내일배움카드로 훈련을 듣는 것은 가능하고 재취업활동으로 인정될 수 있지만, 훈련장려금은 구직급여 수급 기간과 겹치면 지급되지 않습니다. 수급 만료 뒤 이어지는 기간은 지급될 수 있습니다.", "penalty": "수급 기간과 겹치는 동안 훈련장려금 미지급(월 최대 11만 6천 원)", "fix": "과정 길이와 실업급여 종료일을 견줘 시작일을 정하세요. 고용센터 '훈련 지시'를 받으면 직업능력개발수당(1일 10,320원)과 훈련연장급여를 받을 수 있습니다(요건 충족 시).", "loss_won": 696000, "loss_label": "훈련장려금 월 최대 11만 6천 원×6개월", "lost_side": "b", "a_blocks_b": null, "b_blocks_a": null, "avoidable": true, "confidence": 0.9, "verified_date": "2026-12-16", "basis": "고용노동부 고객상담센터 1350 답변 · 고용24 제도안내 · 국민내일배움카드 운영규정 제50조", "source_name": "고용노동부 1350 — 실업급여 수급 중 내일배움카드 발급·훈련장려금 (2025-12-08)", "source_url": "https://1350.moel.go.kr/rtmview.do?id=1000310765", "caveat": "실업급여 수급 기간·훈련 과정 길이·고용센터 훈련 지시 여부에 따라 달라지며, 직업능력개발수당·훈련연장급여는 요건 충족 시에만 지급됩니다.", "fix_now": "지금 실업급여를 받는 중이라면 그 기간에는 훈련장려금이 지급되지 않습니다. 과정 시작일을 실업급여 종료일과 견줘 정하세요."}, {"id": "pubwork__nep1", "a": "pubwork", "b": "nep1", "kind": "block", "title": "공공근로 참여 중·종료 후 6개월은 국취 Ⅰ유형 참여 불가", "why": "재정지원 일자리사업(공공근로 등 직접일자리)에 참여 중이거나 참여가 끝난 날부터 6개월이 지나지 않으면 국민취업지원제도 Ⅰ유형(청년특례 포함)에 참여할 수 없습니다. 별도의 예외는 없습니다.", "penalty": "구직촉진수당 6개월분(최대 390만 원) 포기·6개월 이상 지연", "fix": "국취 Ⅰ유형을 먼저 신청·참여하고 공공근로는 그 뒤로 미루거나 포기하세요. 공공근로를 먼저 한다면 종료 후 6개월을 기다려야 합니다.", "loss_won": 3900000, "loss_label": "구직촉진수당 6개월분(월 65만 원)", "a_blocks_b": 6, "b_blocks_a": null, "prefer_first": "b", "avoidable": false, "confidence": 0.95, "verified_date": "2026-12-16", "basis": "고용24 국민취업지원제도 참여 제한(재정지원 일자리사업 참여자) · 구직자취업촉진법 시행령 제5조", "source_name": "고용24 국민취업지원제도 취업지원신청 소개 — 참여할 수 없는 대상", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "caveat": "지자체 공공근로 공고의 참여 기간·제외 대상에 따라 달라지며, 개인 소득·재산에 따라 Ⅰ유형 선발 여부가 달라집니다.", "fix_now": "지금 공공근로 중이라면 종료 후 6개월이 지나야 국취 Ⅰ유형 신청이 가능합니다. 국취를 우선하려면 공공근로 참여를 정리한 뒤 국취 Ⅰ유형부터 신청하세요."}, {"id": "pubwork__nep2", "a": "pubwork", "b": "nep2", "kind": "block", "title": "공공근로 참여 중엔 국취 Ⅱ유형 불가 — 끝나면 바로 가능", "why": "Ⅱ유형은 재정지원 일자리사업에 참여 중인 동안에는 참여할 수 없지만, 참여가 끝난 뒤에는 기다리는 기간 없이 바로 참여할 수 있습니다.", "penalty": "참여수당 등 최대 35만 원 지연", "fix": "공공근로가 끝나면 곧바로 국취 Ⅱ유형을 신청하세요.", "loss_won": 350000, "loss_label": "Ⅱ유형 참여수당 등 최대 35만 원", "a_blocks_b": 0, "b_blocks_a": null, "prefer_first": "b", "avoidable": false, "confidence": 0.95, "verified_date": "2026-12-16", "basis": "고용24 국민취업지원제도 참여 제한(Ⅱ유형: 참여 중인 사람, 종료 후 참여 가능)", "source_name": "고용24 국민취업지원제도 취업지원신청 소개 — 참여할 수 없는 대상", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "caveat": "지자체 사업 종류(직접일자리 분류 여부)에 따라 참여 제한 적용이 달라질 수 있어 공고 확인이 필요합니다.", "fix_now": "지금 공공근로 중이라면 참여가 끝나는 날 바로 국취 Ⅱ유형을 신청할 수 있습니다."}, {"id": "pubwork__unemp", "a": "pubwork", "b": "unemp", "kind": "block", "title": "공공근로와 실업급여는 사실상 함께 못 받아요", "why": "공공근로는 보통 주 15시간 이상·몇 달 단위 근로라 고용보험법상 '취업'으로 보아 그날부터 구직급여가 멈추고(일한 날은 소득 신고·해당 일수 공제), 일부 지자체는 실업급여 수급자를 선발 단계에서 제외합니다.", "penalty": "실업급여 중단·일수 공제, 지자체에 따라 참여 신청 자체가 제외될 수 있음", "fix": "실업급여를 먼저 받은 뒤 공공근로를 신청하세요. 지원 전 해당 지자체 공고의 '선발 제외 대상'과 관할 고용센터의 실업인정 기준을 확인하세요.", "loss_won": null, "loss_label": "실업급여 중단·일수 공제(개인별 상이)", "a_blocks_b": 0, "b_blocks_a": 0, "prefer_first": "b", "avoidable": false, "confidence": 0.8, "verified_date": "2026-12-16", "basis": "고용보험법 시행규칙 제92조(취업의 인정기준) · 고용노동부 1350 상담 · 지자체 공공근로 공고", "source_name": "고용노동부 1350 모바일 상담 — 실업급여 수급 중 근로·소득 신고 기준", "source_url": "https://1350.moel.go.kr/rtmview.do?id=1000320790", "caveat": "지자체 공공근로 공고의 선발 제외 대상과 근로시간·기간에 따라 달라지며, 실업인정 기준은 관할 고용센터의 개별 판단입니다.", "fix_now": "지금 공공근로 중이라면 실업급여와 겹치지 않도록 실업인정 담당자에게 근로·소득을 먼저 신고하세요. 실업급여를 우선하려면 공공근로 참여를 정리한 뒤 신청하세요."}, {"id": "pubwork__savings", "a": "pubwork", "b": "savings", "kind": "eligibility", "title": "공공근로 소득은 청년내일저축계좌의 '근로소득'으로 인정되지 않아요", "why": "청년내일저축계좌는 본인 근로·사업소득이 월 10만 원 이상이어야 가입할 수 있습니다. 국가·지자체가 인건비 전액을 직접 지급하는 공공근로 등 일자리 소득은 근로소득에서 제외됩니다.", "penalty": "공공근로만으로는 가입 요건을 못 채워 정부 지원금 3년분(최대 1,080만 원)을 놓침", "fix": "월 10만 원 이상의 근로·사업소득이 있는 상태에서 신청하세요. 공공근로와 병행하려면 다른 근로·사업소득이 인정되는지 주민센터에서 확인하세요.", "loss_won": 10800000, "loss_label": "정부 근로소득장려금 3년분(월 30만 원×36개월)", "breaks": "a", "avoidable": false, "confidence": 0.85, "verified_date": "2026-12-16", "basis": "자산형성포털 청년내일저축계좌 지원대상·제외 소득 안내", "source_name": "자산형성포털(자산e룸터) — 청년내일저축계좌", "source_url": "https://hope.welfareinfo.or.kr/bsns/bsnsIntrcnAcc.do", "caveat": "청년내일저축계좌의 2027년 소득·재산 기준과 근로소득 인정 범위는 1분기 공고에 따라 달라질 수 있습니다.", "fix_now": "지금 공공근로 소득만 있다면 청년내일저축계좌 가입 요건(월 근로·사업소득 10만 원 이상)을 못 채웁니다. 다른 근로·사업소득이 있는 상태에서 신청하거나 주민센터에서 인정 여부를 확인하세요."}, {"id": "unemp__savings", "a": "unemp", "b": "savings", "kind": "eligibility", "title": "실업급여는 청년내일저축계좌의 '근로소득'으로 인정되지 않아요", "why": "청년내일저축계좌는 본인 근로·사업소득이 월 10만 원 이상이어야 가입할 수 있고, 실업급여는 근로소득으로 인정되지 않습니다.", "penalty": "실업급여만 받는 기간에는 가입 요건 미충족 → 정부 지원금 3년분(최대 1,080만 원)을 놓침", "fix": "월 10만 원 이상의 근로·사업소득이 생긴 뒤 신청하세요. 2027년 모집 일정은 1분기 공고 확인.", "loss_won": 10800000, "loss_label": "정부 근로소득장려금 3년분(월 30만 원×36개월)", "breaks": "a", "avoidable": false, "confidence": 0.85, "verified_date": "2026-12-16", "basis": "자산형성포털 청년내일저축계좌 지원대상·제외 소득 안내", "source_name": "자산형성포털(자산e룸터) — 청년내일저축계좌", "source_url": "https://hope.welfareinfo.or.kr/bsns/bsnsIntrcnAcc.do", "caveat": "2027년 청년내일저축계좌의 소득 기준(중위 50% 이하)과 근로소득 인정 범위는 1분기 공고에 따라 달라질 수 있습니다.", "fix_now": "지금 실업급여만 받고 있다면 청년내일저축계좌 가입 요건(월 근로·사업소득 10만 원 이상)을 못 채웁니다. 월 10만 원 이상 근로·사업소득이 생긴 뒤 신청하세요."}, {"id": "nep1__card_order", "a": "nep1", "b": "card", "kind": "order", "title": "내일배움카드 훈련은 국취 Ⅰ유형 확정·IAP 수립 뒤에 시작해야 자부담이 경감돼요", "why": "국민취업지원제도 참여자로 확정돼 전담 상담사와 취업활동계획(IAP)을 세운 뒤 훈련을 시작하면 자부담률이 0~20%로 경감됩니다. IAP 전에 일반 훈련생으로 시작하면 자부담액이 먼저 확정되고, 나중에 IAP를 세워도 이미 낸 자부담은 소급 경감되지 않습니다.", "penalty": "자부담 차액 약 10~18만 원(훈련비 41만 원 예시 기준) 소급 불가", "fix": "① 국취 Ⅰ유형 신청·선정 → ② IAP 수립 → ③ 내일배움카드로 과정 결제·시작 순서로 진행하세요.", "loss_won": 184500, "loss_label": "자부담 차액 예시(훈련비 41만 원·일반 45% → 국취 0~20%)", "must_first": "a", "avoidable": true, "confidence": 0.9, "verified_date": "2026-12-16", "basis": "고용노동부 고객상담센터 1350 답변(2026-01-26) · 국민내일배움카드 운영규정 별표4", "source_name": "고용노동부 1350 — 국민내일배움카드·국민취업지원제도 병행 문의 (2026-01-26)", "source_url": "https://1350.moel.go.kr/rtmview.do?id=1000315588", "caveat": "자부담률은 과정의 3년 평균 취업률 구간·직종에 따라 다르고, 훈련기관에 따라 결제 시점이 다를 수 있어 고용24 과정 화면의 '자비부담액' 확인이 필요합니다.", "fix_now": "이미 훈련을 시작했다면 아쉽지만 자부담 경감은 소급되지 않습니다. 다음 과정부터는 국취 Ⅰ유형 확정 → IAP 수립 → 훈련 시작 순서로 진행하세요."}, {"id": "nep1__card_loss", "a": "nep1", "b": "card", "kind": "loss", "title": "구직촉진수당 받는 기간엔 훈련장려금이 겹쳐 지급되지 않아요", "why": "국민내일배움카드 운영규정 제50조에 따라 구직활동 지원 목적의 수당(국취 Ⅰ유형 구직촉진수당 등)을 받는 기간과 훈련 기간이 겹치면 훈련장려금이 지급되지 않습니다. 구직촉진수당(월 65만 원)이 훈련장려금(월 최대 11만 6천 원)보다 큽니다.", "penalty": "훈련장려금 월 최대 11만 6천 원 미지급(6개월 최대 69만 6천 원)", "fix": "6개월 구직촉진수당 기간이 끝난 뒤 훈련을 시작하면 훈련장려금을 받을 수 있습니다. 또는 구직촉진수당을 택하세요.", "loss_won": 696000, "loss_label": "훈련장려금 월 최대 11만 6천 원×6개월", "lost_side": "b", "avoidable": true, "confidence": 0.85, "verified_date": "2026-12-16", "basis": "국민내일배움카드 운영규정 제50조(고용노동부고시 제2026-39호)", "source_name": "국민내일배움카드 운영규정", "source_url": "https://law.go.kr/admRulInfoR.do?admRulSeq=2100000279150", "caveat": "훈련시간·출석률·과정 종류(원격훈련 등)에 따라 훈련장려금 지급 여부가 달라지며, 개인 소득에 따라 감액될 수 있습니다.", "fix_now": "지금 구직촉진수당을 받는 중이라면 그 기간에는 훈련장려금이 지급되지 않습니다. 6개월 수당 기간이 끝난 뒤 훈련을 시작하거나, 구직촉진수당을 택하세요."}, {"id": "nep2__card_order", "a": "nep2", "b": "card", "kind": "order", "title": "Ⅱ유형도 IAP 수립 뒤에 훈련을 시작해야 자부담이 경감돼요", "why": "국취 Ⅱ유형 참여자로 확정돼 IAP를 세운 뒤 훈련을 시작하면 청년·중장년은 자부담률이 15~50%로, 특정계층은 0~20%로 경감됩니다. 그 전에 일반 훈련생으로 시작하면 소급 경감되지 않습니다.", "penalty": "자부담 차액 약 6~12만 원(훈련비 41만 원 예시 기준) 소급 불가", "fix": "① 국취 Ⅱ유형 참여 확정 → ② IAP 수립 → ③ 내일배움카드 과정 시작 순서로 진행하세요.", "loss_won": 123000, "loss_label": "자부담 차액 예시(훈련비 41만 원 기준)", "must_first": "a", "avoidable": true, "confidence": 0.85, "verified_date": "2026-12-16", "basis": "고용노동부 고객상담센터 1350 답변 · 국민내일배움카드 운영규정 별표4", "source_name": "고용노동부 1350 — 국민내일배움카드·국민취업지원제도 병행 문의 (2026-01-26)", "source_url": "https://1350.moel.go.kr/rtmview.do?id=1000315588", "caveat": "Ⅱ유형 참여 유형(청년·중장년·특정계층)과 과정별 취업률 구간에 따라 자부담률이 달라집니다.", "fix_now": "이미 훈련을 시작했다면 자부담 경감은 소급되지 않습니다. 다음 과정부터는 국취 Ⅱ유형 확정 → IAP 수립 → 훈련 시작 순서로 진행하세요."}, {"id": "nep1__nep2", "a": "nep1", "b": "nep2", "kind": "same", "title": "국취 Ⅰ유형과 Ⅱ유형은 한쪽만 참여할 수 있어요", "why": "국민취업지원제도는 Ⅰ유형 또는 Ⅱ유형 중 한 가지로 참여합니다. Ⅰ유형 신청이 탈락하면 Ⅱ유형으로 전환해 참여할 수 있습니다.", "penalty": "동시 참여 불가 — 중복 신청 시 정리 필요", "fix": "Ⅰ유형을 먼저 신청하고, 탈락하면 Ⅱ유형 전환을 상담하세요.", "loss_won": 0, "loss_label": "", "confidence": 0.95, "verified_date": "2026-12-16", "basis": "고용24 국민취업지원제도 유형별 참여 안내", "source_name": "고용24 국민취업지원제도 취업지원신청 소개", "source_url": "https://www.work24.go.kr/ua/z/z/1300/selectEmssRqutIntro.do", "caveat": "개인 소득·재산·가구 상황에 따라 Ⅰ유형 선발 여부가 달라지고, 탈락 시 Ⅱ유형 전환은 관할 고용센터 상담이 필요합니다."}, {"id": "nep1__firstjob", "a": "nep1", "b": "firstjob", "kind": "same", "title": "2027년엔 국취 Ⅰ유형(청년)과 청년 첫취업지원제도가 같은 트랙이에요", "why": "고용노동부 공고 제2026-552호는 2027년부터 국민취업지원제도 Ⅰ·Ⅱ유형의 청년 유형을 '청년 첫취업지원제도'로 확대·개편한다고 밝혔습니다. 두 제도의 구직촉진수당을 따로 받는 것이 아니라 하나를 선택하는 구조입니다.", "penalty": "두 제도 동시 수급 불가 — 택일", "fix": "2027년에는 청년 첫취업지원제도 공고를 먼저 확인하고, 세부 기준이 나오기 전이면 현행 국취 Ⅰ유형으로 상담하세요.", "loss_won": 0, "loss_label": "", "confidence": 0.8, "verified_date": "2026-12-16", "basis": "고용노동부 공고 제2026-552호(2026-12-02) — 2027년 국민취업지원제도 변경 사항", "source_name": "고용노동부 공고 제2026-552호", "source_url": "https://www.moel.go.kr/local/seoul/news/notice/noticeView.do?bbs_seq=20261200105", "caveat": "2027년 청년 첫취업지원제도의 세부 대상·기준·신청 시기는 후속 공고 전이므로, 개인 상황에 따른 적용은 공고 후 확인이 필요합니다."}, {"id": "nep2__firstjob", "a": "nep2", "b": "firstjob", "kind": "same", "title": "2027년엔 국취 Ⅱ유형(청년)과 청년 첫취업지원제도가 같은 트랙이에요", "why": "2027년부터 국민취업지원제도 Ⅱ유형의 청년 유형도 청년 첫취업지원제도(서비스·참여수당 최대 25만 원)로 확대·개편됩니다. 두 제도를 따로 받는 것이 아닙니다.", "penalty": "두 제도 동시 참여 불가 — 택일", "fix": "청년 첫취업지원제도 공고가 나오면 이쪽으로 신청하고, 그전에는 현행 국취 Ⅱ유형을 이용하세요.", "loss_won": 0, "loss_label": "", "confidence": 0.8, "verified_date": "2026-12-16", "basis": "고용노동부 공고 제2026-552호(2026-12-02)", "source_name": "고용노동부 공고 제2026-552호", "source_url": "https://www.moel.go.kr/local/seoul/news/notice/noticeView.do?bbs_seq=20261200105", "caveat": "2027년 청년 첫취업지원제도의 세부 대상·기준·신청 시기는 후속 공고 전이므로, 개인 상황에 따른 적용은 공고 후 확인이 필요합니다."}, {"id": "nep1__challenge", "a": "nep1", "b": "challenge", "kind": "block", "title": "국취 Ⅰ유형과 청년도전지원사업은 원칙적으로 함께 못 해요", "why": "국민취업지원제도에 참여해 지원을 받는 중에는 청년도전지원사업에 참여할 수 없습니다(Ⅰ유형 IAP에서 청년도전 단기를 연계한 경우만 예외, 이때도 참여수당과 구직촉진수당은 중복 지급 불가). Ⅰ유형 종료 후에는 중·장기 과정은 6개월이 지난 뒤, 단기는 요건 충족 시 바로 참여할 수 있습니다.", "penalty": "중복 참여 불가 · Ⅰ유형을 먼저 하면 청년도전 중·장기는 6개월 뒤", "fix": "청년도전을 먼저 이수한 뒤 국취 Ⅰ유형으로 연계되는 순서가 기다림이 없습니다.", "loss_won": 0, "loss_label": "", "a_blocks_b": 6, "b_blocks_a": 0, "prefer_first": "b", "avoidable": false, "confidence": 0.8, "verified_date": "2026-12-16", "basis": "2026년 청년도전지원사업 모집 공고(붙임 3 국민취업지원제도 중복참여 기준) · 고용24 제도안내", "source_name": "인천테크노파크 청년도전지원사업 공고 — 국민취업지원제도 중복참여 기준", "source_url": "https://youth.incheon.go.kr/bbs/bbsMsgFileDown.do?bcd=yic_notice&fileno=1&msg_seq=3709", "caveat": "청년도전 참여 제한과 국취 IAP 연계 가능 여부는 운영기관·지자체 공고에 따라 달라질 수 있어, 개인 이력(취업·훈련)에 따른 판정은 상담이 필요합니다.", "fix_now": "지금 국취 Ⅰ유형에 참여 중이라면 종료 후 6개월이 지나야 청년도전 중·장기 과정에 참여할 수 있습니다(단기 과정은 요건 충족 시 바로 가능)."}, {"id": "nep2__challenge", "a": "nep2", "b": "challenge", "kind": "caution", "title": "국취 Ⅱ유형과 청년도전: 원칙은 불가, 조건에 따라 예외 가능", "why": "Ⅱ유형 참여 중에는 원칙적으로 청년도전지원사업 참여가 제한되지만, Ⅱ유형에서 직업훈련·일경험을 참여하지 않았거나 참여 전인 경우에는 중복 참여가 가능하다는 운영 기준이 있습니다. 최종 판단은 운영기관 확인이 필요합니다.", "penalty": "운영기관 확인 필요 — 중복 참여 시 정리될 수 있음", "fix": "두 제도를 함께 고려한다면 신청 전에 청년도전 운영기관과 관할 고용센터에 Ⅱ유형 참여 상태를 알리고 확인하세요.", "loss_won": 0, "loss_label": "", "confidence": 0.7, "verified_date": "2026-12-16", "basis": "2026년 청년도전지원사업 모집 공고 — 국민취업지원제도 Ⅱ유형 중복참여 기준", "source_name": "인천테크노파크 청년도전지원사업 공고", "source_url": "https://youth.incheon.go.kr/bbs/bbsMsgFileDown.do?bcd=yic_notice&fileno=1&msg_seq=3709", "caveat": "Ⅱ유형 참여 중 훈련·일경험 참여 여부 등 개인 상황에 따라 달라지며, 2027년 통합 사업 지침이 나오면 기준이 바뀔 수 있습니다."}, {"id": "card__challenge", "a": "card", "b": "challenge", "kind": "eligibility", "title": "훈련을 먼저 들으면 청년도전의 '최근 6개월 공백' 요건이 깨져요", "why": "청년도전지원사업은 신청일 이전 6개월 이상 취업·교육·직업훈련 이력이 없어야 합니다. 내일배움카드로 훈련을 수강하면 그 이력이 잡혀 수료 후 6개월이 지나야 중·장기 과정에 참여할 수 있습니다.", "penalty": "청년도전 참여수당(2026년 장기 최대 350만 원) 6개월 이상 지연·기회 상실", "fix": "청년도전지원사업을 먼저 이수한 뒤 내일배움카드 훈련을 시작하세요(이수 후 국취 연계도 가능).", "loss_won": 3500000, "loss_label": "청년도전 장기 참여수당 최대 350만 원(2026 기준)", "breaks": "a", "avoidable": true, "confidence": 0.85, "verified_date": "2026-12-16", "basis": "고용24 청년도전지원사업 참여 대상(신청일 이전 6개월 취업·교육·직업훈련 이력 없음)", "source_name": "고용24 고용정책 — 청년도전지원사업", "source_url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000319", "caveat": "고졸(예정) 미진학 등 6개월 요건 예외가 있고, 상용직·교육·직업훈련 이력 인정 기준은 개인 상황에 따라 다릅니다.", "fix_now": "지금 훈련 중이라면 수료 후 6개월이 지나야 청년도전 중·장기 과정에 참여할 수 있습니다. 다음에는 청년도전을 먼저 고려하세요."}, {"id": "leap__future_same", "a": "leap", "b": "future", "kind": "same", "title": "청년도약계좌와 청년미래적금은 동시에 보유할 수 없어요", "why": "두 상품은 원칙적으로 중복 가입이 제한됩니다. 청년도약계좌 가입자는 '청년미래적금 가입 목적의 청년도약계좌 특별중도해지(갈아타기)'로만 옮길 수 있고, 도약계좌를 만기까지 유지한 사람은 청년미래적금 가입 대상이 아닙니다.", "penalty": "동시 보유 불가 — 갈아타기 외에는 둘 다 가질 수 없음", "fix": "청년미래적금으로 옮기려면 아래 순서를 지키세요: 미래적금 신청·승인 → 미래적금 계좌 개설 → 도약계좌 특별중도해지.", "loss_won": 0, "loss_label": "", "confidence": 0.9, "verified_date": "2026-12-16", "basis": "금융위원회 청년도약계좌→청년미래적금 갈아타기 절차 안내(2026-06-15)", "source_name": "금융위원회 — 청년도약계좌와 청년미래적금 중복가입 제한·갈아타기 절차", "source_url": "https://www.fsc.go.kr/no010101/87106", "caveat": "기존 도약계좌의 납입 기간·만기 도래 여부와 가입 당시 연령에 따라 갈아타기 가능 여부가 달라집니다.", "switch": true, "fix_now": "도약계좌는 아직 해지하지 말고, 미래적금 가입 신청·승인 → 계좌 개설 → 도약계좌 특별중도해지 순서로 옮기세요."}, {"id": "leap__future_order", "a": "future", "b": "leap", "kind": "order", "title": "도약계좌를 먼저 해지하면 갈아타기로 인정되지 않아요", "why": "청년미래적금 가입 승인 → 미래적금 계좌 개설 → '청년미래적금 가입 목적의 청년도약계좌 특별중도해지' 순서여야 기존 납입분의 정부기여금과 비과세가 유지됩니다. 도약계좌를 일반 해지하거나 먼저 해지하면 갈아타기가 불가능합니다.", "penalty": "도약계좌를 먼저 해지하면 정부기여금·비과세 상실", "fix": "미래적금 가입 신청·심사 승인을 받아 계좌를 먼저 개설한 뒤, 같은 계좌개설 기간 안에 도약계좌 특별중도해지를 신청하세요.", "loss_won": null, "loss_label": "기존 납입분 정부기여금·비과세(납입액에 따라 상이)", "must_first": "a", "avoidable": true, "confidence": 0.9, "verified_date": "2026-12-16", "basis": "금융위원회 청년미래적금 2차 가입신청 안내(2026-10-15) · 서민금융진흥원 연계가입 안내", "source_name": "금융위원회 — 청년미래적금 2차 가입신청 기간 안내", "source_url": "https://www.fsc.go.kr/no010101/87933", "caveat": "2027년 3차 모집의 갈아타기 허용 여부와 계좌개설 기간은 공고 전이며, 연령 요건을 넘기면 갈아타기가 제한될 수 있습니다.", "reversed_if_second_cur": false, "fix_now": "도약계좌는 아직 해지하지 마세요. 미래적금 가입 신청·승인 → 미래적금 계좌 개설 → 청년도약계좌 특별중도해지 순서로 진행하세요."}, {"id": "savings__leap", "a": "savings", "b": "leap", "kind": "ok", "title": "청년내일저축계좌와 청년도약계좌는 중복 가입할 수 있어요", "why": "복지부 자산형성지원사업의 유사사업 중복가능 목록에 청년도약계좌가 들어 있습니다.", "penalty": "", "fix": "", "loss_won": 0, "loss_label": "", "confidence": 0.85, "verified_date": "2026-12-16", "basis": "자산형성포털 유사사업 중복가능 목록 · 복지부 2026 자산형성지원사업 지침", "source_name": "자산형성포털 유사사업 목록", "source_url": "https://hope.welfareinfo.or.kr/bsns/dplctBsns.do", "caveat": "지자체 자체 청년통장(서울 희망두배 등)은 중복 불가인 경우가 있으므로, 거주지 지자체 사업과의 중복 여부는 별도 확인이 필요합니다."}, {"id": "savings__future", "a": "savings", "b": "future", "kind": "caution", "title": "청년내일저축계좌 + 청년미래적금: 양쪽 기관에 먼저 확인하세요", "why": "금융위원회는 청년미래적금과 타 부처 자산형성 상품의 동시 가입을 원칙적으로 허용한다고 안내했지만, 복지부의 중복가능 목록에는 청년미래적금이 아직 없습니다.", "penalty": "확인 필요 — 중복으로 확인되면 지원금이 환수·중단될 수 있음", "fix": "가입 전에 자산형성지원 콜센터(1522-3690)와 서민금융진흥원(1397)에 두 계좌 병행 가능 여부를 확인하세요.", "loss_won": 0, "loss_label": "", "confidence": 0.6, "verified_date": "2026-12-16", "basis": "금융위원회 동시 가입 허용 안내(2026-06-15) · 자산형성포털 중복가능 목록", "source_name": "금융위원회 청년도약계좌→청년미래적금 갈아타기 안내", "source_url": "https://www.fsc.go.kr/no010101/87106", "caveat": "복지부 지침·금융위 안내가 서로 달라 개인의 가입 시점과 계좌 유형에 따라 결과가 달라질 수 있습니다."}, {"id": "jobleap__nep1", "a": "jobleap", "b": "nep1", "kind": "ok", "title": "청년일자리도약장려금과 국취 취업성공수당은 함께 받을 수 있어요", "why": "2025년 1월 1일 이후 취업자부터는 유사사업 지원금 수령 여부와 무관하게 취업성공수당 지급 요건을 충족하면 취업성공수당을 지급합니다.", "penalty": "", "fix": "", "loss_won": 0, "loss_label": "", "confidence": 0.85, "verified_date": "2026-12-16", "basis": "고용노동부 빠른인터넷상담 답변(2025-11-07) · 1350 상담(2025-12-16)", "source_name": "고용노동부 빠른인터넷상담 — 취업성공수당·청년일자리도약장려금 중복 수령", "source_url": "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202511070227538750495", "caveat": "청년일자리도약장려금은 사업주 신청·요건 충족 여부에 따라 지급이 달라지고, 지자체 유사 장려금과의 중복은 공고별 확인이 필요합니다."}, {"id": "jobleap__nep2", "a": "jobleap", "b": "nep2", "kind": "ok", "title": "청년일자리도약장려금과 국취 Ⅱ유형 취업성공수당은 함께 받을 수 있어요", "why": "2025년 1월 1일 이후 취업자부터 유사사업 지원금 수령 여부와 무관하게 취업성공수당 지급 요건을 충족하면 취업성공수당을 지급한다는 고용노동부 답변이 있습니다(세부 요건은 고용센터 확인).", "penalty": "", "fix": "", "loss_won": 0, "loss_label": "", "confidence": 0.8, "verified_date": "2026-12-16", "basis": "고용노동부 1350 상담(2025-12-16) — 취업성공수당·청년일자리도약장려금 중복 가능", "source_name": "고용노동부 1350 상담 — 중복수혜 가능 여부", "source_url": "https://1350.moel.go.kr/rtmview.do?id=1000296065", "caveat": "청년일자리도약장려금은 사업주 신청·요건 충족 여부에 따라 지급이 달라지고, 지자체 유사 장려금과의 중복은 공고별 확인이 필요합니다."}, {"id": "firstjob__card", "a": "firstjob", "b": "card", "kind": "caution", "title": "청년 첫취업지원제도도 확정·계획 수립 뒤 훈련을 시작하는 순서가 유리할 것으로 보여요", "why": "현행 국취제도처럼 참여 확정 후 취업활동계획(IAP)을 세우면 내일배움카드 자부담이 경감되는 구조가 이어질 것으로 예상되지만, 2027년 세부 시행 지침이 나오기 전이라 확인되지 않았습니다.", "penalty": "세부 지침 확인 필요 — 순서를 잘못 잡으면 자부담 경감을 못 받을 수 있음", "fix": "청년 첫취업지원제도 세부 공고가 나오면 자부담 경감·IAP 연계 여부를 먼저 확인하고, 그 뒤에 훈련을 결제하세요.", "loss_won": 0, "loss_label": "", "must_first": "a", "avoidable": true, "confidence": 0.5, "verified_date": "2026-12-16", "basis": "고용노동부 〔2027 국민예산〕 청년첫취업지원제도 카드뉴스(2026-12-15) — 세부 지침 전", "source_name": "고용노동부 〔2027 국민예산〕 청년첫취업지원제도", "source_url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200685", "caveat": "2027년 세부 시행 지침이 공고되기 전의 예상으로, 자부담 경감 여부·비율은 확정되지 않았습니다."}], "presets": [{"id": "p1", "label": "공공근로 + 국취 Ⅰ유형", "tag": "🔴 막힘", "cur": ["pubwork"], "fut": ["nep1"]}, {"id": "p2", "label": "실업급여 + 국취 Ⅰ유형", "tag": "🔴 6개월 대기", "cur": ["unemp"], "fut": ["nep1"]}, {"id": "p3", "label": "학원 먼저 + 국취 Ⅰ유형", "tag": "🟠 순서 거꾸로", "cur": ["card"], "fut": ["nep1"]}, {"id": "p4", "label": "무직 시작 3종 순서", "tag": "🟠 순서만 지키면 OK", "cur": [], "fut": ["challenge", "nep1", "card"]}, {"id": "p5", "label": "도약계좌 → 미래적금 갈아타기", "tag": "🟠 순서 주의", "cur": ["leap"], "fut": ["future"]}, {"id": "p6", "label": "2027 첫취업 + 국취 Ⅰ + 월세", "tag": "🔴 택일", "cur": [], "fut": ["firstjob", "nep1", "rent"]}]};</script>
+<script>window.YBC_I18N = {"ko": {"ui": {"kicker": "2027 신청 시즌 대비", "verified_short": "검증일 2026.12.16", "hero_l1": "청년 지원금", "hero_l2mark": "순서·중복", "hero_l2rest": " 체커", "lead": "얼마 받는지는 다른 데서 보세요. 여기서는 깎이지 않는 신청 순서를 3초 만에 봅니다.", "privacy_badge": "🔒 개인정보 입력 0 · 서버 전송 없음", "step1_title": "지금 받고 있거나 참여 중인 것", "step1_hint": "없으면 건너뛰어요. 카드 보유·훈련 중도 포함!", "step2_title": "앞으로 신청할 것", "step2_hint": "최대 3개까지. 지금 고른 것과 겹치면 여기로 옮겨져요.", "preset_title": "빠른 예시 — 한 번 눌러 3초 만에 결과 보기", "disclaimer_title": "법적 면책", "footer1": "공식 확인일 2026-12-16 · 공개된 고용24·고용노동부·복지로·자산형성포털·금융위·국토부 자료 기준", "footer2": "개인정보(이름·연락처·지역·소득)를 받지 않으며, 선택 표시는 이 기기에만 저장됩니다.", "cta_empty": "제도를 하나 이상 골라 주세요", "cta_go": "조합 판정 보기", "result_back": "← 다시 고르기", "result_pill": "제도 {p} · 규칙 {r} · v{v}", "v_kicker": "3초 판정", "v_meta": "제도 {n}개", "v_basis": "기준 {d}", "stat_danger": "🔴 막힘·충돌 {n}", "stat_warn": "🟠 주의 {n}", "stat_zero": "🔴 주의 0", "stat_caution": "🟡 확인 {n}", "stat_steps": "🟢 순서 {n}단계", "stat_ok": "✅ 무충돌 {n}", "fix_label": "한 줄 해결책", "sec_issues": "중복·탈락 주의 조합", "sec_issues_cnt": "{n}건", "sec_issues_empty": "👍 부딪히는 중복·순서 규칙이 없어요. 고른 제도끼리 함께 받아도 됩니다.", "sec_caution": "확인 필요한 조합", "sec_caution_cnt": "{n}건", "sec_caution_sub": "공고 전이거나 기관 확인이 필요한 항목이에요.", "sec_order": "손해 안 보는 추천 신청 순서", "sec_order_cnt": "{n}단계", "sec_ok": "함께 받아도 되는 조합", "sec_ok_cnt": "{n}건", "sec_evidence": "항목별 공식 근거 & 확인일", "sec_evidence_cnt": "{n}개", "sec_evidence_sub": "확신 수준은 공개된 공식 자료로 규칙을 확인한 정도예요. 100%가 아니면 신청 전에 한 번 더 확인하세요.", "badge_caution": "확인 필요", "badge_ok": "중복 가능 · 함께 OK", "conf": "확신 {p}", "box_penalty": "페널티", "box_fix": "이렇게 하세요", "box_caveat": "예외·확인 필요", "details_caveat": "예외·주의 조건 보기", "src_official": "공식 근거 ↗", "src_date": "확인일 {d}", "state_cur": "● 지금", "state_fut": "○ 예정", "now_label": "NOW", "now_note": "지금 진행 중인 제도를 기준으로 순서를 계산했어요.", "excl_transfer": "🔁 {from} → {to} — 동시 보유는 안 되고, 갈아타기 절차로만 옮길 수 있어요.", "excl_already": "⚖️ 함께 불가: {kept} ↔ {dropped} — 이미 고른 {kept} 기준으로 순서를 짰어요.", "excl_choose": "⚖️ 함께 불가: {kept} ↔ {dropped} — {kept} 쪽으로 순서를 짰어요.", "tl_empty": "앞으로 신청할 제도가 없어요. “다시 고르기”에서 앞으로 신청할 제도를 골라 주세요.", "tl_wait": "⏳ {after} 종료 후 {months}개월 뒤", "tl_imm": "✓ {after} 종료 후 바로 가능", "tl_foot": "※ 대기 기간은 앞 제도 참여가 끝난 다음 날부터 세는 기간이에요. 실제 접수 일정은 각 공고를 확인하세요.", "ev_date": "확인일 {d} · 확신 {p}", "disclaimer_live": "법적 면책 · 꼭 읽어 주세요", "help_line": "도움 번호: {list}", "back_bottom": "← 조건 바꿔서 다시 판정하기", "prompt_btn": "💬 피클에게 물어보기", "ai_note_mini": "고른 조합과 판정이 저장되어 있어요. 피클이 저장된 선택을 읽고 이어서 답해 드려요.", "copy_btn": "🤖 AI에게 내 조합 그대로 물어보기 (프롬프트 1탭 복사)", "ai_note_web": "복사한 프롬프트를 평소 쓰는 AI 대화창에 붙여넣으면 돼요. 외부 전송은 하지 않습니다.", "prompt_href": "2027 청년 지원금 체커에서 내가 고른 제도 조합을 확인해줘. 이 미니앱(d555da64-4005-4d98-a07c-243adf3043e2)에 저장된 내 선택(ybc.cur.*, ybc.fut.*, ybc.summary)을 읽어서 중복·탈락 함정과 추천 신청 순서를 알려줘.", "toast_copied": "프롬프트를 클립보드에 복사했어요. AI 대화창에 붙여넣어 보세요.", "toast_copy_fail": "클립보드 권한이 없어요. 아래 프롬프트를 길게 눌러 복사하세요.", "toast_max_fut": "앞으로 신청할 제도는 최대 3개까지 고를 수 있어요", "toast_moved_cur": "지금 참여 중인 제도로 옮겼어요", "toast_moved_fut": "앞으로 신청할 제도로 옮겼어요", "toast_pick_first": "제도를 하나 이상 골라 주세요", "money_zero": "0원", "prompt_header": "[2027 청년 지원금 순서·중복 체크 결과]", "prompt_now": "· 지금 참여/수급 중: {list}", "prompt_fut": "· 앞으로 신청 예정: {list}", "prompt_none": "없음", "prompt_verdict": "· 판정: {icon} {headline} ({big})", "prompt_issue": "· 주의: {title} — {penalty} / 해결: {fix}", "prompt_order": "· 추천 순서: {steps}", "prompt_step": "{n}) {name}{wait}", "prompt_wait": " ({after} 종료 후 {months}개월 뒤)", "prompt_wait0": " ({after} 종료 후 바로)", "prompt_question": "질문: 제 상황에서 이 순서대로 신청하는 게 맞는지, 놓친 제도나 더 유리한 순서가 있는지 알려주세요.", "prompt_basis": "· 기준일 {d} · 이 도구는 공개 지침 기반 참고용이며 최종 판정은 고용센터·복지로 확인이 필요합니다.", "aria_lang": "언어 선택", "feedback_btn": "💬 오류 제보 · 의견 보내기", "feedback_note": "익명 Google 폼 · 로그인·이메일 수집 없음"}}, "en": {"ui": {"kicker": "2027 application season", "verified_short": "Verified 2026.12.16", "hero_l1": "Youth benefits", "hero_l2mark": "Order & overlap", "hero_l2rest": " checker", "lead": "Find out how much elsewhere. Here you see, in 3 seconds, the application order that keeps your benefits from being cut.", "privacy_badge": "🔒 Zero personal input · nothing sent to a server", "step1_title": "Benefits I get or take part in now", "step1_hint": "Skip if none. Include cards held or training in progress!", "step2_title": "Benefits I plan to apply for", "step2_hint": "Up to 3. If it overlaps with section 1, it moves here.", "preset_title": "Quick examples — tap once for a 3-second result", "disclaimer_title": "Disclaimer", "footer1": "Official verification date 2026-12-16 · Based on public Work24, MOEL, Bokjiro, Asset Building Portal, FSC and MOLIT materials", "footer2": "We collect no personal data (name, phone, region, income); your selections stay on this device only.", "cta_empty": "Pick at least one program", "cta_go": "Check this combination", "result_back": "← Pick again", "result_pill": "{p} programs · {r} rules · v{v}", "v_kicker": "3-second verdict", "v_meta": "{n} programs", "v_basis": "As of {d}", "stat_danger": "🔴 Blocked / clash {n}", "stat_warn": "🟠 Caution {n}", "stat_zero": "🔴 Caution 0", "stat_caution": "🟡 Check {n}", "stat_steps": "🟢 Order {n} step(s)", "stat_ok": "✅ Compatible {n}", "fix_label": "One-line fix", "sec_issues": "Overlap & disqualification traps", "sec_issues_cnt": "{n}", "sec_issues_empty": "👍 No overlapping or ordering rule blocks these. You can receive them together.", "sec_caution": "Needs confirmation", "sec_caution_cnt": "{n}", "sec_caution_sub": "Pre-announcement items or ones that need agency confirmation.", "sec_order": "Recommended order that avoids losses", "sec_order_cnt": "{n} step(s)", "sec_ok": "Combinations that can be received together", "sec_ok_cnt": "{n}", "sec_evidence": "Official sources & verification date by item", "sec_evidence_cnt": "{n}", "sec_evidence_sub": "Confidence is how firmly public official sources confirm each rule. If it is not 100%, check once more before applying.", "badge_caution": "Check needed", "badge_ok": "Compatible · OK together", "conf": "Confidence {p}", "box_penalty": "Penalty", "box_fix": "Do this", "box_caveat": "Exceptions · check", "details_caveat": "View exceptions & cautions", "src_official": "Official source ↗", "src_date": "Verified {d}", "state_cur": "● Now", "state_fut": "○ Planned", "now_label": "NOW", "now_note": "The order was computed from the programs you are in now.", "excl_transfer": "🔁 {from} → {to} — you cannot hold both; the only route is the switch-over procedure.", "excl_already": "⚖️ Cannot combine: {kept} ↔ {dropped} — the order is set around {kept}, which you already chose.", "excl_choose": "⚖️ Cannot combine: {kept} ↔ {dropped} — the order is set around {kept}.", "tl_empty": "No planned programs yet. Tap “Pick again” and choose what you plan to apply for.", "tl_wait": "⏳ {months} month(s) after {after} ends", "tl_imm": "✓ Right after {after} ends", "tl_foot": "※ The waiting period counts from the day after the previous program ends. Check each notice for actual application dates.", "ev_date": "Verified {d} · confidence {p}", "disclaimer_live": "Legal disclaimer · please read", "help_line": "Helplines: {list}", "back_bottom": "← Change conditions and check again", "prompt_btn": "💬 Ask Pickle", "ai_note_mini": "Your combination and verdict are saved. Pickle reads your saved choices and answers from there.", "copy_btn": "🤖 Ask an AI with my combination (copy prompt in 1 tap)", "ai_note_web": "Paste the copied prompt into your usual AI chat. Nothing is sent anywhere from this page.", "prompt_href": "2027 청년 지원금 체커에서 내가 고른 제도 조합을 확인해줘. 이 미니앱(d555da64-4005-4d98-a07c-243adf3043e2)에 저장된 내 선택(ybc.cur.*, ybc.fut.*, ybc.summary)을 읽어서 중복·탈락 함정과 추천 신청 순서를 알려줘.", "toast_copied": "Prompt copied to the clipboard. Paste it into your AI chat.", "toast_copy_fail": "No clipboard permission. Long-press the prompt below to copy it.", "toast_max_fut": "You can pick up to 3 programs to apply for", "toast_moved_cur": "Moved to “now / participating”", "toast_moved_fut": "Moved to “plan to apply for”", "toast_pick_first": "Pick at least one program", "money_zero": "₩0", "prompt_header": "[2027 Korea youth benefits — order & overlap check result]", "prompt_now": "· Now receiving / participating: {list}", "prompt_fut": "· Planning to apply: {list}", "prompt_none": "none", "prompt_verdict": "· Verdict: {icon} {headline} ({big})", "prompt_issue": "· Caution: {title} — {penalty} / Fix: {fix}", "prompt_order": "· Recommended order: {steps}", "prompt_step": "{n}) {name}{wait}", "prompt_wait": " ({months} month(s) after {after} ends)", "prompt_wait0": " (right after {after} ends)", "prompt_question": "Question: In my situation, is this the right order to apply? Are there programs I missed or a better order?", "prompt_basis": "· Verified {d} · This tool is a reference based on public guidelines; confirm final eligibility with the employment centre or Bokjiro.", "aria_lang": "Choose language", "feedback_btn": "💬 Report an error · Share feedback", "feedback_note": "Anonymous Google Form · no login or email collected"}, "phrases": {"지금 중복": "Overlapping now", "신청 불가": "Cannot apply", "동시 불가": "Cannot overlap", "동시 불가 · 순차 OK": "Cannot overlap · OK in sequence", "택일": "Choose one", "지금 수당 0원": "₩0 allowance now", "겹치면 수당 0원": "₩0 if overlapped", "순서 거꾸로": "Wrong order", "요건 충돌": "Requirement clash", "순서 필요": "Order matters", "동시 보유 불가 · 갈아타기 가능": "Cannot hold both · switch-over possible", "지금 겹쳐 받고 있어요": "You're overlapping right now", "둘 중 하나만 고를 수 있어요": "You can choose only one", "요건이 깨지는 조합이 있어요": "This combination breaks an eligibility requirement", "지금 상태로는 신청이 막혀요": "You can't apply like this right now", "순서가 거꾸로예요 — 소급되지 않아요": "The order is reversed — no retroactive refund", "순서·기간만 조절하면 손해 없어요": "Adjust order or timing and you lose nothing", "겹침·순서 함정 없어요": "No overlap or order traps", "제도를 골라 주세요": "Pick at least one program", "한쪽을 정리해야 합니다. 아래 1번 카드부터 확인하세요.": "You need to end one of them. Start with the first card below.", "같은 트랙의 제도라 택일이 필요합니다.": "These are the same track, so you must choose one.", "겹치면 안 되는 조합은 아래 추천 순서대로 나눠 받으세요.": "For combinations that cannot overlap, follow the recommended order below.", "고른 순서대로 신청하면 됩니다.": "Apply in the order shown below.", "지금 참여 중인 제도끼리 충돌하는 규칙이 없습니다.": "No conflicts among the programs you are in now.", "아래 추천 순서를 참고하세요.": "See the recommended order below.", "최대 손해 위험(추정)": "Max risk of loss (est.)", "방치하면 놓칠 수 있는 돈(추정)": "Money you could miss (est.)", "피할 수 있는 손해 없음": "No avoidable loss"}, "meta": {"disclaimer": "This tool is a reference simulator based on public guidelines. Final eligibility and overlap decisions must be confirmed with your local employment centre or Bokjiro.", "privacy_note": "We collect no personal data such as name, phone, region or income. Selections are not sent to a server and stay on this device only.", "loss_note": "Loss amounts are maximum estimates based on published figures; actual amounts depend on your situation.", "help_names": ["MOEL Customer Call Centre (1350)", "Bokjiro (129)", "Korea Inclusive Finance Agency — Youth Future Savings (1397)", "Asset Building Support Call Centre (1522-3690)"]}, "groups": {"취업·소득": "Jobs & income", "훈련·자격": "Training", "자산형성": "Savings", "주거": "Housing", "일자리": "Jobs"}, "presets": {"p1": {"label": "Public work + NESP Type I", "tag": "🔴 Blocked"}, "p2": {"label": "Unemployment benefit + NESP Type I", "tag": "🔴 6-month wait"}, "p3": {"label": "Training first + NESP Type I", "tag": "🟠 Wrong order"}, "p4": {"label": "Starting out: 3-program order", "tag": "🟠 OK if ordered"}, "p5": {"label": "Leap Account → Future Savings switch", "tag": "🟠 Watch the order"}, "p6": {"label": "2027 First-Job + NESP I + rent", "tag": "🔴 Choose one"}}, "programs": {"nep1": {"name": "National Employment Support Program – Type I", "short": "NESP Type I", "status_label": "2027: ₩650,000/month", "amount": "Job-seeking promotion allowance ₩650,000/month × 6 months (up to ₩3.9M) + employment success allowance up to ₩1.5M", "eligibility": ["Aged 15–69 (youth special track 15–34; up to 3 years added for military service)", "Means-tested track: household income ≤ 60% of median, assets ≤ ₩400M (₩500M for youth), 100 days or 800 hours of work in the last 2 years", "Selection track (youth special): household income ≤ 120% of median, assets ≤ ₩500M, no work experience needed — selected within budget", "Own average monthly income below 60% of the single-person median"], "caveat": "From 2027 the youth track (15–34) is expanded and reorganized into the '2027 Youth First-Job Support Program' (MOEL Notice No. 2026-552). The 3 Dec confirmed-budget release lists ₩650,000 only under the new youth program, so whether all Type I participants receive it and the 2027 budget size must be rechecked in the 2027 main notice and on Work24. Dependent allowance: +₩100,000 per dependent (under 18, over 70, or severe disability), max ₩400,000.", "step_tip": "Apply → eligibility review (about 1 month) → build an Individual Action Plan (IAP) with a counselor. Start Learning Card training only after the IAP, or your co-payment will not be reduced."}, "nep2": {"name": "National Employment Support Program – Type II", "short": "NESP Type II", "status_label": "Youth: no income test", "amount": "No monthly cash allowance · participation allowance ₩150,000 + program allowance ₩30,000–100,000 + participation incentive up to ₩100,000 (max ₩350,000)", "eligibility": ["Youth (15–34, military service added): no income, asset or work-experience test", "Aged 35–69: household income ≤ 100% of median; relaxed for specific groups", "No monthly job-seeking allowance; counseling, training and work-experience services are the same as Type I"], "caveat": "For applicants from 1 Jan 2026, the old training participation support allowance (max ₩284,000/month) was abolished and replaced by the participation allowance and participation incentive (MOEL Notice No. 2025-401). Recheck 2027 amounts and rules in the new notice.", "step_tip": "Apply for Type I first; if rejected, ask about switching to Type II. Type II's allowance is one-off, so the gap with Type I is large."}, "card": {"name": "National Tomorrow Learning Card", "short": "Learning Card", "status_label": "₩3M over 5 years", "amount": "Training costs up to ₩3,000,000 over 5 years (up to ₩5,000,000 if eligible) · training allowance up to ₩116,000/month", "eligibility": ["Job seekers and employees who need training for employment or job skills", "Card issue and NESP participation are separate and can be used together", "Co-payment depends on the course's 3-year average employment rate: general 15–55%, NESP Type I / Type II specific groups 0–20%, Type II youth & mid-aged 15–50%"], "caveat": "The training allowance applies to courses of 140 hours or more with 80%+ attendance per unit period (general unemployed). Remote, foreign-language and statutory-duty courses are excluded. NESP Type I qualifies regardless of hours with 80%+ attendance, but it is not paid when overlapping the job-seeking allowance period (Article 50, National Tomorrow Learning Card Operating Rules, MOEL Notice No. 2026-39). Check the exact co-payment on the Work24 course page.", "step_tip": "Confirm NESP (or Youth First-Job Support) participation and set your IAP before paying for or starting a course. Starting earlier means the co-payment reduction cannot be applied retroactively."}, "unemp": {"name": "Unemployment benefit (job-seeking allowance)", "short": "Unemployment benefit", "status_label": "2027 floor ₩68,480/day", "amount": "60% of average daily wage before leaving × 120–270 days (2027 leavers: daily floor ₩68,480)", "eligibility": ["180+ insured days in the 18 months before leaving", "Involuntary separation and other eligibility conditions", "Report job-seeking activities (unemployment recognition)"], "caveat": "For people leaving on or after 1 Jan 2027 the daily floor is ₩68,480 (minimum wage ₩10,700 × 80% × 8h), but the daily ceiling (currently ₩68,100) awaits a decree linking it to 103% of the floor. The reform to pay 6 days a week, raise the contribution rate, etc. has not completed the National Assembly / decree steps as of 2026-12-16. A one-time youth benefit for voluntary leavers was not included in the 2027 budget.", "step_tip": "All benefit days must be used within 12 months of the day after leaving, so check eligibility first."}, "pubwork": {"name": "Local public work / direct job schemes", "short": "Public work", "status_label": "Recruited by each city/county/district", "amount": "Varies by local government (hourly wage, hours) — see the local notice", "eligibility": ["Age, income and household conditions in your city/county/district notice", "Publicly funded direct job scheme (classified as direct job in the integrated job-scheme network)"], "caveat": "Each local notice has different exclusions (unemployment benefit recipients, NESP participants, etc.) and work periods. Read the 'excluded applicants' section of the notice before applying.", "step_tip": "During public work and for 6 months after it ends, you cannot apply for NESP Type I. If NESP is your priority, postpone or skip public work."}, "savings": {"name": "Youth Tomorrow Savings Account", "short": "Tomorrow Savings", "status_label": "2027 notice due in Q1", "amount": "You save ₩100,000/month + government earned-income grant ₩300,000/month → ₩14.4M over 3 years + interest", "eligibility": ["Aged 15–39 (as of the application month)", "Household recognised income ≤ 50% of median", "Own earned/business income ≥ ₩100,000/month"], "caveat": "Since 2026, new sign-ups for the 50–100% of median band are suspended. The 2027 budget for 35,000 new accounts is confirmed, but the schedule and detailed criteria await the Q1 2027 notice. Unemployment benefit, public work (fully funded jobs), work-study grants and parental leave pay are not counted as earned income.", "step_tip": "After selection, open the account at Hana Bank. To receive the maturity grant, keep working, complete 10 hours of self-reliance education and submit a fund-use plan."}, "leap": {"name": "Youth Leap Account", "short": "Youth Leap Account", "status_label": "New sign-ups closed", "amount": "5-year maturity · up to ₩700,000/month · government contribution up to ₩33,000/month + tax-exempt interest", "eligibility": ["Only existing holders who joined by 31 Dec 2025 can keep it to maturity", "New sign-ups closed (tax exemption sunset)"], "caveat": "New sign-ups ended in December 2025. If you already hold one, you can only choose to keep it to maturity or switch to Youth Future Savings.", "step_tip": "To move, complete the Future Savings application and account opening first, then request the 'special early termination for Youth Future Savings'. Terminating first forfeits the contribution and tax exemption."}, "future": {"name": "Youth Future Savings", "short": "Future Savings", "status_label": "3rd round in Q1 2027", "amount": "3-year maturity · up to ₩500,000/month · government contribution 6% (general) / 12% (preferential; 15% planned for 2027) + tax exemption", "eligibility": ["Aged 19–34 (up to 6 years of military service excluded)", "2026 general type: gross salary ≤ ₩75M etc. → income test for the general type is to be abolished from the 3rd round in 2027"], "caveat": "The 2nd 2026 round (account opening 16–27 Nov) is closed; the 3rd round is due in Q1 2027. Removing the general income test and raising the preferential contribution to 15% (25% for local SMEs) are in the confirmed budget but require a Presidential Decree amendment and the 3rd-round notice. Whether switching is allowed in the 3rd round is not yet announced.", "step_tip": "Switch-over order: ① apply and get approved for Future Savings → ② open the Future Savings account → ③ special early termination of the Youth Leap Account. Terminating the Leap Account first makes the switch impossible."}, "rent": {"name": "Youth Monthly Rent Support", "short": "Youth rent", "status_label": "2027 budget confirmed · March application (tentative)", "amount": "Up to ₩200,000/month × 24 months (max ₩4.8M; 48 months for basic/next-to-basic recipients)", "eligibility": ["Aged 18–34 (up to 37 with military service)", "Owner-occupier-free youth living apart from parents", "Youth household income ≤ 100% of median (single household ₩2.74M/month) · assets ≤ ₩122M", "Parents' household income ≤ 140% of median · assets ≤ ₩470M"], "caveat": "The 2027 budget (₩269.4bn) is confirmed, but detailed eligibility, asset limits and application dates are set by MOLIT's notice (March 2027, tentative). You cannot apply while receiving central or local youth rent support, and housing benefit recipients receive only the difference. From 2027 the student housing stability scholarship is merged into this program.", "step_tip": "Apply yourself via Bokjiro or the local administrative welfare centre. Collect your lease contract and rent transfer records in advance."}, "jobleap": {"name": "Youth Employment Leap Incentive", "short": "Job Leap Incentive", "status_label": "2027 budget confirmed · guidelines pending", "amount": "Employer support ₩600,000/month × up to 12 months (max ₩7.2M) + non-capital-area youth retention incentive (2026: max ₩7.2M → 2027 government draft: up to ₩18M)", "eligibility": ["Youth aged 15–34 hired as regular employees (up to 39 with military service)", "Applied by the employer (priority-support SMEs with 5+ insured workers, etc.)", "28+ contracted hours/week, at least minimum wage, average monthly pay ≤ ₩4.5M (2026)"], "caveat": "The employer applies, not the youth. The 2027 headcount (160,000) and budget (₩981bn) are confirmed, but per-person amounts, eligible employers and conditions are set in the 2027 operating guidelines (₩18M non-capital / ₩4.8M capital are from the government draft).", "step_tip": "Ask HR whether the company applied within 3 months of your hire date, and whether it is eligible."}, "firstjob": {"name": "2027 Youth First-Job Support Program (K-Youth Guarantee)", "short": "First-Job Support", "status_label": "Budget confirmed · detailed notice pending", "amount": "Job-seeking promotion allowance ₩650,000/month × 6 months (120,000 people) + participation allowance up to ₩250,000 (40,000 people) + employment services · budget ₩379.3bn", "eligibility": ["Aged 15–34 (military service added)", "120,000 youth meeting income/asset tests: job-seeking allowance (household income ≤ 120% of median, assets ≤ ₩500M, government draft)", "40,000 youth above those limits: employment services + participation allowance up to ₩250,000", "No work experience required"], "caveat": "As of 2026-12-16 only the budget is confirmed; the detailed notice has not been published. Exact eligibility, income/asset limits, payment period, application start date and the relationship with the existing NESP must be checked in the follow-up notice and on Work24. From 2027 the youth types of NESP Type I and II are expanded and reorganized into this program.", "step_tip": "Apply on Work24 when the detailed notice appears. If you need help now, you can consult or apply under the current NESP first."}, "challenge": {"name": "Youth Challenge Support Program (2027 Youth Challenge & Growth Support)", "short": "Youth Challenge", "status_label": "2027 merger planned", "amount": "2026 basis: short ₩500,000 / mid up to ₩2.2M / long up to ₩3.5M (check 2027 guidelines)", "eligibility": ["Aged 18–34 (up to 39 with military service)", "No employment, education or vocational training record in the 6 months before applying", "Score 21+ of 30 on the counsellor's job-seeking readiness questionnaire"], "caveat": "From 2027 it is planned to merge with the Youth Growth Project into the 'Youth Challenge & Growth Support Program' (government draft ₩90.3bn, 67,000 people). Allowances, schedule and detailed criteria await the 2027 guidelines. There are exceptions to the 6-month rule (e.g. high-school graduates who did not go on to higher education).", "step_tip": "Apply on Work24 → initial counselling and questionnaire at the operator → course placement. Records in the 6 months before the application date are checked."}}, "relations": {"unemp__nep1": {"title": "While you receive unemployment benefit — and for 6 months after — you cannot join NESP Type I", "why": "If you are receiving job-seeking allowance, or less than 6 months have passed since the last payment, you cannot qualify for NESP Type I (including the youth special track). Conversely, while you are in Type I, unemployment benefit is not paid at the same time; you must end Type I before claiming it.", "penalty": "Up to ₩3.9M (6 months of job-seeking allowance) delayed or lost", "fix": "Finish unemployment benefit first, wait 6 months, then apply for Type I. If you need support sooner, switch to Type II (max ₩350,000) right after the benefit ends.", "fix_now": "Since you are receiving unemployment benefit now, finish it and wait 6 months before applying for Type I. If urgent, switch to Type II (max ₩350,000) on the day your benefit ends.", "caveat": "Local office rules, income and assets affect whether you are selected for Type I; the youth special track is selected within budget. From 2027 the youth track moves to the Youth First-Job Support Program — recheck the notice.", "basis": "Work24 NESP participation restrictions · Work24 FAQ · Act on Employment Promotion and Living Stability Support, Art. 7"}, "unemp__nep2": {"title": "No NESP Type II while you receive unemployment benefit — but you can join right after it ends", "why": "Type II cannot be joined while you receive job-seeking allowance, but you can join immediately after the benefit ends, with no 6-month wait.", "penalty": "Participation allowance etc. (max ₩350,000) delayed", "fix": "When your unemployment benefit ends, apply for Type II right away.", "fix_now": "Since you are receiving unemployment benefit now, apply for Type II on the day your benefit ends.", "caveat": "Type II income rules can vary for special groups and local areas; confirm with your job centre.", "basis": "Work24 NESP participation restrictions (Type II: not while participating; available after it ends)"}, "unemp__challenge": {"title": "While you receive unemployment benefit — and for 6 months after — you cannot join the Youth Challenge program", "why": "You cannot join the Youth Challenge Support Program while receiving job-seeking allowance, or if less than 6 months have passed since the last payment (if eligible but not actually receiving it, you may join).", "penalty": "Youth Challenge allowance (up to ₩3.5M for the long course in 2026) delayed", "fix": "After receiving unemployment benefit, apply for Youth Challenge once 6 months have passed.", "fix_now": "Since you are receiving unemployment benefit now, apply for Youth Challenge 6 months after your last payment.", "caveat": "Exclusion rules can differ by operator/local notice; having eligibility without actually receiving benefit is an exception.", "basis": "2026 Youth Challenge recruitment notice (local government) · Work24 program guide"}, "unemp__card": {"title": "No training allowance while you receive unemployment benefit (training itself is allowed)", "why": "While receiving job-seeking allowance you can take National Tomorrow Learning Card training and it may count as a re-employment activity, but the training allowance is not paid while the benefit period overlaps training. It may be paid for the period after the benefit ends.", "penalty": "Training allowance not paid while overlapping (up to ₩116,000/month)", "fix": "Plan the course start date against your benefit end date. If the job centre orders the training, you may receive a vocational skills development allowance (₩10,320/day) and a training extension benefit.", "fix_now": "While you receive unemployment benefit now, no training allowance is paid for those months. Time the course to start after the benefit ends.", "caveat": "Varies with benefit period, course length and whether the job centre orders the training; the allowance and extension benefit require meeting their conditions.", "basis": "MOEL 1350 reply · Work24 guide · National Tomorrow Learning Card Operating Rules, Art. 50"}, "pubwork__nep1": {"title": "While in public work — and for 6 months after — you cannot join NESP Type I", "why": "If you take part in a publicly funded job scheme (public work or other direct job schemes), or less than 6 months have passed since it ended, you cannot join NESP Type I (including the youth special track). There is no exception.", "penalty": "₩3.9M (6 months of job-seeking allowance) forfeited or delayed 6+ months", "fix": "Apply for and join NESP Type I first, and postpone or skip public work. If you do public work first, you must wait 6 months after it ends.", "fix_now": "Since you are in public work now, you must wait 6 months after it ends to apply for Type I. If Type I is your priority, end the public work and apply for Type I first.", "caveat": "Depends on the participation period and exclusions in the local notice, and on your income/assets for Type I selection.", "basis": "Work24 NESP participation restrictions (publicly funded job scheme participants) · Enforcement Decree Art. 5"}, "pubwork__nep2": {"title": "No NESP Type II while in public work — available right after it ends", "why": "Type II cannot be joined while you are in a publicly funded job scheme, but it is available immediately after the scheme ends, with no waiting period.", "penalty": "Participation allowance etc. (max ₩350,000) delayed", "fix": "When the public work ends, apply for NESP Type II right away.", "fix_now": "Since you are in public work now, you can apply for Type II on the day it ends.", "caveat": "Whether a scheme counts as a direct job scheme may differ by local programme — check the notice.", "basis": "Work24 NESP participation restrictions (Type II: not while participating; available after it ends)"}, "pubwork__unemp": {"title": "Public work and unemployment benefit practically cannot be received together", "why": "Public work is usually 15+ hours a week for several months, so it counts as employment under the Employment Insurance Act: job-seeking allowance stops from that day (worked days are reported and deducted), and some local governments exclude benefit recipients at selection.", "penalty": "Unemployment benefit suspended or days deducted; some local schemes exclude applicants outright", "fix": "Receive unemployment benefit first, then apply for public work. Check the local notice's exclusions and ask your job centre.", "fix_now": "Since you are in public work now, report your work and income to the unemployment recognition officer so it does not overlap. If unemployment benefit is the priority, end public work first.", "caveat": "Depends on the local notice's exclusions and your work hours/period; unemployment recognition is decided case by case by the job centre.", "basis": "Enforcement Rule of the Employment Insurance Act, Art. 92 · MOEL 1350 counselling · local notices"}, "pubwork__savings": {"title": "Public work income does not count as 'earned income' for the Youth Tomorrow Savings Account", "why": "The Youth Tomorrow Savings Account requires earned or business income of at least ₩100,000 a month. Wages from public work and other jobs fully funded by government or local governments are excluded from earned income.", "penalty": "With public work alone you fail the sign-up requirement and miss up to ₩10.8M in government matching over 3 years", "fix": "Apply while you have at least ₩100,000 of monthly earned/business income. If you combine public work with other income, check with the local centre whether it counts.", "fix_now": "Since you have only public work income now, the sign-up requirement (₩100,000+ earned income) is not met. Apply once other earned/business income exists, or confirm at the local centre.", "caveat": "The 2027 income/asset criteria and the scope of recognised earned income may change with the Q1 notice.", "basis": "Asset Building Portal — Youth Tomorrow Savings Account eligibility and excluded income"}, "unemp__savings": {"title": "Unemployment benefit does not count as 'earned income' for the Youth Tomorrow Savings Account", "why": "The Youth Tomorrow Savings Account requires earned or business income of at least ₩100,000 a month, and unemployment benefit does not count as earned income.", "penalty": "While only on unemployment benefit you fail the sign-up requirement and miss up to ₩10.8M in government matching over 3 years", "fix": "Apply once you have at least ₩100,000 of monthly earned/business income. The 2027 schedule is due in the Q1 notice.", "fix_now": "Since you receive only unemployment benefit now, the sign-up requirement (₩100,000+ earned income) is not met. Apply once you have earned/business income.", "caveat": "The 2027 income criteria (≤ 50% of median) and recognised earned income may change with the Q1 notice.", "basis": "Asset Building Portal — Youth Tomorrow Savings Account eligibility and excluded income"}, "nep1__card_order": {"title": "Start Learning Card training after NESP Type I is confirmed and your IAP is set, or you lose the co-payment reduction", "why": "Once you are confirmed as an NESP participant and build an Individual Action Plan (IAP) with your counselor, the training co-payment drops to 0–20%. If you start as a general trainee before the IAP, the co-payment is fixed first and is not retroactively reduced.", "penalty": "Co-payment difference of about ₩100,000–180,000 (example: ₩410,000 course) not refunded retroactively", "fix": "Follow ① apply/select NESP Type I → ② set the IAP → ③ pay for and start the Learning Card course.", "fix_now": "If you already started training, the co-payment reduction cannot be applied retroactively. For your next course, follow NESP Type I confirmation → IAP → training start.", "caveat": "The co-payment rate varies by the course's 3-year employment-rate band and occupation, and payment timing may differ by institution — check the 'self-payment' on the Work24 course page.", "basis": "MOEL 1350 reply (2026-01-26) · National Tomorrow Learning Card Operating Rules, attached Table 4"}, "nep1__card_loss": {"title": "While you receive the job-seeking allowance, the training allowance is not paid on top", "why": "Under Article 50 of the National Tomorrow Learning Card Operating Rules, if a job-seeking support allowance (such as the NESP Type I allowance) overlaps training, the training allowance is not paid. The job-seeking allowance (₩650,000/month) is larger than the training allowance (up to ₩116,000/month).", "penalty": "Training allowance up to ₩116,000/month not paid (up to ₩696,000 over 6 months)", "fix": "Start training after the 6-month job-seeking allowance period ends to receive the training allowance, or choose the job-seeking allowance.", "fix_now": "While you receive the job-seeking allowance now, no training allowance is paid. Start training after the 6-month allowance period ends, or keep the allowance.", "caveat": "The training allowance depends on hours, attendance and course type (remote courses excluded), and may be reduced by income.", "basis": "National Tomorrow Learning Card Operating Rules, Art. 50 (MOEL Notice No. 2026-39)"}, "nep2__card_order": {"title": "For Type II too, start training after your IAP is set to get the co-payment reduction", "why": "Once confirmed as an NESP Type II participant and given an IAP, youth and mid-aged participants get a 15–50% co-payment rate and specific groups 0–20%. Starting as a general trainee before that brings no retroactive reduction.", "penalty": "Co-payment difference of about ₩60,000–120,000 (example: ₩410,000 course) not refunded retroactively", "fix": "Follow ① NESP Type II confirmation → ② IAP → ③ start the Learning Card course.", "fix_now": "If you already started training, the co-payment reduction cannot be applied retroactively. For your next course, follow Type II confirmation → IAP → training start.", "caveat": "The co-payment rate varies by Type II category (youth, mid-aged, specific groups) and the course's employment-rate band.", "basis": "MOEL 1350 reply · National Tomorrow Learning Card Operating Rules, attached Table 4"}, "nep1__nep2": {"title": "You can join only one of NESP Type I and Type II", "why": "The National Employment Support Program is joined as either Type I or Type II. If your Type I application is rejected, you can switch to Type II.", "penalty": "Cannot join both — overlapping applications must be cleared", "fix": "Apply for Type I first; if rejected, ask about switching to Type II.", "caveat": "Income, assets and household conditions decide Type I selection; switching to Type II after rejection is discussed with your job centre.", "basis": "Work24 NESP participation guide by type"}, "nep1__firstjob": {"title": "In 2027, NESP Type I (youth) and the Youth First-Job Support Program are the same track", "why": "MOEL Notice No. 2026-552 states that from 2027 the youth types of NESP Type I and II are expanded and reorganized into the 'Youth First-Job Support Program'. You do not receive both allowances — you choose one.", "penalty": "Cannot receive both — choose one", "fix": "In 2027, check the Youth First-Job Support notice first; before its detailed rules appear, consult under the current NESP Type I.", "caveat": "Detailed eligibility, criteria and application timing of the 2027 program are pending the follow-up notice.", "basis": "MOEL Notice No. 2026-552 (2026-12-02) — 2027 NESP changes"}, "nep2__firstjob": {"title": "In 2027, NESP Type II (youth) and the Youth First-Job Support Program are the same track", "why": "From 2027 the youth type of NESP Type II is also reorganized into the Youth First-Job Support Program (services + participation allowance up to ₩250,000). You do not join both.", "penalty": "Cannot join both — choose one", "fix": "Apply for the Youth First-Job Support Program when its notice appears; until then, use the current NESP Type II.", "caveat": "Detailed eligibility, criteria and application timing of the 2027 program are pending the follow-up notice.", "basis": "MOEL Notice No. 2026-552 (2026-12-02)"}, "nep1__challenge": {"title": "NESP Type I and the Youth Challenge program generally cannot be done together", "why": "While receiving NESP support you cannot join the Youth Challenge program (the only exception is when the Type I IAP links the short Youth Challenge course; even then the two allowances cannot both be paid). After Type I ends, the mid/long course requires 6 months to pass; the short course is available at once if requirements are met.", "penalty": "No double participation · after Type I, mid/long Youth Challenge only after 6 months", "fix": "Complete Youth Challenge first and then link to NESP Type I — no waiting.", "fix_now": "While you are in NESP Type I now, mid/long Youth Challenge courses are available 6 months after it ends (short courses may be available right away if requirements are met).", "caveat": "Exclusion rules and IAP linkage may vary by operator/local notice and your work/training history.", "basis": "2026 Youth Challenge notice (Attached 3: NESP overlap rules) · Work24 guide"}, "nep2__challenge": {"title": "NESP Type II + Youth Challenge: generally not allowed, with conditional exceptions", "why": "While in Type II, Youth Challenge is generally restricted, but operating rules allow overlap if you have not taken part (or not yet started) vocational training or work experience under Type II. The operator makes the final call.", "penalty": "Agency confirmation needed — overlapping participation may be cancelled", "fix": "Before applying, tell the Youth Challenge operator and the job centre about your Type II status and confirm.", "caveat": "Depends on whether you take part in training/work experience during Type II; the 2027 merged guidelines may change the rule.", "basis": "2026 Youth Challenge notice — NESP Type II overlap rules"}, "card__challenge": {"title": "Taking training first breaks the Youth Challenge '6-month gap' requirement", "why": "Youth Challenge requires no employment, education or vocational training record in the 6 months before applying. Learning Card training creates such a record, so you must wait 6 months after completing it to join the mid/long course.", "penalty": "Youth Challenge allowance (up to ₩3.5M for the long course in 2026) delayed 6+ months or lost", "fix": "Complete Youth Challenge first, then start Learning Card training (linking to NESP after completion is also possible).", "fix_now": "Since you are in training now, you can join the mid/long Youth Challenge 6 months after completing it. Next time, consider Youth Challenge first.", "caveat": "There are exceptions to the 6-month rule (e.g. high-school graduates not going on to higher education); records are checked case by case.", "basis": "Work24 Youth Challenge eligibility (no work/education/training record in the 6 months before applying)"}, "leap__future_same": {"title": "You cannot hold both the Youth Leap Account and Youth Future Savings", "why": "The two products are generally exclusive. A Leap Account holder can only move via a 'special early termination for Youth Future Savings' (switch-over); a person who kept the Leap Account to maturity is not eligible for Future Savings.", "penalty": "Cannot hold both — only the switch-over route is available", "fix": "To move to Future Savings: apply and get approved → open the Future Savings account → special early termination of the Leap Account.", "fix_now": "Do not terminate the Leap Account yet. Apply/approve Future Savings → open the account → special early termination of the Leap Account, in that order.", "caveat": "Switch-over availability depends on your payment period, maturity date and age at joining.", "basis": "FSC notice on Leap Account → Future Savings switch-over procedure (2026-06-15)"}, "leap__future_order": {"title": "Terminating the Leap Account first does not count as a switch-over", "why": "Only this order keeps the government contribution and tax exemption on your deposits: Future Savings approved → open Future Savings account → 'special early termination for Youth Future Savings' of the Leap Account. A normal or earlier termination makes the switch-over impossible.", "penalty": "Terminating the Leap Account first forfeits the government contribution and tax exemption", "fix": "Get approved for Future Savings and open that account first, then request the special early termination of the Leap Account within the same window.", "fix_now": "Do not terminate the Leap Account yet. Apply/approve Future Savings → open the account → special early termination, in that order.", "caveat": "Whether switch-overs are allowed in the 3rd round in 2027 and the account-opening window are not yet announced; passing the age limit may block switching.", "basis": "FSC Future Savings 2nd-round notice (2026-10-15) · KINFA switch-over guide"}, "savings__leap": {"title": "You can hold both the Youth Tomorrow Savings Account and the Youth Leap Account", "why": "The Youth Leap Account is on the welfare ministry's list of similar programs allowed to overlap with the Tomorrow Savings Account.", "penalty": "", "fix": "", "caveat": "Local-government accounts (e.g. Seoul Hope Double) often cannot be combined — check your local scheme separately.", "basis": "Asset Building Portal overlap-allowed list · 2026 asset-building guidelines"}, "savings__future": {"title": "Youth Tomorrow Savings + Youth Future Savings: check with both agencies first", "why": "The FSC says Future Savings may generally be held alongside other ministries' asset-building products, but the welfare ministry's overlap-allowed list does not yet include Future Savings.", "penalty": "Needs confirmation — overlapping support may be recovered or stopped", "fix": "Before joining, call the Asset Building Support Call Centre (1522-3690) and KINFA (1397) to confirm both can run together.", "caveat": "The welfare ministry and FSC guidance differ, so the result may depend on your join date and account type.", "basis": "FSC overlap allowance notice (2026-06-15) · Asset Building Portal overlap list"}, "jobleap__nep1": {"title": "Youth Employment Leap Incentive and NESP Employment Success Allowance can be received together", "why": "For people employed on or after 1 January 2025, the employment success allowance is paid if you meet its requirements, regardless of receiving similar program support.", "penalty": "", "fix": "", "caveat": "The Leap Incentive depends on the employer applying and meeting conditions; local similar incentives may have their own overlap rules.", "basis": "MOEL online counselling reply (2025-11-07) · 1350 counselling (2025-12-16)"}, "jobleap__nep2": {"title": "Youth Employment Leap Incentive and NESP Type II Employment Success Allowance can be received together", "why": "MOEL replied that for people employed on or after 1 January 2025, the employment success allowance is paid when its requirements are met regardless of similar support (confirm details with the job centre).", "penalty": "", "fix": "", "caveat": "The Leap Incentive depends on the employer applying and meeting conditions; local similar incentives may have their own overlap rules.", "basis": "MOEL 1350 counselling (2025-12-16) — overlap allowed"}, "firstjob__card": {"title": "For the Youth First-Job Support Program too, starting training after confirmation and planning is likely better", "why": "As with the current NESP, setting an action plan after participation is confirmed is expected to reduce the Learning Card co-payment, but this is not confirmed before the 2027 detailed guidelines.", "penalty": "Guidelines need checking — wrong order may lose the co-payment reduction", "fix": "When the 2027 notice appears, first check whether co-payment reduction and IAP linkage apply, then pay for training.", "caveat": "This is an expectation before the 2027 guidelines; whether and by how much the co-payment is reduced is not fixed.", "basis": "MOEL 2027 budget card news — Youth First-Job Support (detailed guidelines pending)"}}}, "ja": {"ui": {"kicker": "2027年 申請シーズン", "verified_short": "確認日 2026.12.16", "hero_l1": "若者支援金", "hero_l2mark": "順番・重複", "hero_l2rest": "チェッカー", "lead": "いくらもらえるかは他で調べてください。ここでは、減らされない申請順番を3秒で確認できます。", "privacy_badge": "🔒 個人情報入力0 · サーバー送信なし", "step1_title": "現在もらっている・参加しているもの", "step1_hint": "なければ飛ばしてください。カード保有・訓練中も含みます！", "step2_title": "これから申請するもの", "step2_hint": "最大3つまで。上の選択と重なるとこちらへ移ります。", "preset_title": "クイック例 — 1タップで3秒結果", "disclaimer_title": "法的免責", "footer1": "公式確認日 2026-12-16 · 公開されている雇用24・雇用労働部・Bokjiro・資産形成ポータル・金融委員会・国土交通部の資料に基づく", "footer2": "個人情報（氏名・連絡先・地域・所得）は受け取りません。選択表示はこの端末にのみ保存されます。", "cta_empty": "制度を1つ以上選んでください", "cta_go": "組み合わせを判定", "result_back": "← 選び直す", "result_pill": "制度 {p} · ルール {r} · v{v}", "v_kicker": "3秒判定", "v_meta": "制度 {n}件", "v_basis": "基準 {d}", "stat_danger": "🔴 不可・衝突 {n}", "stat_warn": "🟠 注意 {n}", "stat_zero": "🔴 注意 0", "stat_caution": "🟡 要確認 {n}", "stat_steps": "🟢 順番 {n}段階", "stat_ok": "✅ 併用可 {n}", "fix_label": "ひとこと解決策", "sec_issues": "重複・失格の注意組み合わせ", "sec_issues_cnt": "{n}件", "sec_issues_empty": "👍 ぶつかる重複・順番ルールはありません。選んだ制度は一緒にもらえます。", "sec_caution": "確認が必要な組み合わせ", "sec_caution_cnt": "{n}件", "sec_caution_sub": "告知前、または機関への確認が必要な項目です。", "sec_order": "損をしないおすすめ申請順番", "sec_order_cnt": "{n}段階", "sec_ok": "一緒にもらっても大丈夫な組み合わせ", "sec_ok_cnt": "{n}件", "sec_evidence": "項目別の公式根拠と確認日", "sec_evidence_cnt": "{n}件", "sec_evidence_sub": "確信度は、公開された公式資料でルールを確認できた度合いです。100%でない場合は申請前にもう一度確認してください。", "badge_caution": "要確認", "badge_ok": "併用可 · 一緒にOK", "conf": "確信 {p}", "box_penalty": "ペナルティ", "box_fix": "こうしてください", "box_caveat": "例外・要確認", "details_caveat": "例外・注意条件を見る", "src_official": "公式根拠 ↗", "src_date": "確認日 {d}", "state_cur": "● 現在", "state_fut": "○ 予定", "now_label": "NOW", "now_note": "現在参加中の制度を基準に順番を計算しました。", "excl_transfer": "🔁 {from} → {to} — 同時保有はできず、乗り換え手続きでのみ移れます。", "excl_already": "⚖️ 一緒には不可：{kept} ↔ {dropped} — すでに選んだ {kept} を基準に順番を組みました。", "excl_choose": "⚖️ 一緒には不可：{kept} ↔ {dropped} — {kept} を基準に順番を組みました。", "tl_empty": "これから申請する制度がありません。「選び直す」で予定している制度を選んでください。", "tl_wait": "⏳ {after} 終了後 {months}か月後", "tl_imm": "✓ {after} 終了後すぐ可能", "tl_foot": "※ 待機期間は、前の制度の参加が終わった翌日から数える期間です。実際の受付日程は各告知で確認してください。", "ev_date": "確認日 {d} · 確信 {p}", "disclaimer_live": "法的免責 · 必ずお読みください", "help_line": "相談窓口：{list}", "back_bottom": "← 条件を変えてもう一度判定", "prompt_btn": "💬 Pickleに聞く", "ai_note_mini": "選んだ組み合わせと判定が保存されています。Pickleが保存された選択を読んで続きを答えます。", "copy_btn": "🤖 AIにこの組み合わせのまま聞く（プロンプトを1タップコピー）", "ai_note_web": "コピーしたプロンプトを普段使うAIチャットに貼り付けてください。外部送信はしません。", "prompt_href": "2027 청년 지원금 체커에서 내가 고른 제도 조합을 확인해줘. 이 미니앱(d555da64-4005-4d98-a07c-243adf3043e2)에 저장된 내 선택(ybc.cur.*, ybc.fut.*, ybc.summary)을 읽어서 중복·탈락 함정과 추천 신청 순서를 알려줘.", "toast_copied": "プロンプトをクリップボードにコピーしました。AIチャットに貼り付けてください。", "toast_copy_fail": "クリップボード権限がありません。下のプロンプトを長押ししてコピーしてください。", "toast_max_fut": "これから申請する制度は最大3つまで選べます", "toast_moved_cur": "「現在参加中」に移しました", "toast_moved_fut": "「これから申請」に移しました", "toast_pick_first": "制度を1つ以上選んでください", "money_zero": "0ウォン", "prompt_header": "[2027 韓国 若者支援金 順番・重複チェック結果]", "prompt_now": "· 現在 受給・参加中：{list}", "prompt_fut": "· これから申請予定：{list}", "prompt_none": "なし", "prompt_verdict": "· 判定：{icon} {headline}（{big}）", "prompt_issue": "· 注意：{title} — {penalty} / 解決：{fix}", "prompt_order": "· おすすめ順番：{steps}", "prompt_step": "{n}) {name}{wait}", "prompt_wait": "（{after} 終了後 {months}か月後）", "prompt_wait0": "（{after} 終了後すぐ）", "prompt_question": "質問：私の状況で、この順番で申請するのが正しいですか？見落としている制度や、もっと有利な順番があれば教えてください。", "prompt_basis": "· 確認日 {d} · このツールは公開指針に基づく参考用です。最終判定は雇用センター・Bokjiroでの確認が必要です。", "aria_lang": "言語を選択", "feedback_btn": "💬 誤りを報告・意見を送る", "feedback_note": "匿名 Google フォーム · ログイン・メール収集なし"}, "phrases": {"지금 중복": "現在重複", "신청 불가": "申請不可", "동시 불가": "同時不可", "동시 불가 · 순차 OK": "同時不可・順番ならOK", "택일": "どちらか一方", "지금 수당 0원": "現在手当0", "겹치면 수당 0원": "重なると手当0", "순서 거꾸로": "順番が逆", "요건 충돌": "要件が衝突", "순서 필요": "順番が必要", "동시 보유 불가 · 갈아타기 가능": "同時保有不可・乗換可", "지금 겹쳐 받고 있어요": "今、重複して受け取っています", "둘 중 하나만 고를 수 있어요": "どちらか一方しか選べません", "요건이 깨지는 조합이 있어요": "要件が崩れる組み合わせがあります", "지금 상태로는 신청이 막혀요": "今の状態では申請できません", "순서가 거꾸로예요 — 소급되지 않아요": "順番が逆です — 遡及されません", "순서·기간만 조절하면 손해 없어요": "順番・時期を調整すれば損はありません", "겹침·순서 함정 없어요": "重複・順番の落とし穴はありません", "제도를 골라 주세요": "制度を選んでください", "한쪽을 정리해야 합니다. 아래 1번 카드부터 확인하세요.": "片方を整理する必要があります。下の1番目のカードから確認してください。", "같은 트랙의 제도라 택일이 필요합니다.": "同じトラックの制度なので、どちらか一方を選ぶ必要があります。", "겹치면 안 되는 조합은 아래 추천 순서대로 나눠 받으세요.": "重ねられない組み合わせは、下のおすすめ順番で分けて受け取ってください。", "고른 순서대로 신청하면 됩니다.": "下の順番で申請すれば大丈夫です。", "지금 참여 중인 제도끼리 충돌하는 규칙이 없습니다.": "現在参加中の制度どうしで衝突するルールはありません。", "아래 추천 순서를 참고하세요.": "下のおすすめ順番を参考にしてください。", "최대 손해 위험(추정)": "最大の損リスク（推定）", "방치하면 놓칠 수 있는 돈(추정)": "放っておくと逃すかもしれないお金（推定）", "피할 수 있는 손해 없음": "避けられる損はありません"}, "meta": {"disclaimer": "本ツールは公開指針に基づく参考用シミュレーターです。最終的な受給資格・重複の有無は、管轄の雇用センターまたはBokjiroで必ず確認してください。", "privacy_note": "氏名・連絡先・地域・所得などの個人情報は受け取りません。選択表示はサーバーに送信されず、この端末にのみ保存されます。", "loss_note": "損害額は公開金額に基づく最大値の推定で、実際の受給額は個々の状況によって異なります。", "help_names": ["雇用労働部 カスタマーセンター（1350）", "Bokjiro（129）", "韓国信用金融振興院 — 青年未来貯蓄（1397）", "資産形成支援コールセンター（1522-3690）"]}, "groups": {"취업·소득": "就職・所得", "훈련·자격": "訓練・資格", "자산형성": "資産形成", "주거": "住居", "일자리": "仕事"}, "presets": {"p1": {"label": "公共勤労 + 就職支援Ⅰ", "tag": "🔴 ブロック"}, "p2": {"label": "失業給付 + 就職支援Ⅰ", "tag": "🔴 6か月待ち"}, "p3": {"label": "訓練が先 + 就職支援Ⅰ", "tag": "🟠 順番が逆"}, "p4": {"label": "無職スタート3制度の順番", "tag": "🟠 順番どおりならOK"}, "p5": {"label": "青年跳躍口座 → 未来貯蓄 乗換", "tag": "🟠 順番注意"}, "p6": {"label": "2027 初就職 + 就職支援Ⅰ + 家賃", "tag": "🔴 どちらか一方"}}, "programs": {"nep1": {"name": "国民就職支援制度 Ⅰ類型", "short": "就職支援Ⅰ", "status_label": "2027 月65万ウォン反映", "amount": "求職促進手当 月65万ウォン×6か月（最大390万ウォン）＋就職成功手当 最大150万ウォン", "eligibility": ["満15〜69歳（青年特例は満15〜34歳、兵役期間を最大3年加算）", "要件審査型：世帯所得が中央値の60%以下・財産4億ウォン（青年は5億）以下・直近2年で100日または800時間以上の就労", "選抜型（青年特例）：世帯所得が中央値の120%以下・財産5億ウォン以下・就労経験不問、予算の範囲で選抜", "本人の月平均所得が単身世帯の中央値60%未満"], "caveat": "2027年から15〜34歳の青年類型は「2027 青年初就職支援制度」に拡大・改編されます（雇用労働部告示 第2026-552号）。12月3日の確定予算発表では月65万ウォンが新制度の項目にのみ記載されているため、2027年のⅠ類型全体への適用可否と予算規模は、2027年本告示と雇用24の金額表示で再確認が必要です。扶養家族加算：1人月10万ウォン、最大40万ウォン。", "step_tip": "参加申請 → 受給資格審査（約1か月）→ 担当カウンセラーと就職活動計画（IAP）を作成。内定学習カードの訓練はIAP作成後に始めないと自己負担の軽減が適用されません。"}, "nep2": {"name": "国民就職支援制度 Ⅱ類型", "short": "就職支援Ⅱ", "status_label": "青年は所得不問", "amount": "現金手当なし · 参加手当15万ウォン＋プログラム手当3〜10万ウォン＋参加奨励手当 最大10万ウォン（最大35万ウォン）", "eligibility": ["青年（満15〜34歳、兵役加算）：所得・財産・就労経験を問わず参加可能", "満35〜69歳：世帯所得が中央値の100%以下、特定層は所得基準を緩和", "毎月の求職促進手当はなく、相談・訓練・職場経験などの就職支援サービスはⅠ類型と同じ"], "caveat": "2026年1月1日以降の申請者から、従来の訓練参加支援手当（月最大28万4千ウォン）が廃止され、参加手当・参加奨励手当の仕組みに変わりました（雇用労働部告示 第2025-401号）。2027年度の金額・細則は新しい告示で再確認が必要です。", "step_tip": "Ⅰ類型を先に申請し、落選したらⅡ類型への切替を相談してください。Ⅱ類型の手当は1回限りなので、Ⅰ類型との差が大きいです。"}, "card": {"name": "国民内日学習カード", "short": "学習カード", "status_label": "5年300万ウォン枠", "amount": "訓練費 5年300万ウォン（要件を満たせば最大500万ウォン）· 訓練奨励金 月最大11万6千ウォン", "eligibility": ["失業者・在職者など、就職・職務能力向上のための訓練が必要な人", "カード発給と国民就職支援制度の参加は別々で、併用できます", "自己負担率は課程の3年平均就職率の区間別：一般15〜55%、就職支援Ⅰ・Ⅱ特定層0〜20%、Ⅱ類型の青年・中高年15〜50%"], "caveat": "訓練奨励金は総訓練時間140時間以上・単位期間の出席率80%以上の課程（一般失業者）が対象で、遠隔訓練・外国語・法定職務課程は支給されません。就職支援Ⅰは訓練時間に関係なく出席率80%以上で対象ですが、求職促進手当の受給期間と重なると支給されません（国民内日学習カード運営規則 第50条、雇用労働部告示 第2026-39号）。正確な自己負担額は雇用24の課程画面の「自己負担額」で確認してください。", "step_tip": "就職支援（または青年初就職支援）の参加確定・IAP作成の後で課程を決済・開始してください。先に始めると自己負担の軽減は遡及されません。"}, "unemp": {"name": "失業給付（求職給与）", "short": "失業給付", "status_label": "2027 下限 68,480ウォン", "amount": "離職前の1日平均賃金の60% × 所定給付日数120〜270日（2027年離職者の1日下限 68,480ウォン）", "eligibility": ["離職前18か月のうち被保険者単位期間180日以上", "非自発的離職など受給資格要件を満たすこと", "再就職活動（失業認定）の履行"], "caveat": "2027年1月1日以降の離職者の下限額は68,480ウォン（最低賃金10,700ウォン×80%×8時間）で確定ですが、上限額（現行68,100ウォン）は下限の103%連動の施行令改正前です。週6日支給・保険料率引上げなどの制度改編は、2026-12-16時点で国会・施行令の手続きが終わっていません。自発的離職の青年への生涯1回支給は2027年予算案に反映されていません。", "step_tip": "離職日の翌日から12か月以内に所定給付日数をすべて受給する必要があるので、まず受給資格を確認してください。"}, "pubwork": {"name": "自治体の公共勤労・直接雇用", "short": "公共勤労", "status_label": "自治体ごとに募集", "amount": "自治体ごとの時給・勤務時間による（事業の告知で確認）", "eligibility": ["居住地の市・郡・区の告知にある年齢・所得・世帯要件", "財政支援の直接雇用事業（統合情報ネットワークで直接雇用に分類）"], "caveat": "自治体の告知ごとに除外対象（失業給付受給者、国民就職支援制度の参加者など）と勤務期間が異なります。申請前に対象告知の「選抜除外対象」を必ず確認してください。", "step_tip": "参加中・終了後6か月は就職支援Ⅰの申請ができません。就職支援を優先するなら、公共勤労を延期するか諦めてください。"}, "savings": {"name": "青年内日貯蓄口座", "short": "内日貯蓄", "status_label": "2027 第1四半期告知予定", "amount": "本人 月10万ウォン＋政府の勤労所得奨励金 月30万ウォン → 3年で1,440万ウォン＋利息", "eligibility": ["満15〜39歳（申請月基準）", "世帯の所得認定額が中央値の50%以下", "本人の勤労・事業所得が月10万ウォン以上"], "caveat": "2026年から中央値50%超〜100%区間の新規募集は停止されました。2027年の新規3万5千人規模の予算は確定していますが、加入日程・詳細基準は2027年第1四半期の告知前です。失業給付・公共勤労（人件費全額支援の仕事）・勤労奨学金・育児休職給与は勤労所得として認められません。", "step_tip": "申請・選定の後、ハナ銀行で口座を開設。3年間の勤労維持・自立力量教育10時間・資金活用計画書が満期支給の要件です。"}, "leap": {"name": "青年跳躍口座", "short": "青年跳躍口座", "status_label": "新規加入終了", "amount": "5年満期 · 月最大70万ウォン · 政府拠出金 月最大3万3千ウォン＋利子所得非課税", "eligibility": ["2025年12月31日までに加入した既存の加入者のみ維持・満期受給が可能", "新規加入は終了（非課税の日没）"], "caveat": "2025年12月に新規加入が終了しました。すでに保有している場合のみ「満期まで維持」か「青年未来貯蓄へ乗り換え」を選べます。", "step_tip": "すでに跳躍口座を持っているなら、未来貯蓄の申請・口座開設を先に済ませてから「青年未来貯蓄加入目的の特別中途解約」を申請してください。先に解約すると拠出金・非課税を失います。"}, "future": {"name": "青年未来貯蓄", "short": "未来貯蓄", "status_label": "第3回募集 2027年第1四半期予定", "amount": "3年満期 · 月最大50万ウォン · 政府拠出金 一般型6%・優待型12%（2027年優待型15%予定）＋非課税", "eligibility": ["満19〜34歳（兵役期間を最大6年加算）", "2026年基準の一般型は総給与7,500万ウォン以下など → 2027年第3回から一般型の所得要件を撤廃予定"], "caveat": "2026年の第2回募集（口座開設 11月16〜27日）は終了し、第3回は2027年第1四半期予定です。一般型の所得要件撤廃・優待型拠出金15%（地方中小企業25%）は予算確定事項ですが、租税特例制限法施行令の改正と第3回告知を経て効力が生じます。第3回の乗換可否も告知前です。", "step_tip": "乗換は ① 未来貯蓄の申請・承認 → ② 未来貯蓄口座の開設 → ③ 青年跳躍口座の特別中途解約 の順。跳躍口座を先に解約すると乗換できません。"}, "rent": {"name": "青年家賃支援", "short": "青年家賃", "status_label": "2027予算確定 · 3月申請予定", "amount": "実際の家賃の範囲で 月最大20万ウォン×24か月（最大480万ウォン、基礎・次上位は48か月）", "eligibility": ["満18〜34歳（兵役期間に応じ最大37歳）", "親と別居する無住宅の青年", "青年世帯 所得が中央値の100%以下（単身 月274万ウォン）· 財産1億2,200万ウォン以下", "親世帯 所得が中央値の140%以下 · 財産4億7千万ウォン以下"], "caveat": "2027年の予算（2,694億ウォン）は確定しましたが、詳細な資格・財産基準・申請日程は国土交通部の募集告知（2027年3月予定、暫定）で最終決定されます。国土部・自治体の青年家賃を受けている間は申請できず、住居給与受給者は家賃分を差し引いた金額のみ受け取ります。2027年から大学生の住居安定奨学金は青年家賃に統合されます。", "step_tip": "Bokjiro または住所地の行政福祉センターで本人が申請。賃貸借契約書・家賃振込履歴を前もって準備してください。"}, "jobleap": {"name": "青年雇用跳躍奨励金", "short": "雇用跳躍奨励金", "status_label": "2027予算確定 · 指針確認", "amount": "事業主支援 月60万ウォン×最大12か月（最大720万ウォン）＋非首都圏青年の勤続インセンティブ（2026年 最大720万ウォン → 2027年政府案 最大1,800万ウォン）", "eligibility": ["満15〜34歳の正規職新規採用青年（兵役履行時は最大39歳）", "5人以上の優先支援対象企業など、事業主が申請", "週所定労働時間28時間以上、最低賃金以上、月平均賃金450万ウォン以下（2026年基準）"], "caveat": "青年本人ではなく事業主が申請する制度です。2027年の人員（16万人）・予算（9,810億ウォン）は確定しましたが、1人当たりの支給額・対象企業・要件は2027年事業運営指針で確定します（非首都圏最大1,800万ウォン・首都圏480万ウォンは政府案）。", "step_tip": "採用会社が参加申請をしたか、採用日から3か月以内に申請したかを人事担当者に確認してください。"}, "firstjob": {"name": "2027 青年初就職支援制度（K-ユースギャランティー）", "short": "青年初就職支援", "status_label": "予算確定 · 詳細告知待ち", "amount": "求職促進手当 月65万ウォン×6か月（12万人）＋参加手当 最大25万ウォン（4万人）＋就職支援サービス · 予算3,793億ウォン", "eligibility": ["満15〜34歳（兵役期間加算）", "所得・財産要件を満たす青年12万人：求職促進手当（世帯所得が中央値の120%以下・財産5億ウォン以下、政府案基準）", "所得・財産要件を超える青年4万人：就職支援サービス＋参加手当 最大25万ウォン", "就労経験がなくても参加可能"], "caveat": "2026-12-16時点で予算のみ確定し、詳細な施行告知前です。正確な対象・所得・財産基準、支給期間、申請開始日、既存の国民就職支援制度との関係は、後続告知と雇用24で確認が必要です。2027年から既存の国民就職支援制度Ⅰ・Ⅱ類型の青年類型はこの制度に拡大・改編されます。", "step_tip": "詳細告知が出たら雇用24で申請。今すぐ必要なら、現行の国民就職支援制度で先に相談・申請できます。"}, "challenge": {"name": "青年挑戦支援事業（2027 青年挑戦成長支援事業）", "short": "青年挑戦", "status_label": "2027 統合改編予定", "amount": "2026年基準 短期50万ウォン / 中期 最大220万ウォン / 長期 最大350万ウォン（2027年指針で確認）", "eligibility": ["満18〜34歳（兵役履行時は最大39歳）", "申請日の前6か月以上、就職・教育・職業訓練の履歴がないこと", "求職断念青年カウンセラー問答表で21点以上（30点満点）"], "caveat": "2027年から青年成長プロジェクトと統合し「青年挑戦成長支援事業」として運営予定です（政府案 903億ウォン・6.7万人）。参加手当・募集日程・詳細基準は2027年施行指針の前です。高校卒業（予定）後に進学しない場合など、6か月要件の例外があります。", "step_tip": "雇用24で申請 → 運営機関の初期相談・問答表 → 課程配定。事業の申請日基準で「直近6か月」の履歴を確認します。"}}, "relations": {"unemp__nep1": {"title": "失業給付の受給中・終了後6か月は就職支援Ⅰ類型に参加できません", "why": "求職給与を受けている、または最後の支給日の翌日から6か月経過していない場合、国民就職支援制度Ⅰ類型（青年特例を含む）の受給資格は認められません。逆にⅠ類型に参加中は失業給付と重複支給されず、参加を整理してから失業給付を受けられます。", "penalty": "求職促進手当6か月分（最大390万ウォン）の遅延・喪失リスク", "fix": "失業給付を最後まで受給し、6か月経ってからⅠ類型を申請してください。急ぐなら失業給付が終わる日からⅡ類型（最大35万ウォン）へ切り替えられます。", "fix_now": "今は失業給付を受給中なので、最後まで受けて6か月後にⅠ類型を申請できます。急ぐなら支給終了日の翌日からⅡ類型（最大35万ウォン）へ切り替えてください。", "caveat": "自治体の告知・個人の所得・財産によってⅠ類型の選抜可否が変わり、青年特例は予算の範囲で選抜されます。2027年の青年類型は青年初就職支援制度に改編予定なので告知の再確認が必要です。", "basis": "雇用24 国民就職支援制度の参加制限 · 雇用24 FAQ · 求職者就職促進及び生活安定支援に関する法律 第7条"}, "unemp__nep2": {"title": "失業給付の受給中は就職支援Ⅱ類型も不可 — 終了後すぐなら可能", "why": "Ⅱ類型は求職給与の受給中は参加できませんが、受給が終われば6か月待たずにすぐ参加できます。", "penalty": "参加手当など最大35万ウォンの遅延", "fix": "失業給付の受給が終わったら、すぐに就職支援Ⅱ類型を申請してください。", "fix_now": "今は失業給付を受給中なので、支給が終わる日にⅡ類型を申請してください。", "caveat": "Ⅱ類型の所得基準は特定層・自治体によって異なる場合があり、受給終了後の即時参加可否は管轄雇用センターでの確認が必要です。", "basis": "雇用24 国民就職支援制度の参加制限 · 雇用24 FAQ"}, "unemp__challenge": {"title": "失業給付の受給中・終了後6か月は青年挑戦支援事業に参加できません", "why": "求職給与を受けている、または支給が終わった日から6か月経過していない場合、青年挑戦支援事業に参加できません（受給資格はあるが実際に受け取っていない場合は参加可能）。", "penalty": "青年挑戦の参加手当（2026年 長期最大350万ウォン）の遅延", "fix": "失業給付を受けた後は、6か月経過した時点で青年挑戦支援事業を申請してください。", "fix_now": "今は失業給付を受給中なので、支給終了日から6か月後に青年挑戦支援事業を申請してください。", "caveat": "参加制限は運営機関・自治体の告知によって詳細が異なる場合があり、受給資格のみで実際に受給していない場合は例外です。", "basis": "2026年 青年挑戦支援事業 参加制限対象（自治体告知）· 雇用24 制度案内"}, "unemp__card": {"title": "失業給付の受給中は訓練奨励金が0ウォン（訓練の受講は可能）", "why": "求職給与の受給中に国民内日学習カードで訓練を受けることは可能で、再就職活動として認められる場合がありますが、訓練奨励金は求職給与の受給期間と重なると支給されません。受給終了後に続く期間は支給される場合があります。", "penalty": "受給期間と重なる間は訓練奨励金が未支給（月最大11万6千ウォン）", "fix": "課程の長さと失業給付の終了日を比べて開始日を決めてください。雇用センターの「訓練指示」を受けると職業能力開発手当（1日10,320ウォン）と訓練延長給付を受けられる場合があります。", "fix_now": "今は失業給付の受給中なので、その期間は訓練奨励金が出ません。失業給付の終了後に合わせて課程を始めてください。", "caveat": "受給期間・課程の長さ・雇用センターの訓練指示の有無で変わり、職業能力開発手当・訓練延長給付は要件を満たす場合のみです。", "basis": "雇用労働部 1350 回答 · 雇用24 案内 · 国民内日学習カード運営規則 第50条"}, "pubwork__nep1": {"title": "公共勤労の参加中・終了後6か月は就職支援Ⅰ類型に参加できません", "why": "財政支援の雇用事業（公共勤労などの直接雇用）に参加中、または終了した日から6か月経過していない場合、国民就職支援制度Ⅰ類型（青年特例を含む）に参加できません。例外はありません。", "penalty": "求職促進手当6か月分（最大390万ウォン）の放棄・6か月以上の遅延", "fix": "就職支援Ⅰ類型を先に申請・参加し、公共勤労はその後へ延期するか諦めてください。公共勤労を先にした場合は、終了後6か月の待機が必要です。", "fix_now": "今は公共勤労中なので、終了後6か月経ってからⅠ類型を申請できます。Ⅰ類型を優先するなら公共勤労の参加を整理し、Ⅰ類型を先に申請してください。", "caveat": "自治体の告知の参加期間・除外対象によって変わり、個人の所得・財産によってⅠ類型の選抜可否が変わります。", "basis": "雇用24 国民就職支援制度の参加制限（財政支援雇用事業の参加者）· 同法施行令 第5条"}, "pubwork__nep2": {"title": "公共勤労の参加中は就職支援Ⅱ類型が不可 — 終了後すぐ可能", "why": "Ⅱ類型は財政支援の雇用事業に参加中の間は参加できませんが、終了後は待機期間なしですぐ参加できます。", "penalty": "参加手当など最大35万ウォンの遅延", "fix": "公共勤労が終わったら、すぐに就職支援Ⅱ類型を申請してください。", "fix_now": "今は公共勤労中なので、参加が終わる日にⅡ類型を申請できます。", "caveat": "自治体の事業の種類（直接雇用の分類かどうか）によって参加制限の適用が変わる場合があるので告知の確認が必要です。", "basis": "雇用24 国民就職支援制度の参加制限（Ⅱ類型：参加中の人は不可、終了後は参加可能）"}, "pubwork__unemp": {"title": "公共勤労と失業給付は実質的に一緒にはもらえません", "why": "公共勤労は通常、週15時間以上・数か月単位の勤務なので雇用保険法上の「就職」とみなされ、その日から求職給与が止まります（働いた日は所得申告・該当日数の控除）。一部の自治体は受給者を選抜段階で除外します。", "penalty": "失業給付の停止・日数の控除、自治体によっては申請自体が除外される場合あり", "fix": "失業給付を先に受けてから公共勤労を申請してください。申請前に自治体告知の除外対象と、管轄雇用センターの失業認定基準を確認してください。", "fix_now": "今は公共勤労中なので、失業認定担当者に勤務・所得を先に申告して重ならないようにしてください。失業給付を優先するなら公共勤労を整理してから申請します。", "caveat": "自治体告知の選抜除外対象と勤務時間・期間によって変わり、失業認定は管轄雇用センターの個別判断です。", "basis": "雇用保険法施行規則 第92条（就職の認定基準）· 雇用労働部 1350 相談 · 自治体告知"}, "pubwork__savings": {"title": "公共勤労の所得は青年内日貯蓄口座の「勤労所得」として認められません", "why": "青年内日貯蓄口座は本人の勤労・事業所得が月10万ウォン以上必要です。国・自治体が人件費全額を負担する公共勤労などの所得は勤労所得から除外されます。", "penalty": "公共勤労だけでは加入要件を満たせず、政府支援金3年分（最大1,080万ウォン）を逃す", "fix": "月10万ウォン以上の勤労・事業所得がある状態で申請してください。公共勤労と併用する場合は、他の勤労・事業所得が認められるか住民センターで確認してください。", "fix_now": "今は公共勤労の所得だけなら、加入要件（月10万ウォン以上の勤労所得）を満たしません。他の勤労・事業所得がある状態で申請するか、住民センターで確認してください。", "caveat": "2027年の所得・財産基準と勤労所得の認定範囲は第1四半期の告知で変わる場合があります。", "basis": "資産形成ポータル 青年内日貯蓄口座の支援対象・除外所得の案内"}, "unemp__savings": {"title": "失業給付は青年内日貯蓄口座の「勤労所得」として認められません", "why": "青年内日貯蓄口座は本人の勤労・事業所得が月10万ウォン以上必要で、失業給付は勤労所得として認められません。", "penalty": "失業給付だけの期間は加入要件を満たせず、政府支援金3年分（最大1,080万ウォン）を逃す", "fix": "月10万ウォン以上の勤労・事業所得ができてから申請してください。2027年の募集日程は第1四半期の告知で確認。", "fix_now": "今は失業給付だけなら、加入要件（月10万ウォン以上の勤労所得）を満たしません。勤労・事業所得ができてから申請してください。", "caveat": "2027年の所得基準（中央値50%以下）と勤労所得の認定範囲は第1四半期の告知で変わる場合があります。", "basis": "資産形成ポータル 青年内日貯蓄口座の支援対象・除外所得の案内"}, "nep1__card_order": {"title": "学習カードの訓練は就職支援Ⅰ類型の確定・IAP作成の後に始めないと自己負担の軽減がありません", "why": "国民就職支援制度の参加者として確定し、担当カウンセラーと就職活動計画（IAP）を作った後に訓練を始めると、自己負担率が0〜20%に軽減されます。IAPの前に一般訓練生として始めると自己負担額が先に確定し、後でIAPを作っても既に払った自己負担は遡及軽減されません。", "penalty": "自己負担の差額 約10〜18万ウォン（訓練費41万ウォンの例）が遡及不可", "fix": "① 就職支援Ⅰの申請・選定 → ② IAP作成 → ③ 学習カードで課程の決済・開始 の順に進めてください。", "fix_now": "すでに訓練を始めた場合、自己負担の軽減は遡及されません。次の課程からは就職支援Ⅰの確定 → IAP → 訓練開始 の順に進めてください。", "caveat": "自己負担率は課程の3年平均就職率の区間・職種によって異なり、訓練機関によって決済時期が違う場合があるので、雇用24の課程画面の「自己負担額」で確認が必要です。", "basis": "雇用労働部 1350 回答（2026-01-26）· 国民内日学習カード運営規則 別表4"}, "nep1__card_loss": {"title": "求職促進手当の受給期間は訓練奨励金が重なって支給されません", "why": "国民内日学習カード運営規則 第50条により、就職活動支援目的の手当（就職支援Ⅰの求職促進手当など）を受ける期間と訓練期間が重なると訓練奨励金は支給されません。求職促進手当（月65万ウォン）のほうが訓練奨励金（月最大11万6千ウォン）より大きいです。", "penalty": "訓練奨励金 月最大11万6千ウォンの未支給（6か月で最大69万6千ウォン）", "fix": "6か月の求職促進手当の期間が終わってから訓練を始めると訓練奨励金を受けられます。または求職促進手当を選んでください。", "fix_now": "今は求職促進手当の受給中なので、その期間は訓練奨励金が出ません。6か月の手当期間が終わってから訓練を始めるか、求職促進手当を選んでください。", "caveat": "訓練時間・出席率・課程の種類（遠隔訓練など）によって訓練奨励金の支給可否が変わり、個人の所得によって減額される場合があります。", "basis": "国民内日学習カード運営規則 第50条（雇用労働部告示 第2026-39号）"}, "nep2__card_order": {"title": "Ⅱ類型もIAP作成の後に訓練を始めないと自己負担が軽減されません", "why": "就職支援Ⅱ類型の参加者として確定しIAPを作った後に訓練を始めると、青年・中高年は自己負担率15〜50%、特定層は0〜20%に軽減されます。その前に一般訓練生として始めると遡及軽減されません。", "penalty": "自己負担の差額 約6〜12万ウォン（訓練費41万ウォンの例）が遡及不可", "fix": "① 就職支援Ⅱの参加確定 → ② IAP作成 → ③ 学習カードの課程開始 の順に進めてください。", "fix_now": "すでに訓練を始めた場合、自己負担の軽減は遡及されません。次の課程からはⅡ類型の確定 → IAP → 訓練開始 の順に進めてください。", "caveat": "Ⅱ類型の参加類型（青年・中高年・特定層）と課程別の就職率区間によって自己負担率が異なります。", "basis": "雇用労働部 1350 回答 · 国民内日学習カード運営規則 別表4"}, "nep1__nep2": {"title": "就職支援Ⅰ類型とⅡ類型はどちらか一方にしか参加できません", "why": "国民就職支援制度はⅠ類型またはⅡ類型のいずれかで参加します。Ⅰ類型の申請が落選した場合はⅡ類型に切り替えて参加できます。", "penalty": "同時参加不可 — 重複申請は整理が必要", "fix": "Ⅰ類型を先に申請し、落選したらⅡ類型への切替を相談してください。", "caveat": "個人の所得・財産・世帯状況によってⅠ類型の選抜可否が変わり、落選後のⅡ類型切替は管轄雇用センターでの相談が必要です。", "basis": "雇用24 国民就職支援制度の類型別参加案内"}, "nep1__firstjob": {"title": "2027年は就職支援Ⅰ（青年）と青年初就職支援制度が同じトラックです", "why": "雇用労働部告示 第2026-552号は、2027年から国民就職支援制度Ⅰ・Ⅱ類型の青年類型を「青年初就職支援制度」に拡大・改編すると明らかにしました。2つの制度の求職促進手当を別々に受け取るのではなく、1つを選ぶ仕組みです。", "penalty": "2制度の同時受給不可 — どちらか一方", "fix": "2027年は青年初就職支援制度の告知を先に確認し、詳細基準が出る前は現行の就職支援Ⅰで相談してください。", "caveat": "2027年 青年初就職支援制度の詳細な対象・基準・申請時期は後続告知の前なので、個人の状況による適用は告知後に確認が必要です。", "basis": "雇用労働部告示 第2026-552号（2026-12-02）— 2027年 国民就職支援制度の変更事項"}, "nep2__firstjob": {"title": "2027年は就職支援Ⅱ（青年）と青年初就職支援制度が同じトラックです", "why": "2027年から国民就職支援制度Ⅱ類型の青年類型も青年初就職支援制度（サービス・参加手当 最大25万ウォン）に拡大・改編されます。2つを別々に受けるのではありません。", "penalty": "2制度の同時参加不可 — どちらか一方", "fix": "青年初就職支援制度の告知が出たらそちらで申請し、それまでは現行の就職支援Ⅱを利用してください。", "caveat": "2027年 青年初就職支援制度の詳細な対象・基準・申請時期は後続告知の前なので、個人の状況による適用は告知後に確認が必要です。", "basis": "雇用労働部告示 第2026-552号（2026-12-02）"}, "nep1__challenge": {"title": "就職支援Ⅰ類型と青年挑戦支援事業は原則として一緒にできません", "why": "国民就職支援制度に参加して支援を受けている間は青年挑戦支援事業に参加できません（Ⅰ類型のIAPで青年挑戦の短期を連携した場合のみ例外、その場合も参加手当と求職促進手当の重複支給は不可）。Ⅰ類型の終了後、中・長期課程は6か月経ってから、短期は要件を満たせばすぐに参加できます。", "penalty": "重複参加不可 · Ⅰ類型を先にすると青年挑戦の中・長期は6か月後", "fix": "青年挑戦を先に修了してから就職支援Ⅰへ連携する順番が、待ち時間なしで済みます。", "fix_now": "今は就職支援Ⅰに参加中なので、終了後6か月経ってから青年挑戦の中・長期課程に参加できます（短期は要件を満たせばすぐ可能）。", "caveat": "青年挑戦の参加制限とIAP連携の可否は運営機関・自治体の告知で変わる場合があり、個人の履歴（就職・訓練）による判定は相談が必要です。", "basis": "2026年 青年挑戦支援事業 募集告知（別紙3 国民就職支援制度の重複参加基準）· 雇用24 案内"}, "nep2__challenge": {"title": "就職支援Ⅱ + 青年挑戦：原則不可、条件によって例外あり", "why": "Ⅱ類型の参加中は原則として青年挑戦支援事業への参加が制限されますが、Ⅱ類型で職業訓練・職場経験に参加していない（または参加前の）場合は重複参加が可能という運営基準があります。最終判断は運営機関の確認が必要です。", "penalty": "運営機関の確認が必要 — 重複参加は整理される場合あり", "fix": "2つを併せて考えるなら、申請前に青年挑戦の運営機関と管轄雇用センターにⅡ類型の参加状況を伝えて確認してください。", "caveat": "Ⅱ類型の訓練・職場経験への参加有無など個別状況で変わり、2027年の統合事業の指針が出ると基準が変わる場合があります。", "basis": "2026年 青年挑戦支援事業 募集告知 — 国民就職支援制度Ⅱ類型の重複参加基準"}, "card__challenge": {"title": "訓練を先に受けると青年挑戦の「直近6か月の空白」要件が崩れます", "why": "青年挑戦支援事業は申請日の前6か月以上、就職・教育・職業訓練の履歴がないことが必要です。学習カードで訓練を受けるとその履歴が残り、修了後6か月経ってからでないと中・長期課程に参加できません。", "penalty": "青年挑戦の参加手当（2026年 長期最大350万ウォン）が6か月以上遅延・機会喪失", "fix": "青年挑戦支援事業を先に修了してから学習カードの訓練を始めてください（修了後の就職支援連携も可能）。", "fix_now": "今は訓練中なので、修了後6か月経ってから青年挑戦の中・長期に参加できます。次回は青年挑戦を先に検討してください。", "caveat": "高校卒業（予定）後に進学しない場合など6か月要件の例外があり、常時勤務・教育・職業訓練の履歴の認定基準は個別状況で異なります。", "basis": "雇用24 青年挑戦支援事業 参加対象（申請前6か月の就職・教育・職業訓練の履歴なし）"}, "leap__future_same": {"title": "青年跳躍口座と青年未来貯蓄は同時に保有できません", "why": "2つの商品は原則として重複加入が制限されます。青年跳躍口座の加入者は「青年未来貯蓄加入目的の特別中途解約（乗換）」でのみ移れ、跳躍口座を満期まで維持した人は未来貯蓄の加入対象になりません。", "penalty": "同時保有不可 — 乗換以外に両方は持てない", "fix": "未来貯蓄へ移すには：未来貯蓄の申請・承認 → 未来貯蓄口座の開設 → 跳躍口座の特別中途解約 の順に進めてください。", "fix_now": "跳躍口座はまだ解約しないでください。未来貯蓄の申請・承認 → 口座開設 → 跳躍口座の特別中途解約 の順に進めてください。", "caveat": "既存の跳躍口座の払込期間・満期到来の有無と加入時の年齢によって乗換可否が異なります。", "basis": "金融委員会 青年跳躍口座→青年未来貯蓄の乗換手続き案内（2026-06-15）"}, "leap__future_order": {"title": "跳躍口座を先に解約すると乗換として認められません", "why": "青年未来貯蓄の加入承認 → 未来貯蓄口座の開設 → 「青年未来貯蓄加入目的の青年跳躍口座 特別中途解約」の順でなければ、既存の払込分の政府拠出金と非課税が維持されません。跳躍口座を一般解約したり先に解約したりすると乗換は不可能です。", "penalty": "跳躍口座を先に解約すると政府拠出金・非課税を失う", "fix": "未来貯蓄の申請・審査承認を受けて口座を先に開設し、同じ口座開設期間内に跳躍口座の特別中途解約を申請してください。", "fix_now": "跳躍口座はまだ解約しないでください。未来貯蓄の申請・承認 → 口座開設 → 特別中途解約 の順に進めてください。", "caveat": "2027年第3回募集の乗換可否と口座開設期間は告知前で、年齢要件を超えると乗換が制限される場合があります。", "basis": "金融委員会 青年未来貯蓄 第2回加入申請の案内（2026-10-15）· 韓国信用金融振興院 連携加入案内"}, "savings__leap": {"title": "青年内日貯蓄口座と青年跳躍口座は重複加入できます", "why": "福祉部の資産形成支援事業の類似事業・重複可能リストに青年跳躍口座が入っています。", "penalty": "", "fix": "", "caveat": "自治体独自の青年通帳（ソウル希望ダブルなど）は重複不可の場合があるため、居住地の自治体事業との重複可否は別途確認が必要です。", "basis": "資産形成ポータル 類似事業の重複可能リスト · 2026年 資産形成支援事業 指針"}, "savings__future": {"title": "青年内日貯蓄 + 青年未来貯蓄：両方の機関に先に確認してください", "why": "金融委員会は青年未来貯蓄と他部署の資産形成商品の同時加入を原則的に認めると案内していますが、福祉部の重複可能リストには青年未来貯蓄がまだありません。", "penalty": "確認が必要 — 重複と確認されると支援金が返還・中断される場合あり", "fix": "加入前に資産形成支援コールセンター（1522-3690）と韓国信用金融振興院（1397）に両口座の併用可否を確認してください。", "caveat": "福祉部の指針と金融委員会の案内が異なるため、加入時期や口座の種類によって結果が変わる場合があります。", "basis": "金融委員会 同時加入許容の案内（2026-06-15）· 資産形成ポータル 重複可能リスト"}, "jobleap__nep1": {"title": "青年雇用跳躍奨励金と就職支援の就職成功手当は一緒に受け取れます", "why": "2025年1月1日以降の就職者からは、類似事業の支援金受給の有無に関係なく、就職成功手当の支給要件を満たせば支給されます。", "penalty": "", "fix": "", "caveat": "雇用跳躍奨励金は事業主の申請・要件充足によって支給が決まり、自治体の類似奨励金との重複は告知ごとに確認が必要です。", "basis": "雇用労働部 クイックインターネット相談の回答（2025-11-07）· 1350 相談（2025-12-16）"}, "jobleap__nep2": {"title": "青年雇用跳躍奨励金と就職支援Ⅱ類型の就職成功手当は一緒に受け取れます", "why": "2025年1月1日以降の就職者からは類似事業の支援金の受給の有無に関係なく、就職成功手当の支給要件を満たせば支給されるという雇用労働部の回答があります（詳細は雇用センターで確認）。", "penalty": "", "fix": "", "caveat": "雇用跳躍奨励金は事業主の申請・要件充足によって支給が決まり、自治体の類似奨励金との重複は告知ごとに確認が必要です。", "basis": "雇用労働部 1350 相談（2025-12-16）— 重複受給の可否"}, "firstjob__card": {"title": "青年初就職支援制度も、確定・計画作成の後に訓練を始める順番が有利とみられます", "why": "現行の国民就職支援制度のように、参加確定後に就職活動計画（IAP）を作ると学習カードの自己負担が軽減される構造が続くと予想されますが、2027年の詳細な施行指針が出る前なので確認されていません。", "penalty": "詳細指針の確認が必要 — 順番を誤ると自己負担の軽減を受けられない場合あり", "fix": "青年初就職支援制度の詳細告知が出たら、自己負担の軽減・IAP連携の有無を先に確認してから訓練を決済してください。", "caveat": "2027年の詳細な施行指針が出る前の予想で、自己負担軽減の有無・比率は確定していません。", "basis": "雇用労働部 2027 予算カードニュース — 青年初就職支援制度（詳細指針前）"}}}, "zh": {"ui": {"kicker": "2027 申请季准备", "verified_short": "核验日 2026.12.16", "hero_l1": "青年支援金", "hero_l2mark": "顺序·重复", "hero_l2rest": " 检查器", "lead": "能拿多少请到别处查看。这里只需 3 秒，就能看到不会被削减的申请顺序。", "privacy_badge": "🔒 个人信息输入 0 · 不上传服务器", "step1_title": "现在正在领取或参加的", "step1_hint": "没有就跳过。持有学习卡·正在培训也包含在内！", "step2_title": "之后要申请的", "step2_hint": "最多 3 个。若与现在选择的重叠，会自动移到这里。", "preset_title": "快速示例 — 轻触一次，3 秒看结果", "disclaimer_title": "法律免责声明", "footer1": "官方核验日 2026-12-16 · 依据公开的 Work24·雇佣劳动部·Bokjiro·资产形成门户·金融委员会·国土交通部资料", "footer2": "不收集个人信息（姓名·联系方式·地区·收入），选择标记仅保存在本设备。", "cta_empty": "请至少选择一个制度", "cta_go": "查看组合判定", "result_back": "← 重新选择", "result_pill": "制度 {p} · 规则 {r} · v{v}", "v_kicker": "3 秒判定", "v_meta": "制度 {n} 个", "v_basis": "基准 {d}", "stat_danger": "🔴 受阻·冲突 {n}", "stat_warn": "🟠 注意 {n}", "stat_zero": "🔴 注意 0", "stat_caution": "🟡 需确认 {n}", "stat_steps": "🟢 顺序 {n} 步", "stat_ok": "✅ 无冲突 {n}", "fix_label": "一句话解决方案", "sec_issues": "重复·落选注意组合", "sec_issues_cnt": "{n} 项", "sec_issues_empty": "👍 没有相冲突的重复·顺序规则。所选制度可以同时领取。", "sec_caution": "需要确认的组合", "sec_caution_cnt": "{n} 项", "sec_caution_sub": "属于公告前或需要机构确认的项目。", "sec_order": "不吃亏的推荐申请顺序", "sec_order_cnt": "{n} 步", "sec_ok": "可以同时领取的组合", "sec_ok_cnt": "{n} 项", "sec_evidence": "各项目官方依据 & 核验日", "sec_evidence_cnt": "{n} 个", "sec_evidence_sub": "确信度是指通过公开官方资料确认规则的程度。如不足 100%，请在申请前再确认一次。", "badge_caution": "需确认", "badge_ok": "可重复 · 可同时", "conf": "确信度 {p}", "box_penalty": "不利影响", "box_fix": "这样做", "box_caveat": "例外·需确认", "details_caveat": "查看例外·注意事项", "src_official": "官方依据 ↗", "src_date": "核验日 {d}", "state_cur": "● 当前", "state_fut": "○ 计划", "now_label": "NOW", "now_note": "已以当前正在进行的制度为基准计算顺序。", "excl_transfer": "🔁 {from} → {to} — 不可同时持有，只能通过切换手续转移。", "excl_already": "⚖️ 不可同时：{kept} ↔ {dropped} — 已按您选择的 {kept} 为基准排好顺序。", "excl_choose": "⚖️ 不可同时：{kept} ↔ {dropped} — 已以 {kept} 为准排好顺序。", "tl_empty": "没有之后要申请的制度。请在“重新选择”中选择之后要申请的制度。", "tl_wait": "⏳ {after} 结束后 {months} 个月", "tl_imm": "✓ {after} 结束后即可", "tl_foot": "※ 等待期从前一制度参与结束的次日起计算。实际受理日程请查看各公告。", "ev_date": "核验日 {d} · 确信度 {p}", "disclaimer_live": "法律免责声明 · 请务必阅读", "help_line": "咨询电话：{list}", "back_bottom": "← 更改条件后重新判定", "prompt_btn": "💬 问问 Pickle", "ai_note_mini": "所选组合和判定已保存。Pickle 会读取已保存的选择并继续为您解答。", "copy_btn": "🤖 带着我的组合问 AI（一键复制提示词）", "ai_note_web": "把复制的提示词贴到平时使用的 AI 对话窗口中即可。本页不会向外部发送任何内容。", "prompt_href": "2027 청년 지원금 체커에서 내가 고른 제도 조합을 확인해줘. 이 미니앱(d555da64-4005-4d98-a07c-243adf3043e2)에 저장된 내 선택(ybc.cur.*, ybc.fut.*, ybc.summary)을 읽어서 중복·탈락 함정과 추천 신청 순서를 알려줘.", "toast_copied": "提示词已复制到剪贴板。请粘贴到 AI 对话窗口试试。", "toast_copy_fail": "没有剪贴板权限。请长按下方提示词进行复制。", "toast_max_fut": "之后要申请的制度最多只能选择 3 个", "toast_moved_cur": "已移到“现在正在参加”", "toast_moved_fut": "已移到“之后要申请”", "toast_pick_first": "请至少选择一个制度", "money_zero": "0韩元", "prompt_header": "[2027 韩国青年支援金 顺序·重复检查结果]", "prompt_now": "· 目前正在领取/参与：{list}", "prompt_fut": "· 计划之后申请：{list}", "prompt_none": "无", "prompt_verdict": "· 判定：{icon} {headline}（{big}）", "prompt_issue": "· 注意：{title} — {penalty} / 解决：{fix}", "prompt_order": "· 推荐顺序：{steps}", "prompt_step": "{n}) {name}{wait}", "prompt_wait": "（{after} 结束后 {months} 个月）", "prompt_wait0": "（{after} 结束后即可）", "prompt_question": "问题：以我的情况，按这个顺序申请对吗？有没有遗漏的制度或更有利的顺序？", "prompt_basis": "· 基准日 {d} · 本工具基于公开指南仅供参考，最终判定需向雇佣中心·Bokjiro确认。", "aria_lang": "选择语言", "feedback_btn": "💬 报错 · 发送意见", "feedback_note": "匿名 Google 表单 · 不收集登录信息或邮箱"}, "phrases": {"지금 중복": "目前重复", "신청 불가": "无法申请", "동시 불가": "不可同时", "동시 불가 · 순차 OK": "不可同时 · 依次可行", "택일": "二选一", "지금 수당 0원": "目前津贴 0 韩元", "겹치면 수당 0원": "重叠则津贴 0 韩元", "순서 거꾸로": "顺序颠倒", "요건 충돌": "条件冲突", "순서 필요": "需调整顺序", "동시 보유 불가 · 갈아타기 가능": "不可同时持有 · 可切换", "지금 겹쳐 받고 있어요": "现在正在重复领取", "둘 중 하나만 고를 수 있어요": "只能二选一", "요건이 깨지는 조합이 있어요": "有会破坏申请条件的组合", "지금 상태로는 신청이 막혀요": "以目前状态无法申请", "순서가 거꾸로예요 — 소급되지 않아요": "顺序颠倒了 — 不会追溯适用", "순서·기간만 조절하면 손해 없어요": "只要调整顺序·期间就不会有损失", "겹침·순서 함정 없어요": "没有重复·顺序陷阱", "제도를 골라 주세요": "请选择制度", "한쪽을 정리해야 합니다. 아래 1번 카드부터 확인하세요.": "需要先处理其中一项。请从下方第 1 张卡片开始查看。", "같은 트랙의 제도라 택일이 필요합니다.": "属于同一轨道的制度，需要二选一。", "겹치면 안 되는 조합은 아래 추천 순서대로 나눠 받으세요.": "不能重叠的组合，请按下方推荐顺序分开领取。", "고른 순서대로 신청하면 됩니다.": "按下方顺序申请即可。", "지금 참여 중인 제도끼리 충돌하는 규칙이 없습니다.": "目前参与中的制度之间没有冲突规则。", "아래 추천 순서를 참고하세요.": "请参考下方推荐顺序。", "최대 손해 위험(추정)": "最大损失风险（估算）", "방치하면 놓칠 수 있는 돈(추정)": "放任不管可能错失的钱（估算）", "피할 수 있는 손해 없음": "没有可避免的损失"}, "meta": {"disclaimer": "本工具是基于公开指南的参考模拟器，最终领取资格·是否重复请务必向管辖雇佣中心或Bokjiro确认。", "privacy_note": "不收集姓名·联系方式·地区·收入等个人信息。所选标记不会发送到服务器，仅保存在本设备。", "loss_note": "损失金额是基于公开金额的最大估算，实际领取金额因个人情况而异。", "help_names": ["雇佣劳动部客户咨询中心（1350）", "Bokjiro（129）", "韩国信用金融振兴院 — 青年未来储蓄（1397）", "资产形成支援呼叫中心（1522-3690）"]}, "groups": {"취업·소득": "就业·收入", "훈련·자격": "培训·资格", "자산형성": "资产形成", "주거": "居住", "일자리": "就业岗位"}, "presets": {"p1": {"label": "公共工作 + 就业支援Ⅰ", "tag": "🔴 受阻"}, "p2": {"label": "失业补贴 + 就业支援Ⅰ", "tag": "🔴 需等 6 个月"}, "p3": {"label": "先培训 + 就业支援Ⅰ", "tag": "🟠 顺序颠倒"}, "p4": {"label": "无业起步 3 项制度顺序", "tag": "🟠 按顺序则可行"}, "p5": {"label": "青年飞跃账户 → 未来储蓄 切换", "tag": "🟠 注意顺序"}, "p6": {"label": "2027 首次就业 + 就业支援Ⅰ + 房租", "tag": "🔴 二选一"}}, "programs": {"nep1": {"name": "国民就业支援制度 Ⅰ类型", "short": "就业支援Ⅰ", "status_label": "2027 反映月 65 万韩元", "amount": "求职促进津贴 每月 65 万韩元×6 个月（最多 390 万韩元）＋就业成功津贴 最多 150 万韩元", "eligibility": ["满 15～69 岁（青年特例为满 15～34 岁，兵役期间最多加算 3 年）", "条件审查型：家庭收入在中位收入 60% 以下·财产 4 亿韩元（青年 5 亿）以下·最近 2 年内有 100 天或 800 小时以上工作经历", "选拔型（青年特例）：家庭收入在中位收入 120% 以下·财产 5 亿韩元以下，不限工作经历，在预算范围内选拔", "本人月平均收入低于单人家庭中位收入的 60%"], "caveat": "从 2027 年起 15～34 岁青年类型将扩大并改编为“2027 青年首次就业支援制度”（雇佣劳动部公告 第2026-552号）。12 月 3 日确定的预算发表中，每月 65 万韩元只列在新制度项目中，因此 2027 年是否适用于Ⅰ类型整体及其预算规模，需要查看 2027 年正式公告和 Work24 的金额显示再次确认。抚养家属加算：每人每月 10 万韩元，最多 40 万韩元。", "step_tip": "参加申请 → 领取资格审核（约 1 个月）→ 与负责咨询员制定就业活动计划（IAP）。已选定的学习卡培训必须在制定 IAP 之后开始，才能享受自付费用减免。"}, "nep2": {"name": "国民就业支援制度 Ⅱ类型", "short": "就业支援Ⅱ", "status_label": "青年不限收入", "amount": "无现金津贴 · 参与津贴 15 万韩元＋项目津贴 3～10 万韩元＋参与奖励津贴 最多 10 万韩元（最多 35 万韩元）", "eligibility": ["青年（满 15～34 岁，加算兵役期间）：不限收入·财产·工作经历均可参加", "满 35～69 岁：家庭收入在中位收入 100% 以下，特定阶层放宽收入标准", "没有每月的求职促进津贴，咨询·培训·职场体验等就业支援服务与Ⅰ类型相同"], "caveat": "自 2026 年 1 月 1 日以后的申请人起，原有培训参与支援津贴（每月最多 28 万 4 千韩元）被废止，改为参与津贴·参与奖励津贴机制（雇佣劳动部公告 第2025-401号）。2027 年度的金额·细则需在新公告中再次确认。", "step_tip": "先申请Ⅰ类型，若落选再咨询转换为Ⅱ类型。Ⅱ类型的津贴仅限一次，与Ⅰ类型的差距很大。"}, "card": {"name": "国民明日学习卡", "short": "学习卡", "status_label": "5 年 300 万韩元额度", "amount": "培训费 5 年 300 万韩元（满足条件时最多 500 万韩元）· 训练奖励金 每月最多 11 万 6 千韩元", "eligibility": ["失业者·在职者等需要接受就业·职务能力提升培训的人", "发卡与参加国民就业支援制度相互独立，可以并用", "自付率按课程 3 年平均就业率区间划分：一般 15～55%，就业支援Ⅰ·Ⅱ特定阶层 0～20%，Ⅱ类型青年·中壮年 15～50%"], "caveat": "训练奖励金以总培训时间 140 小时以上·单位期间出勤率 80% 以上的课程（一般失业者）为对象，远程培训·外语·法定职务课程不予发放。就业支援Ⅰ不受培训时间限制，出勤率 80% 以上即可领取，但与求职促进津贴领取期间重叠时不予发放（国民明日学习卡运营规则 第50条，雇佣劳动部公告 第2026-39号）。准确的自付金额请在 Work24 课程画面的“自付金额”中确认。", "step_tip": "请在就业支援（或青年首次就业支援）参加确定·制定 IAP 之后，再结算并开始课程。若提前开始，自付费用减免不会追溯适用。"}, "unemp": {"name": "失业补贴（求职补贴）", "short": "失业补贴", "status_label": "2027 下限 68,480 韩元", "amount": "离职前日平均工资的 60% × 规定给付日数 120～270 日（2027 年离职者每日下限 68,480 韩元）", "eligibility": ["离职前 18 个月内被保险单位期间 180 日以上", "满足非自愿离职等领取资格条件", "履行再就业活动（失业认定）"], "caveat": "2027 年 1 月 1 日以后离职者的下限额确定为 68,480 韩元（最低工资 10,700 韩元×80%×8 小时），但上限额（现行 68,100 韩元）尚待与下限 103% 联动的施行令修改。每周 6 日发放·提高保险费率等制度改革，截至 2026-12-16 国会·施行令程序尚未完成。向自愿离职青年提供终身 1 次的发放方案未反映在 2027 年预算案中。", "step_tip": "必须在离职日的次日起 12 个月内领完全部规定给付日数，请先确认领取资格。"}, "pubwork": {"name": "地方自治团体公共工作·直接就业岗位", "short": "公共工作", "status_label": "各自治团体分别招募", "amount": "依各自治团体的时薪·工作时间而定（请查看事业公告）", "eligibility": ["居住地市·郡·区公告中的年龄·收入·家庭条件", "财政支援的直接就业事业（在统合信息网络中分类为直接就业）"], "caveat": "各自治团体公告的排除对象（失业补贴领取者、国民就业支援制度参加者等）和工作期间各不相同。申请前请务必确认招募公告中的“选拔排除对象”。", "step_tip": "参加中·结束后 6 个月内无法申请就业支援Ⅰ。若优先考虑就业支援，请推迟或放弃公共工作。"}, "savings": {"name": "青年明日储蓄账户", "short": "明日储蓄", "status_label": "预计 2027 年第 1 季度公告", "amount": "本人每月 10 万韩元＋政府劳动收入奖励金每月 30 万韩元 → 3 年共 1,440 万韩元＋利息", "eligibility": ["满 15～39 岁（以申请月为准）", "家庭收入认定额在中位收入 50% 以下", "本人劳动·事业收入每月 10 万韩元以上"], "caveat": "自 2026 年起停止招募中位收入 50% 以上～100% 区间的新加入者。2027 年新增 3 万 5 千人规模的预算已确定，但加入日程·详细标准要等 2027 年第 1 季度公告。失业补贴·公共工作（全额人件费支援的工作）·劳动奖学金·育儿休职津贴不被认定为劳动收入。", "step_tip": "申请·选定后，在韩亚银行（하나은행）开户。3 年劳动维持·自立能力教育 10 小时·资金运用计划书是到期领取的条件。"}, "leap": {"name": "青年飞跃账户", "short": "青年飞跃账户", "status_label": "新加入已结束", "amount": "5 年到期 · 每月最多 70 万韩元 · 政府缴款每月最多 3 万 3 千韩元＋利息收入免税", "eligibility": ["仅限 2025 年 12 月 31 日前加入的既有加入者可维持·到期领取", "新加入已结束（免税日落条款）"], "caveat": "2025 年 12 月新加入已结束。只有已持有时，才可在“维持到期”或“切换到青年未来储蓄”之间选择。", "step_tip": "如已持有飞跃账户，请先完成未来储蓄的申请·开户，再申请“以加入青年未来储蓄为目的的特别中途解约”。若先解约，将失去政府缴款和免税优惠。"}, "future": {"name": "青年未来储蓄", "short": "未来储蓄", "status_label": "第 3 轮招募 预计 2027 年第 1 季度", "amount": "3 年到期 · 每月最多 50 万韩元 · 政府缴款 普通型 6%·优待型 12%（2027 年优待型预计 15%）＋免税", "eligibility": ["满 19～34 岁（兵役期间最多加算 6 年）", "以 2026 年为准普通型为总工资 7,500 万韩元以下等 → 预计从 2027 年第 3 轮起取消普通型收入条件"], "caveat": "2026 年第 2 轮招募（开户 11 月 16～27 日）已结束，第 3 轮预计在 2027 年第 1 季度。取消普通型收入条件·优待型缴款 15%（地方中小企业 25%）是已确定的预算事项，但须经税收特例限制法施行令修改和第 3 轮公告后才生效。第 3 轮能否切换也要等公告。", "step_tip": "切换顺序：① 申请并获批未来储蓄 → ② 开设未来储蓄账户 → ③ 青年飞跃账户特别中途解约。若先解约飞跃账户，将无法切换。"}, "rent": {"name": "青年房租支援", "short": "青年房租", "status_label": "2027 预算确定 · 预计 3 月申请", "amount": "在实际房租范围内 每月最多 20 万韩元×24 个月（最多 480 万韩元，基础·次上位为 48 个月）", "eligibility": ["满 18～34 岁（按兵役期间最多至 37 岁）", "与父母分居的无房青年", "青年家庭收入在中位收入 100% 以下（单人每月 274 万韩元）· 财产 1 亿 2,200 万韩元以下", "父母家庭收入在中位收入 140% 以下 · 财产 4 亿 7 千万韩元以下"], "caveat": "2027 年预算（2,694 亿韩元）已确定，但详细资格·财产标准·申请日程将在国土交通部的招募公告（预计 2027 年 3 月，暂定）中最终决定。正在领取国土部·自治团体青年房租补贴期间不能申请，领取居住津贴者只能领取扣除房租后的金额。从 2027 年起大学生居住稳定奖学金将并入青年房租支援。", "step_tip": "本人到 Bokjiro 或住所地行政福利中心申请。请提前准备租赁合同·房租转账记录。"}, "jobleap": {"name": "青年就业飞跃奖励金", "short": "就业飞跃奖励金", "status_label": "2027 预算确定 · 待确认指南", "amount": "企业主支援 每月 60 万韩元×最多 12 个月（最多 720 万韩元）＋非首都圈青年连续在职激励金（2026 年最多 720 万韩元 → 2027 年政府方案最多 1,800 万韩元）", "eligibility": ["满 15～34 岁正规职新录用青年（服兵役时最多 39 岁）", "5 人以上的优先支援对象企业等，由企业主申请", "每周规定劳动时间 28 小时以上，最低工资以上，月平均工资 450 万韩元以下（2026 年为准）"], "caveat": "不是由青年本人而是由企业主申请的制度。2027 年人员（16 万人）·预算（9,810 亿韩元）已确定，但每人发放金额·对象企业·条件将在 2027 年事业运营指南中确定（非首都圈最多 1,800 万韩元·首都圈 480 万韩元为政府方案）。", "step_tip": "请向人事负责人确认录用公司是否已提交参加申请，或在录用日起 3 个月内提交了申请。"}, "firstjob": {"name": "2027 青年首次就业支援制度（K-Youth Guarantee）", "short": "青年首次就业支援", "status_label": "预算确定 · 待详细公告", "amount": "求职促进津贴 每月 65 万韩元×6 个月（12 万人）＋参与津贴 最多 25 万韩元（4 万人）＋就业支援服务 · 预算 3,793 亿韩元", "eligibility": ["满 15～34 岁（加算兵役期间）", "满足收入·财产条件的青年 12 万人：求职促进津贴（家庭收入在中位收入 120% 以下·财产 5 亿韩元以下，以政府案为准）", "超过收入·财产条件的青年 4 万人：就业支援服务＋参与津贴 最多 25 万韩元", "即使没有工作经历也可参加"], "caveat": "截至 2026-12-16 仅预算确定，详细施行公告尚未发布。准确的对象·收入·财产标准、发放期间、申请开始日、与现有国民就业支援制度的关系，需要在后续公告和 Work24 中确认。从 2027 年起，现有国民就业支援制度Ⅰ·Ⅱ类型的青年类型将扩大并改编为该制度。", "step_tip": "详细公告发布后请在 Work24 申请。如现在急需，可以先通过现行国民就业支援制度进行咨询·申请。"}, "challenge": {"name": "青年挑战支援事业（2027 青年挑战成长支援事业）", "short": "青年挑战", "status_label": "2027 预计整合改编", "amount": "以 2026 年为准 短期 50 万韩元 / 中期 最多 220 万韩元 / 长期 最多 350 万韩元（以 2027 年指南确认）", "eligibility": ["满 18～34 岁（服兵役时最多 39 岁）", "申请日前 6 个月以上无就业·教育·职业培训经历", "放弃求职青年咨询员问答表 21 分以上（满分 30 分）"], "caveat": "从 2027 年起预计与青年成长项目整合，以“青年挑战成长支援事业”运营（政府方案 903 亿韩元·6.7 万人）。参与津贴·招募日程·详细标准要等 2027 年施行指南。高中毕业（预定）后不升学等情形有 6 个月条件的例外。", "step_tip": "在 Work24 申请 → 运营机构的初期咨询·问答表 → 分配课程。以事业申请日为准确认“最近 6 个月”的经历。"}}, "relations": {"unemp__nep1": {"title": "正在领取失业补贴及结束后 6 个月内不能参加就业支援Ⅰ类型", "why": "正在领取求职补贴，或从最后发放日的次日算起未满 6 个月时，不符合国民就业支援制度Ⅰ类型（含青年特例）的领取资格。反之，参加Ⅰ类型期间不会与失业补贴重复发放，需先结束参加后再领取失业补贴。", "penalty": "求职促进津贴 6 个月份（最多 390 万韩元）延迟·丧失风险", "fix": "请先领完失业补贴，满 6 个月后再申请Ⅰ类型。若着急，可从失业补贴结束之日起转为Ⅱ类型（最多 35 万韩元）。", "fix_now": "现在正在领取失业补贴，可以先领完并在 6 个月后申请Ⅰ类型。若着急，请从发放结束日的次日起转为Ⅱ类型（最多 35 万韩元）。", "caveat": "Ⅰ类型的选拔与否取决于自治团体公告·个人收入·财产，青年特例在预算范围内选拔。2027 年青年类型预计改编为青年首次就业支援制度，需要重新确认公告。", "basis": "Work24 国民就业支援制度参加限制 · Work24 FAQ · 求职者就业促进及生活稳定支援相关法律 第7条"}, "unemp__nep2": {"title": "正在领取失业补贴时就业支援Ⅱ类型也不可 — 结束后立即可以", "why": "Ⅱ类型在领取求职补贴期间不能参加，但领取结束后无需等 6 个月即可立即参加。", "penalty": "参与津贴等最多 35 万韩元延迟", "fix": "失业补贴领取结束后，请立即申请就业支援Ⅱ类型。", "fix_now": "现在正在领取失业补贴，请在发放结束之日申请Ⅱ类型。", "caveat": "Ⅱ类型的收入标准可能因特定阶层·自治团体而异，领取结束后能否立即参加需向管辖雇佣中心确认。", "basis": "Work24 国民就业支援制度参加限制 · Work24 FAQ"}, "unemp__challenge": {"title": "正在领取失业补贴及结束后 6 个月内不能参加青年挑战支援事业", "why": "正在领取求职补贴，或从发放结束之日起未满 6 个月时，不能参加青年挑战支援事业（有领取资格但实际未领取的情况可以参加）。", "penalty": "青年挑战参与津贴（2026 年长期最多 350 万韩元）延迟", "fix": "领取失业补贴后，请在满 6 个月时申请青年挑战支援事业。", "fix_now": "现在正在领取失业补贴，请在发放结束日起 6 个月后申请青年挑战支援事业。", "caveat": "参加限制的细节可能因运营机构·自治团体公告而异，仅有领取资格但实际未领取的情况属于例外。", "basis": "2026 年 青年挑战支援事业 参加限制对象（自治团体公告）· Work24 制度介绍"}, "unemp__card": {"title": "正在领取失业补贴时训练奖励金为 0 韩元（可以参加培训）", "why": "领取求职补贴期间可以持国民明日学习卡参加培训，也可能被认定为再就业活动，但训练奖励金与求职补贴领取期间重叠时不予发放。领取结束后延续的期间可能会发放。", "penalty": "与领取期间重叠期间不发训练奖励金（每月最多 11 万 6 千韩元）", "fix": "请比较课程长度和失业补贴结束日来决定开始日。接受雇佣中心的“培训指示”时，可能领取职业能力开发津贴（每日 10,320 韩元）和培训延长给付。", "fix_now": "现在正在领取失业补贴，该期间不会发放训练奖励金。请配合失业补贴结束时间开始课程。", "caveat": "会因领取期间·课程长度·有无雇佣中心培训指示而异，职业能力开发津贴·培训延长给付仅在满足条件时适用。", "basis": "雇佣劳动部 1350 答复 · Work24 介绍 · 国民明日学习卡运营规则 第50条"}, "pubwork__nep1": {"title": "公共工作参加中及结束后 6 个月内不能参加就业支援Ⅰ类型", "why": "正在参加财政支援雇佣事业（公共工作等直接就业），或从结束之日起未满 6 个月时，不能参加国民就业支援制度Ⅰ类型（含青年特例）。没有例外。", "penalty": "求职促进津贴 6 个月份（最多 390 万韩元）放弃·延迟 6 个月以上", "fix": "请先申请·参加就业支援Ⅰ类型，将公共工作推迟到之后或放弃。若先做公共工作，需要结束后等待 6 个月。", "fix_now": "现在正在做公共工作，结束满 6 个月后可以申请Ⅰ类型。若优先Ⅰ类型，请先结束公共工作的参加并先申请Ⅰ类型。", "caveat": "会因自治团体公告的参加期间·排除对象而异，Ⅰ类型的选拔与否也会因个人收入·财产而变化。", "basis": "Work24 国民就业支援制度参加限制（财政支援雇佣事业参加者）· 同法施行令 第5条"}, "pubwork__nep2": {"title": "公共工作参加中就业支援Ⅱ类型不可 — 结束后立即可以", "why": "Ⅱ类型在参加财政支援雇佣事业期间不能参加，但结束后无需等待期即可立即参加。", "penalty": "参与津贴等最多 35 万韩元延迟", "fix": "公共工作结束后，请立即申请就业支援Ⅱ类型。", "fix_now": "现在正在做公共工作，可以在参加结束之日申请Ⅱ类型。", "caveat": "参加限制的适用可能因自治团体事业种类（是否属于直接就业分类）而异，需查看公告。", "basis": "Work24 国民就业支援制度参加限制（Ⅱ类型：参加中的人不可，结束后可参加）"}, "pubwork__unemp": {"title": "公共工作与失业补贴实际上不能同时领取", "why": "公共工作通常是每周 15 小时以上·持续数月的工作，被视为雇佣保险法上的“就业”，从那天起求职补贴停止（工作日需申报收入·扣除相应天数）。部分自治团体在选拔阶段就排除领取者。", "penalty": "失业补贴停止·扣除天数，部分自治团体连申请本身也会被排除", "fix": "请先领取失业补贴，再申请公共工作。申请前请确认自治团体公告的排除对象和管辖雇佣中心的失业认定标准。", "fix_now": "现在正在做公共工作，请先向失业认定负责人申报工作·收入以免重叠。若优先失业补贴，请先结束公共工作再申请。", "caveat": "会因自治团体公告的选拔排除对象和工作时间·期间而异，失业认定由管辖雇佣中心个别判断。", "basis": "雇佣保险法施行规则 第92条（就业认定标准）· 雇佣劳动部 1350 咨询 · 自治团体公告"}, "pubwork__savings": {"title": "公共工作收入不被认定为青年明日储蓄账户的“劳动收入”", "why": "青年明日储蓄账户要求本人劳动·事业收入每月 10 万韩元以上。国家·自治团体全额负担人件费的公共工作等收入不计入劳动收入。", "penalty": "仅靠公共工作无法满足加入条件，错过 3 年的政府支援金（最多 1,080 万韩元）", "fix": "请在拥有每月 10 万韩元以上劳动·事业收入的状态下申请。若与公共工作并用，请向居民中心确认是否认可其他劳动·事业收入。", "fix_now": "现在如果只有公共工作收入，就不满足加入条件（每月 10 万韩元以上劳动收入）。请在拥有其他劳动·事业收入的状态下申请，或向居民中心确认。", "caveat": "2027 年收入·财产标准和劳动收入认定范围可能在第 1 季度公告中变化。", "basis": "资产形成门户 青年明日储蓄账户支援对象·除外收入介绍"}, "unemp__savings": {"title": "失业补贴不被认定为青年明日储蓄账户的“劳动收入”", "why": "青年明日储蓄账户要求本人劳动·事业收入每月 10 万韩元以上，失业补贴不被认定为劳动收入。", "penalty": "仅靠失业补贴的期间无法满足加入条件，错过 3 年的政府支援金（最多 1,080 万韩元）", "fix": "请在拥有每月 10 万韩元以上劳动·事业收入后再申请。2027 年招募日程以第 1 季度公告为准。", "fix_now": "现在如果只有失业补贴，就不满足加入条件（每月 10 万韩元以上劳动收入）。请在有了劳动·事业收入后再申请。", "caveat": "2027 年收入标准（中位收入 50% 以下）和劳动收入认定范围可能在第 1 季度公告中变化。", "basis": "资产形成门户 青年明日储蓄账户支援对象·除外收入介绍"}, "nep1__card_order": {"title": "学习卡培训若不在就业支援Ⅰ类型确定·制定 IAP 之后开始，就无法享受自付费用减免", "why": "作为国民就业支援制度参加者被确定，并与负责咨询员制定就业活动计划（IAP）后开始培训，自付率可降至 0～20%。在 IAP 前以一般培训生身份开始，自付金额会先确定，之后制定 IAP 也不会追溯减免已支付的自付费用。", "penalty": "自付差额约 10～18 万韩元（培训费 41 万韩元示例）不可追溯", "fix": "请按 ① 申请·选定就业支援Ⅰ → ② 制定 IAP → ③ 用学习卡结算·开始课程 的顺序进行。", "fix_now": "如果已经开始培训，自付减免不会追溯。从下一门课程起请按 就业支援Ⅰ确定 → IAP → 开始培训 的顺序进行。", "caveat": "自付率因课程 3 年平均就业率区间·工种而异，结算时间可能因培训机构而异，请在 Work24 课程画面的“自付金额”中确认。", "basis": "雇佣劳动部 1350 答复（2026-01-26）· 国民明日学习卡运营规则 附表4"}, "nep1__card_loss": {"title": "领取求职促进津贴期间不会重叠发放训练奖励金", "why": "根据国民明日学习卡运营规则 第50条，领取以就业活动支援为目的的津贴（就业支援Ⅰ的求职促进津贴等）期间与培训期间重叠时，不予发放训练奖励金。求职促进津贴（每月 65 万韩元）比训练奖励金（每月最多 11 万 6 千韩元）更高。", "penalty": "训练奖励金 每月最多 11 万 6 千韩元未发放（6 个月最多 69 万 6 千韩元）", "fix": "6 个月求职促进津贴期间结束后再开始培训，即可领取训练奖励金。或者选择求职促进津贴。", "fix_now": "现在正在领取求职促进津贴，该期间不会发放训练奖励金。请在 6 个月津贴期间结束后开始培训，或选择求职促进津贴。", "caveat": "训练奖励金发放与否因培训时间·出勤率·课程种类（远程培训等）而异，且可能因个人收入而减额。", "basis": "国民明日学习卡运营规则 第50条（雇佣劳动部公告 第2026-39号）"}, "nep2__card_order": {"title": "Ⅱ类型也必须在制定 IAP 之后开始培训才能减免自付费用", "why": "作为就业支援Ⅱ类型参加者被确定并制定 IAP 后开始培训，青年·中壮年自付率为 15～50%，特定阶层降至 0～20%。在此之前以一般培训生身份开始则不追溯减免。", "penalty": "自付差额约 6～12 万韩元（培训费 41 万韩元示例）不可追溯", "fix": "请按 ① 就业支援Ⅱ参加确定 → ② 制定 IAP → ③ 开始学习卡课程 的顺序进行。", "fix_now": "如果已经开始培训，自付减免不会追溯。从下一门课程起请按 Ⅱ类型确定 → IAP → 开始培训 的顺序进行。", "caveat": "Ⅱ类型的参加类型（青年·中壮年·特定阶层）和课程别就业率区间不同，自付率也不同。", "basis": "雇佣劳动部 1350 答复 · 国民明日学习卡运营规则 附表4"}, "nep1__nep2": {"title": "就业支援Ⅰ类型和Ⅱ类型只能参加其中之一", "why": "国民就业支援制度以Ⅰ类型或Ⅱ类型之一参加。若Ⅰ类型申请落选，可以转为Ⅱ类型参加。", "penalty": "不可同时参加 — 重复申请需要整理", "fix": "请先申请Ⅰ类型，落选后咨询转换为Ⅱ类型。", "caveat": "Ⅰ类型的选拔与否因个人收入·财产·家庭情况而异，落选后转Ⅱ类型需向管辖雇佣中心咨询。", "basis": "Work24 国民就业支援制度 类型别参加介绍"}, "nep1__firstjob": {"title": "2027 年就业支援Ⅰ（青年）与青年首次就业支援制度属于同一轨道", "why": "雇佣劳动部公告 第2026-552号明确，从 2027 年起将国民就业支援制度Ⅰ·Ⅱ类型的青年类型扩大并改编为“青年首次就业支援制度”。不是分别领取两个制度的求职促进津贴，而是二选一的机制。", "penalty": "2 个制度不可同时领取 — 二选一", "fix": "2027 年请先确认青年首次就业支援制度的公告，在详细标准出台前先通过现行就业支援Ⅰ咨询。", "caveat": "2027 年青年首次就业支援制度的详细对象·标准·申请时期要等后续公告，个人情况是否适用需在公告后确认。", "basis": "雇佣劳动部公告 第2026-552号（2026-12-02）— 2027 年 国民就业支援制度 变更事项"}, "nep2__firstjob": {"title": "2027 年就业支援Ⅱ（青年）与青年首次就业支援制度属于同一轨道", "why": "从 2027 年起国民就业支援制度Ⅱ类型的青年类型也将扩大并改编为青年首次就业支援制度（服务·参与津贴 最多 25 万韩元）。两项不能分开领取。", "penalty": "2 个制度不可同时参加 — 二选一", "fix": "青年首次就业支援制度公告发布后请在那里申请，之前请使用现行就业支援Ⅱ。", "caveat": "2027 年青年首次就业支援制度的详细对象·标准·申请时期要等后续公告，个人情况是否适用需在公告后确认。", "basis": "雇佣劳动部公告 第2026-552号（2026-12-02）"}, "nep1__challenge": {"title": "就业支援Ⅰ类型与青年挑战支援事业原则上不能同时进行", "why": "参加国民就业支援制度并接受支援期间，不能参加青年挑战支援事业（仅限Ⅰ类型 IAP 中联动青年挑战短期的情况例外，此时也不能重复发放参与津贴和求职促进津贴）。Ⅰ类型结束后，中·长期课程需等 6 个月，短期课程满足条件即可立即参加。", "penalty": "不可重复参加 · 先参加Ⅰ类型时青年挑战中·长期需等 6 个月后", "fix": "先修完青年挑战再衔接就业支援Ⅰ的顺序，可以不用等待。", "fix_now": "现在正在参加就业支援Ⅰ，结束后满 6 个月可以参加青年挑战中·长期课程（短期满足条件即可立即）。", "caveat": "青年挑战的参加限制和 IAP 联动与否可能因运营机构·自治团体公告而异，因个人经历（就业·培训）的判定需咨询。", "basis": "2026 年 青年挑战支援事业 招募公告（附纸3 国民就业支援制度重复参加标准）· Work24 介绍"}, "nep2__challenge": {"title": "就业支援Ⅱ + 青年挑战：原则上不可，依条件有例外", "why": "参加Ⅱ类型期间原则上限制参加青年挑战支援事业，但有运营标准指出：若未参加Ⅱ类型的职业培训·职场体验（或参加前），可以重复参加。最终判断需向运营机构确认。", "penalty": "需运营机构确认 — 重复参加可能会被要求整理", "fix": "若考虑两者并行，请在申请前向青年挑战运营机构和管辖雇佣中心说明Ⅱ类型参加情况并确认。", "caveat": "因是否参加Ⅱ类型的培训·职场体验等个别情况而异，2027 年整合事业指南出台后标准可能变化。", "basis": "2026 年 青年挑战支援事业 招募公告 — 国民就业支援制度Ⅱ类型 重复参加标准"}, "card__challenge": {"title": "先接受培训会破坏青年挑战的“最近 6 个月空白”条件", "why": "青年挑战支援事业要求申请日前 6 个月以上没有就业·教育·职业培训经历。用学习卡接受培训会留下经历，结业后满 6 个月才能参加中·长期课程。", "penalty": "青年挑战参与津贴（2026 年长期最多 350 万韩元）延迟 6 个月以上·机会丧失", "fix": "请先修完青年挑战支援事业，再开始学习卡培训（结业后也可衔接就业支援）。", "fix_now": "现在正在培训，结业满 6 个月后可以参加青年挑战中·长期。下次请优先考虑青年挑战。", "caveat": "高中毕业（预定）后不升学等情形有 6 个月条件例外，常时工作·教育·职业培训经历的认定标准因个别情况而异。", "basis": "Work24 青年挑战支援事业 参加对象（申请前 6 个月无就业·教育·职业培训经历）"}, "leap__future_same": {"title": "青年飞跃账户与青年未来储蓄不能同时持有", "why": "两个产品原则上限制重复加入。青年飞跃账户加入者只能通过“以加入青年未来储蓄为目的的特别中途解约（切换）”转移，维持飞跃账户到到期的人不能加入未来储蓄。", "penalty": "不可同时持有 — 除切换外不能两者兼得", "fix": "要转到未来储蓄：申请·获批未来储蓄 → 开设未来储蓄账户 → 飞跃账户特别中途解约 的顺序进行。", "fix_now": "还不是解约飞跃账户的时候。请按 申请·获批未来储蓄 → 开户 → 飞跃账户特别中途解约 的顺序进行。", "caveat": "能否切换因既有飞跃账户的缴款期间·是否到期和加入时年龄而异。", "basis": "金融委员会 青年飞跃账户→青年未来储蓄 切换手续介绍（2026-06-15）"}, "leap__future_order": {"title": "先解约飞跃账户将不被认定为切换", "why": "必须按 青年未来储蓄加入批准 → 开设未来储蓄账户 → “以加入青年未来储蓄为目的的青年飞跃账户特别中途解约” 的顺序，才能维持既有缴款部分的政府缴款和免税。若一般解约或先解约飞跃账户，将无法切换。", "penalty": "先解约飞跃账户将失去政府缴款·免税", "fix": "请先申请未来储蓄并通过审查批准开户，在同一开户期间内申请飞跃账户特别中途解约。", "fix_now": "还不是解约飞跃账户的时候。请按 申请·获批未来储蓄 → 开户 → 特别中途解约 的顺序进行。", "caveat": "2027 年第 3 轮招募的切换与否和开户期间要等公告，超过年龄条件时切换可能受限。", "basis": "金融委员会 青年未来储蓄 第2轮加入申请介绍（2026-10-15）· 韩国信用金融振兴院 联动加入介绍"}, "savings__leap": {"title": "青年明日储蓄账户与青年飞跃账户可以重复加入", "why": "福祉部资产形成支援事业的类似事业·可重复名单中包含青年飞跃账户。", "penalty": "", "fix": "", "caveat": "自治团体独自的青年存折（如首尔希望Double等）可能不可重复，与居住地自治团体事业是否重复需另行确认。", "basis": "资产形成门户 类似事业可重复名单 · 2026 年 资产形成支援事业 指南"}, "savings__future": {"title": "青年明日储蓄 + 青年未来储蓄：请先向两个机构确认", "why": "金融委员会介绍原则上允许青年未来储蓄与其他部门的资产形成商品同时加入，但福祉部的可重复名单中尚无青年未来储蓄。", "penalty": "需确认 — 若被确认为重复，支援金可能被返还·中断", "fix": "加入前请向资产形成支援呼叫中心（1522-3690）和韩国信用金融振兴院（1397）确认两个账户能否并用。", "caveat": "福祉部指南与金融委员会介绍不同，结果可能因加入时期或账户种类而变化。", "basis": "金融委员会 允许同时加入的介绍（2026-06-15）· 资产形成门户 可重复名单"}, "jobleap__nep1": {"title": "青年就业飞跃奖励金与就业支援的就业成功津贴可以同时领取", "why": "自 2025 年 1 月 1 日以后就业者起，不论是否领取类似事业支援金，只要满足就业成功津贴发放条件即可发放。", "penalty": "", "fix": "", "caveat": "就业飞跃奖励金因企业主申请·条件满足而决定是否发放，与自治团体类似奖励金是否重复需按公告确认。", "basis": "雇佣劳动部 快速网络咨询答复（2025-11-07）· 1350 咨询（2025-12-16）"}, "jobleap__nep2": {"title": "青年就业飞跃奖励金与就业支援Ⅱ类型的就业成功津贴可以同时领取", "why": "雇佣劳动部答复称，自 2025 年 1 月 1 日以后就业者起，不论是否领取类似事业支援金，只要满足就业成功津贴发放条件即可发放（详情请向雇佣中心确认）。", "penalty": "", "fix": "", "caveat": "就业飞跃奖励金因企业主申请·条件满足而决定是否发放，与自治团体类似奖励金是否重复需按公告确认。", "basis": "雇佣劳动部 1350 咨询（2025-12-16）— 重复领取与否"}, "firstjob__card": {"title": "青年首次就业支援制度也被认为在确定·制定计划之后再开始培训更有利", "why": "预计会延续现行国民就业支援制度那样，参加确定后制定就业活动计划（IAP）可减免学习卡自付费用的结构，但 2027 年详细施行指南尚未出台，尚未确认。", "penalty": "需确认详细指南 — 顺序错误可能无法享受自付减免", "fix": "青年首次就业支援制度详细公告发布后，请先确认自付减免·IAP 联动与否，再结算培训。", "caveat": "这是 2027 年详细施行指南出台前的预测，自付减免与否·比率尚未确定。", "basis": "雇佣劳动部 2027 预算卡片新闻 — 青年首次就业支援制度（详细指南前）"}}}};</script>
+<script>/* 2027 청년 지원금 순서·중복 체커 — 순수 판정 로직 (브라우저·Node 공용) */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.YBCLogic = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  function byId(data) {
+    var m = {};
+    (data.programs || []).forEach(function (p) { m[p.id] = p; });
+    return m;
+  }
+
+  function fmtWon(won) {
+    if (!won || won <= 0) return '0원';
+    if (won >= 100000000) return (Math.round(won / 1000000) / 100) + '억 원';
+    if (won >= 100000) {
+      var man = Math.round(won / 1000) / 10;
+      var s = (Math.round(man * 10) / 10).toString();
+      var parts = s.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return parts.join('.') + '만 원';
+    }
+    if (won % 10000 === 0) return (won / 10000) + '만 원';
+    return String(won).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+
+  function pct(c) { return Math.round((c || 0) * 100) + '%'; }
+
+  function relationsFor(data, a, b) {
+    return (data.relations || []).filter(function (r) {
+      return (r.a === a && r.b === b) || (r.a === b && r.b === a);
+    });
+  }
+
+  /* rel 기준으로 x가 y를 막는 개월 수(없으면 null) */
+  function monthsXtoY(rel, x, y) {
+    if (rel.kind !== 'block') return null;
+    if (rel.a === x && rel.b === y) return rel.a_blocks_b === undefined ? null : rel.a_blocks_b;
+    if (rel.b === x && rel.a === y) return rel.b_blocks_a === undefined ? null : rel.b_blocks_a;
+    return null;
+  }
+
+  function pairKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
+
+  function evaluate(sel, data) {
+    var P = byId(data);
+    var cur = (sel && sel.cur ? sel.cur : []).filter(function (id, i, arr) { return P[id] && arr.indexOf(id) === i; });
+    var futAll = (sel && sel.fut ? sel.fut : []).filter(function (id, i, arr) { return P[id] && arr.indexOf(id) === i && cur.indexOf(id) < 0; });
+
+    var all = cur.concat(futAll);
+    var issues = [];
+    var cautions = [];
+    var oks = [];
+
+    function stateOf(id) { return cur.indexOf(id) >= 0 ? 'cur' : 'fut'; }
+
+    for (var i = 0; i < all.length; i++) {
+      for (var j = i + 1; j < all.length; j++) {
+        var x = all[i], y = all[j];
+        var rels = relationsFor(data, x, y);
+        for (var k = 0; k < rels.length; k++) {
+          var rel = rels[k];
+          var sx = stateOf(x), sy = stateOf(y);
+          var sa = stateOf(rel.a), sb = stateOf(rel.b);
+          var base = { rel: rel, a: rel.a, b: rel.b, stateA: sa, stateB: sb, kind: rel.kind, loss: rel.loss_won || 0 };
+
+          if (rel.kind === 'ok') {
+            oks.push(base);
+            continue;
+          }
+          if (rel.kind === 'caution') {
+            base.level = 'info';
+            cautions.push(base);
+            continue;
+          }
+          if (rel.kind === 'same') {
+            if (rel.switch && ((sa === 'cur' && sb === 'fut') || (sb === 'cur' && sa === 'fut'))) {
+              base.level = 'warn';
+              base.badge = '동시 보유 불가 · 갈아타기 가능';
+              base.mode = 'switch';
+            } else {
+              base.level = 'danger';
+              base.badge = '택일';
+              base.mode = (sa === 'cur' || sb === 'cur') ? 'already' : 'choose';
+            }
+            issues.push(base);
+            continue;
+          }
+          if (rel.kind === 'block') {
+            var xy = monthsXtoY(rel, x, y);   // x 먼저 → y 가능? (y가 x 종료 후 기다릴 개월)
+            var yx = monthsXtoY(rel, y, x);
+            if (sx === 'cur' && sy === 'cur') {
+              base.level = 'danger';
+              base.badge = '지금 중복';
+              base.mode = 'overlap-now';
+              issues.push(base);
+            } else if (sx === 'cur' && sy === 'fut') {
+              if (xy !== null) {
+                base.level = 'danger';
+                base.badge = '신청 불가';
+                base.mode = 'wait-after-cur';
+                base.waitMonths = xy;
+                base.blocker = x; base.blocked = y;
+                issues.push(base);
+              }
+            } else if (sy === 'cur' && sx === 'fut') {
+              if (yx !== null) {
+                base.level = 'danger';
+                base.badge = '신청 불가';
+                base.mode = 'wait-after-cur';
+                base.waitMonths = yx;
+                base.blocker = y; base.blocked = x;
+                issues.push(base);
+              }
+            } else {
+              // 둘 다 신청 예정 → 동시에는 불가, 순서대로 가능한지
+              if (xy === null && yx === null) {
+                base.level = 'danger';
+                base.badge = '동시 불가';
+                base.mode = 'never';
+              } else {
+                base.level = 'warn';
+                base.badge = '동시 불가 · 순차 OK';
+                base.mode = 'sequence';
+              }
+              issues.push(base);
+            }
+            continue;
+          }
+          if (rel.kind === 'loss') {
+            base.level = 'warn';
+            base.badge = (sa === 'cur' && sb === 'cur') ? '지금 수당 0원' : '겹치면 수당 0원';
+            base.mode = 'loss';
+            issues.push(base);
+            continue;
+          }
+          if (rel.kind === 'order') {
+            var first = rel.must_first === 'a' ? rel.a : rel.b;
+            var second = rel.must_first === 'a' ? rel.b : rel.a;
+            var sFirst = stateOf(first), sSecond = stateOf(second);
+            if (sSecond === 'cur' && sFirst === 'fut' && rel.reversed_if_second_cur !== false) {
+              base.level = 'warn';
+              base.badge = '순서 거꾸로';
+              base.mode = 'order-reversed';
+              base.first = first; base.second = second;
+              issues.push(base);
+            } else if (sFirst === 'cur' && sSecond === 'cur') {
+              base.level = 'info';
+              base.mode = 'order-both-cur';
+              base.first = first; base.second = second;
+              cautions.push(base);
+            }
+            // 둘 다 예정: 타임라인이 순서를 잡아 줌 / 첫째가 이미 진행 중: 문제 없음
+            continue;
+          }
+          if (rel.kind === 'eligibility') {
+            var breaker = rel.breaks === 'a' ? rel.a : rel.b;
+            var victim = rel.breaks === 'a' ? rel.b : rel.a;
+            var sBreaker = stateOf(breaker), sVictim = stateOf(victim);
+            if (sBreaker === 'cur' && sVictim === 'cur') {
+              base.level = 'danger';
+              base.badge = '요건 충돌';
+              base.mode = 'break-now';
+              base.breaker = breaker; base.victim = victim;
+              issues.push(base);
+            } else if (sBreaker === 'cur' && sVictim === 'fut') {
+              base.level = 'danger';
+              base.badge = '요건 충돌';
+              base.mode = 'break-cur-to-fut';
+              base.breaker = breaker; base.victim = victim;
+              issues.push(base);
+            } else if (sBreaker === 'fut' && sVictim === 'fut') {
+              base.level = 'warn';
+              base.badge = '순서 필요';
+              base.mode = 'break-sequence';
+              base.breaker = breaker; base.victim = victim;
+              issues.push(base);
+            }
+            continue;
+          }
+        }
+      }
+    }
+
+    /* 현재 상태에 맞는 해결 문장 선택 */
+    var nowModes = { 'overlap-now': 1, 'wait-after-cur': 1, 'break-now': 1, 'break-cur-to-fut': 1, 'order-reversed': 1, 'switch': 1, 'already': 1 };
+    issues.forEach(function (it) {
+      it.fix = (nowModes[it.mode] && it.rel.fix_now) ? it.rel.fix_now : (it.rel.fix || '');
+    });
+
+    /* 정렬: danger 먼저, 손해액 큰 순, 현재 참여 관여 순 */
+    function curInvolved(it) { return (it.stateA === 'cur' || it.stateB === 'cur') ? 1 : 0; }
+    issues.sort(function (p, q) {
+      var lp = p.level === 'danger' ? 0 : 1, lq = q.level === 'danger' ? 0 : 1;
+      if (lp !== lq) return lp - lq;
+      if ((q.loss || 0) !== (p.loss || 0)) return (q.loss || 0) - (p.loss || 0);
+      if (curInvolved(q) !== curInvolved(p)) return curInvolved(q) - curInvolved(p);
+      return 0;
+    });
+
+    /* ── 타임라인(추천 신청 순서) ── */
+    var rank = {};
+    (data.programs || []).forEach(function (p, idx) { rank[p.id] = p.order_rank === undefined ? 100 + idx : p.order_rank; });
+
+    var dropped = {};
+    var exclusive = [];
+    issues.filter(function (it) { return it.kind === 'same'; }).forEach(function (it) {
+      var pa = it.rel.a, pb = it.rel.b;
+      var sa = stateOf(pa), sb = stateOf(pb);
+      if (it.mode === 'switch') {
+        exclusive.push({ kept: sa === 'cur' ? pb : pa, dropped: sa === 'cur' ? pa : pb, rel: it.rel, already: true, transfer: true });
+        return; // 갈아타기: 신청 예정 항목을 타임라인에 남김
+      }
+      if (sa === 'cur' && sb === 'fut') { dropped[pb] = true; exclusive.push({ kept: pa, dropped: pb, rel: it.rel, already: true }); }
+      else if (sb === 'cur' && sa === 'fut') { dropped[pa] = true; exclusive.push({ kept: pb, dropped: pa, rel: it.rel, already: true }); }
+      else if (sa === 'fut' && sb === 'fut') {
+        var keep = rank[pa] <= rank[pb] ? pa : pb;
+        var drop = keep === pa ? pb : pa;
+        if (!dropped[keep]) { dropped[drop] = true; exclusive.push({ kept: keep, dropped: drop, rel: it.rel, already: false }); }
+      }
+    });
+
+    var fut = futAll.filter(function (id) { return !dropped[id]; });
+
+    function scorePerm(perm) {
+      var hard = 0, pref = 0, wait = 0;
+      for (var i = 0; i < perm.length; i++) {
+        for (var j = i + 1; j < perm.length; j++) {
+          var x = perm[i], y = perm[j]; // x 먼저, y 나중
+          var rels = relationsFor(data, x, y);
+          for (var k = 0; k < rels.length; k++) {
+            var rel = rels[k];
+            if (rel.kind === 'block') {
+              var m = monthsXtoY(rel, x, y);
+              if (m !== null) wait += m;
+              if (rel.prefer_first) {
+                var pf = rel.prefer_first === 'a' ? rel.a : rel.b;
+                if (pf !== x) pref++;
+              }
+            } else if (rel.kind === 'order') {
+              var first = rel.must_first === 'a' ? rel.a : rel.b;
+              if (first !== x) hard++;
+            } else if (rel.kind === 'eligibility') {
+              var breaker = rel.breaks === 'a' ? rel.a : rel.b;
+              if (breaker === x) hard++; // 방해하는 쪽을 먼저 두면 안 됨
+            } else if (rel.kind === 'same') {
+              hard++;
+            }
+          }
+        }
+      }
+      var rankSeq = perm.map(function (id) { return ('000' + rank[id]).slice(-3); }).join(',');
+      return { hard: hard, pref: pref, wait: wait, rankSeq: rankSeq };
+    }
+
+    function cmp(a, b) {
+      if (a.hard !== b.hard) return a.hard - b.hard;
+      if (a.pref !== b.pref) return a.pref - b.pref;
+      if (a.wait !== b.wait) return a.wait - b.wait;
+      return a.rankSeq < b.rankSeq ? -1 : (a.rankSeq > b.rankSeq ? 1 : 0);
+    }
+
+    function perms(arr) {
+      if (arr.length <= 1) return [arr.slice()];
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var rest = arr.slice(0, i).concat(arr.slice(i + 1));
+        perms(rest).forEach(function (p) { out.push([arr[i]].concat(p)); });
+      }
+      return out;
+    }
+
+    var bestPerm = [];
+    if (fut.length) {
+      var bestScore = null;
+      perms(fut).forEach(function (pm) {
+        var sc = scorePerm(pm);
+        if (!bestScore || cmp(sc, bestScore) < 0) { bestScore = sc; bestPerm = pm; }
+      });
+    }
+
+    /* 현재 진행 중 항목(참고용 순서) */
+    var nowSteps = cur.slice().sort(function (a, b) { return rank[a] - rank[b]; }).map(function (id) {
+      return { program: P[id], state: 'cur' };
+    });
+
+    function blockerInfo(id, earlierIds) {
+      var maxM = -1, names = [], immediateNames = [];
+      earlierIds.forEach(function (prev) {
+        relationsFor(data, prev, id).forEach(function (rel) {
+          if (rel.kind !== 'block') return;
+          var m = monthsXtoY(rel, prev, id);
+          if (m === null) return;
+          var nm = P[prev].short || P[prev].name;
+          if (m > maxM) { maxM = m; names = [nm]; }
+          else if (m === maxM) { if (names.indexOf(nm) < 0) names.push(nm); }
+          if (m === 0) immediateNames.push(nm);
+        });
+      });
+      if (maxM < 0) return null;
+      return { months: maxM, after: names };
+    }
+
+    var placed = cur.slice();
+    var steps = bestPerm.map(function (id, idx) {
+      var blk = blockerInfo(id, placed);
+      placed.push(id);
+      return {
+        n: idx + 1,
+        program: P[id],
+        state: 'fut',
+        wait: blk,
+        blockedByCurrent: blk ? blk.after.every(function (nm) {
+          return cur.some(function (cid) { return (P[cid].short || P[cid].name) === nm; });
+        }) : false
+      };
+    });
+
+    /* ── 3초 요약 ── */
+    var dangers = issues.filter(function (it) { return it.level === 'danger'; });
+    var warns = issues.filter(function (it) { return it.level === 'warn'; });
+    var lossWon = 0;
+    issues.forEach(function (it) { if ((it.loss || 0) > lossWon) lossWon = it.loss; });
+
+    var verdict = { level: 'ok', icon: '🟢', headline: '겹침·순서 함정 없어요', sub: '고른 제도끼리 충돌하는 규칙이 없습니다.' };
+
+    if (dangers.length) {
+      var curCurBlock = dangers.some(function (d) { return d.mode === 'overlap-now' || d.mode === 'break-now'; });
+      var sameDanger = dangers.some(function (d) { return d.kind === 'same'; });
+      var breakDanger = dangers.some(function (d) { return d.kind === 'eligibility'; });
+      verdict.level = 'danger';
+      verdict.icon = '🔴';
+      if (curCurBlock) {
+        verdict.headline = '지금 겹쳐 받고 있어요';
+        verdict.sub = '한쪽을 정리해야 합니다. 아래 1번 카드부터 확인하세요.';
+      } else if (sameDanger) {
+        verdict.headline = '둘 중 하나만 고를 수 있어요';
+        verdict.sub = dangers[0].fix || dangers[0].rel.fix || '같은 트랙의 제도라 택일이 필요합니다.';
+      } else if (breakDanger) {
+        verdict.headline = '요건이 깨지는 조합이 있어요';
+        verdict.sub = dangers[0].fix || dangers[0].rel.fix;
+      } else {
+        verdict.headline = '지금 상태로는 신청이 막혀요';
+        verdict.sub = dangers[0].fix || dangers[0].rel.fix;
+      }
+    } else if (warns.length) {
+      var reversed = warns.some(function (w) { return w.kind === 'order' && w.mode === 'order-reversed'; });
+      verdict.level = 'warn';
+      verdict.icon = '🟠';
+      if (reversed) {
+        verdict.headline = '순서가 거꾸로예요 — 소급되지 않아요';
+        var revIssue = warns.filter(function (w) { return w.kind === 'order' && w.mode === 'order-reversed'; })[0];
+        verdict.sub = revIssue ? (revIssue.fix || revIssue.rel.fix) : warns[0].fix;
+      } else {
+        verdict.headline = '순서·기간만 조절하면 손해 없어요';
+        verdict.sub = '겹치면 안 되는 조합은 아래 추천 순서대로 나눠 받으세요.';
+      }
+    } else if (!all.length) {
+      verdict.headline = '제도를 골라 주세요';
+      verdict.sub = '지금 받고 있는 제도나 앞으로 신청할 제도를 하나 이상 선택하세요.';
+      verdict.icon = '🧭';
+    } else {
+      verdict.sub = fut.length ? '고른 순서대로 신청하면 됩니다.' : '지금 참여 중인 제도끼리 충돌하는 규칙이 없습니다.';
+    }
+
+    var topIssue = issues[0] || null;
+    verdict.fixLine = topIssue ? (topIssue.fix || topIssue.rel.fix || '') : (fut.length ? '아래 추천 순서를 참고하세요.' : '');
+    verdict.bigNumber = fmtWon(lossWon);
+    verdict.bigLabel = lossWon > 0 ? (verdict.level === 'danger' ? '최대 손해 위험(추정)' : '방치하면 놓칠 수 있는 돈(추정)') : '피할 수 있는 손해 없음';
+    verdict.lossWon = lossWon;
+    verdict.counts = {
+      danger: dangers.length,
+      warn: warns.length,
+      caution: cautions.length,
+      ok: oks.length,
+      steps: steps.length
+    };
+
+    var selected = all.map(function (id) { return P[id]; });
+
+    return {
+      selection: { cur: cur, fut: futAll },
+      verdict: verdict,
+      issues: issues,
+      cautions: cautions,
+      oks: oks,
+      timeline: { now: nowSteps, steps: steps, exclusive: exclusive },
+      programs: selected,
+      issueCount: issues.length
+    };
+  }
+
+  return {
+    evaluate: evaluate,
+    fmtWon: fmtWon,
+    pct: pct,
+    relationsFor: relationsFor,
+    byId: byId
+  };
+});
+</script>
+<script>/* 2027 청년 지원금 순서·중복 체커 — DOM 렌더링(textContent 전용)·다국어·0원 AI 연동 */
+(function () {
+  'use strict';
+
+  var DATA = window.YBC_DATA || { programs: [], relations: [], presets: [], meta: {} };
+  var I18N = window.YBC_I18N || {};
+  var L = window.YBCLogic;
+  var TARGET = window.YBC_TARGET === 'mini' ? 'mini' : 'web';
+  var LANGS = ['ko', 'en', 'ja', 'zh'];
+  var MAX_FUT = 3;
+  var KEY_CUR = 'ybc.cur.';
+  var KEY_FUT = 'ybc.fut.';
+  var KEY_LANG = 'ybc.lang';
+  var KEY_SUMMARY = 'ybc.summary';
+  var FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScjfxG3lfQKirnwxKzkNm_v0ayaG-29NsREY4mL-kRuqOYHjQ/viewform';
+
+  var state = { cur: [], fut: [], lang: 'ko' };
+  var lastResult = null;
+  var toastTimer = null;
+  var locCache = {};
+
+  var P = {};
+  (DATA.programs || []).forEach(function (p) { P[p.id] = p; });
+
+  /* ───────────────────────── 공통 유틸 ───────────────────────── */
+  function $(id) { return document.getElementById(id); }
+
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storePut(k, v) {
+    try { if (v === null || v === undefined || v === '') window.localStorage.removeItem(k); else window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+
+  function validLang(v) { return LANGS.indexOf(v) >= 0 ? v : 'ko'; }
+  function langAttr(v) { return v === 'zh' ? 'zh-CN' : v; }
+  function validId(id) { return typeof id === 'string' && Object.prototype.hasOwnProperty.call(P, id); }
+
+  function dict() { return (I18N[state.lang] && I18N[state.lang].ui) || {}; }
+  function koDict() { return (I18N.ko && I18N.ko.ui) || {}; }
+
+  function t(key, params) {
+    var d = dict();
+    var s = d[key];
+    if (s === undefined) s = koDict()[key];
+    if (s === undefined) s = key;
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        s = s.split('{' + k + '}').join(String(params[k]));
+      });
+    }
+    return s;
+  }
+
+  /* logic.js가 만드는 고정 문구(배지·헤드라인 등)를 현재 언어로 매핑 */
+  function TP(phrase) {
+    if (state.lang === 'ko' || !phrase) return phrase;
+    var ph = (I18N[state.lang] && I18N[state.lang].phrases) || {};
+    return Object.prototype.hasOwnProperty.call(ph, phrase) ? ph[phrase] : phrase;
+  }
+
+  function groupNumber(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function money(won) {
+    if (!won || won <= 0) return t('money_zero');
+    if (state.lang === 'ko') return L.fmtWon(won);
+    if (state.lang === 'ja') {
+      if (won >= 10000) {
+        var man = Math.round(won / 1000) / 10;
+        var s = (Math.round(man * 10) / 10).toString();
+        var parts = s.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return parts.join('.') + '万円';
+      }
+      return '₩' + groupNumber(won);
+    }
+    if (state.lang === 'zh') {
+      if (won >= 100000000) return (Math.round(won / 1000000) / 100) + '亿韩元';
+      if (won >= 10000) {
+        var manz = Math.round(won / 1000) / 10;
+        var sz = (Math.round(manz * 10) / 10).toString();
+        var partsz = sz.split('.');
+        partsz[0] = partsz[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return partsz.join('.') + '万韩元';
+      }
+      return '₩' + groupNumber(won);
+    }
+    if (won >= 100000000) return '₩' + groupNumber(Math.round(won / 1000000) / 100) + 'M';
+    return '₩' + groupNumber(won);
+  }
+
+  /* 현재 언어의 번역 데이터 뷰(ko는 원본 그대로) */
+  function localizedData(lang) {
+    lang = validLang(lang);
+    if (lang === 'ko') return DATA;
+    if (locCache[lang]) return locCache[lang];
+    var T = I18N[lang] || {};
+    var out = { meta: {}, programs: [], relations: [], presets: [] };
+    var dm = DATA.meta || {};
+    var tm = T.meta || {};
+    out.meta = {
+      id: dm.id, title: dm.title, version: dm.version, verified_date: dm.verified_date,
+      disclaimer: tm.disclaimer || dm.disclaimer,
+      privacy_note: tm.privacy_note || dm.privacy_note,
+      loss_note: tm.loss_note || dm.loss_note,
+      help_numbers: (dm.help_numbers || []).map(function (h, i) {
+        return { name: (tm.help_names && tm.help_names[i]) || h.name, tel: h.tel };
+      })
+    };
+    out.programs = (DATA.programs || []).map(function (p) {
+      var tp = (T.programs || {})[p.id] || {};
+      var m = {};
+      Object.keys(p).forEach(function (k) { m[k] = p[k]; });
+      ['name', 'short', 'status_label', 'amount', 'eligibility', 'caveat', 'step_tip'].forEach(function (k) {
+        if (tp[k] !== undefined) m[k] = tp[k];
+      });
+      if (T.groups && T.groups[p.group]) m.group = T.groups[p.group];
+      return m;
+    });
+    out.relations = (DATA.relations || []).map(function (r) {
+      var tr = (T.relations || {})[r.id] || {};
+      var m = {};
+      Object.keys(r).forEach(function (k) { m[k] = r[k]; });
+      ['title', 'why', 'penalty', 'fix', 'fix_now', 'caveat', 'basis'].forEach(function (k) {
+        if (tr[k] !== undefined) m[k] = tr[k];
+      });
+      return m;
+    });
+    out.presets = (DATA.presets || []).map(function (ps) {
+      var tps = (T.presets || {})[ps.id] || {};
+      return { id: ps.id, cur: ps.cur, fut: ps.fut, label: tps.label || ps.label, tag: tps.tag || ps.tag };
+    });
+    locCache[lang] = out;
+    return out;
+  }
+
+  /* ───────────────────────── DOM 빌더 (textContent 전용) ───────────────────────── */
+  function append(node, kids) {
+    if (kids === null || kids === undefined || kids === false) return;
+    if (Array.isArray(kids)) { kids.forEach(function (k) { append(node, k); }); return; }
+    if (typeof kids === 'string' || typeof kids === 'number') {
+      node.appendChild(document.createTextNode(String(kids)));
+      return;
+    }
+    node.appendChild(kids);
+  }
+
+  function h(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'text') { node.appendChild(document.createTextNode(String(v))); return; }
+        node.setAttribute(k === 'className' ? 'class' : k, v === true ? '' : String(v));
+      });
+    }
+    append(node, kids);
+    return node;
+  }
+
+  function clear(node) { if (node) node.textContent = ''; }
+
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.setAttribute('class', 'toast on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.setAttribute('class', 'toast'); }, 2400);
+  }
+
+  /* ───────────────────────── 상태(저장값 검증 포함) ───────────────────────── */
+  function sanitizeState() {
+    var seen = {};
+    state.cur = (state.cur || []).filter(function (id) {
+      if (!validId(id) || seen[id]) return false;
+      seen[id] = 1; return true;
+    });
+    var seenF = {};
+    state.fut = (state.fut || []).filter(function (id) {
+      if (!validId(id) || seen[id] || seenF[id]) return false;
+      seenF[id] = 1; return true;
+    }).slice(0, MAX_FUT);
+    state.lang = validLang(state.lang);
+  }
+
+  function loadState() {
+    state.cur = (DATA.programs || []).filter(function (p) { return storeGet(KEY_CUR + p.id) === '1'; }).map(function (p) { return p.id; });
+    state.fut = (DATA.programs || []).filter(function (p) {
+      return storeGet(KEY_FUT + p.id) === '1' && state.cur.indexOf(p.id) < 0;
+    }).map(function (p) { return p.id; });
+    state.lang = validLang(storeGet(KEY_LANG));
+    sanitizeState();
+  }
+
+  function saveAll() {
+    (DATA.programs || []).forEach(function (p) {
+      storePut(KEY_CUR + p.id, state.cur.indexOf(p.id) >= 0 ? '1' : '');
+      storePut(KEY_FUT + p.id, state.fut.indexOf(p.id) >= 0 ? '1' : '');
+    });
+    storePut(KEY_LANG, state.lang);
+  }
+
+  function toggle(sec, id) {
+    if ((sec !== 'cur' && sec !== 'fut') || !validId(id)) return;
+    var arr = sec === 'cur' ? state.cur : state.fut;
+    var other = sec === 'cur' ? state.fut : state.cur;
+    var otherKey = sec === 'cur' ? KEY_FUT : KEY_CUR;
+    var myKey = sec === 'cur' ? KEY_CUR : KEY_FUT;
+    var i = arr.indexOf(id);
+    if (i >= 0) {
+      arr.splice(i, 1);
+      storePut(myKey + id, '');
+    } else {
+      if (sec === 'fut' && state.fut.length >= MAX_FUT) {
+        toast(t('toast_max_fut'));
+        return;
+      }
+      arr.push(id);
+      storePut(myKey + id, '1');
+      var j = other.indexOf(id);
+      if (j >= 0) {
+        other.splice(j, 1);
+        storePut(otherKey + id, '');
+        toast(sec === 'cur' ? t('toast_moved_cur') : t('toast_moved_fut'));
+      }
+    }
+    sanitizeState();
+    renderPicker();
+  }
+
+  function applyPreset(pid) {
+    var ps = (DATA.presets || []).filter(function (p) { return p.id === pid; })[0];
+    if (!ps) return;
+    state.cur = (ps.cur || []).filter(validId);
+    state.fut = (ps.fut || []).filter(validId).slice(0, MAX_FUT);
+    sanitizeState();
+    saveAll();
+    renderPicker();
+    showResult();
+  }
+
+  function setLang(lang) {
+    var next = validLang(lang);
+    if (next === state.lang) return;
+    state.lang = next;
+    storePut(KEY_LANG, next);
+    if (document.documentElement && document.documentElement.setAttribute) document.documentElement.setAttribute('lang', langAttr(next));
+    renderStatic();
+    renderPicker();
+    if ($('view-result') && $('view-result').hidden === false) renderResultInto();
+  }
+
+  /* ───────────────────────── 정적 UI(헤더·언어 전환기) ───────────────────────── */
+  function renderStatic() {
+    var meta = localizedData(state.lang).meta;
+    var k = $('kicker'); if (k) k.textContent = t('kicker');
+    var lead = $('hero-lead'); if (lead) lead.textContent = t('lead');
+    var priv = $('hero-privacy'); if (priv) priv.textContent = t('privacy_badge');
+    var ver = $('hero-verified'); if (ver) ver.textContent = t('verified_short');
+
+    var title = $('hero-title');
+    if (title) {
+      clear(title);
+      append(title, [
+        h('span', { className: 'yr', text: '2027' }),
+        document.createTextNode(t('hero_l1')),
+        h('br', null, null),
+        h('span', { className: 'mark', text: t('hero_l2mark') }),
+        document.createTextNode(t('hero_l2rest'))
+      ]);
+    }
+
+    var sw = $('lang-switch');
+    if (sw) {
+      clear(sw);
+      sw.setAttribute('aria-label', t('aria_lang'));
+      [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '中文']].forEach(function (pair) {
+        sw.appendChild(h('button', {
+          type: 'button', 'data-act': 'lang', 'data-lang': pair[0],
+          'aria-pressed': state.lang === pair[0] ? 'true' : 'false',
+          text: pair[1]
+        }, null));
+      });
+    }
+    if (document.documentElement && document.documentElement.setAttribute) document.documentElement.setAttribute('lang', langAttr(state.lang));
+  }
+
+  /* ───────────────────────── STEP 1: 고르기 ───────────────────────── */
+  function chipNode(p, sec) {
+    var on = state[sec].indexOf(p.id) >= 0;
+    var disabled = sec === 'fut' && !on && state.fut.length >= MAX_FUT;
+    var sub = p.status === 'open' ? p.group : p.status_label;
+    return h('button', {
+      type: 'button', className: 'chip', 'data-act': 'pick', 'data-sec': sec, 'data-id': p.id,
+      'aria-pressed': on ? 'true' : 'false', disabled: disabled
+    }, [
+      h('span', { className: 'em', 'aria-hidden': 'true', text: p.emoji }),
+      h('span', { className: 'tx' }, [
+        h('span', { className: 'nm', text: p.short }),
+        h('span', { className: 'sb' + (p.status === 'open' ? '' : (' st-' + p.status)), text: sub })
+      ]),
+      h('span', { className: 'ck', 'aria-hidden': 'true', text: '✓' })
+    ]);
+  }
+
+  function pickCardNode(num) {
+    var isCur = num === 1;
+    var sec = isCur ? 'cur' : 'fut';
+    var ld = localizedData(state.lang);
+    var chips = h('div', { className: 'chips ' + sec, id: isCur ? 'chips-cur' : 'chips-fut' }, ld.programs.map(function (p) { return chipNode(p, sec); }));
+    var headKids = [h('span', { className: 'num', text: String(num) }), h('h2', { text: t(isCur ? 'step1_title' : 'step2_title') })];
+    if (!isCur) headKids.push(h('span', { className: 'counter', id: 'fut-count', text: state.fut.length + ' / ' + MAX_FUT }));
+    return h('section', { className: 'card pick-card' }, [
+      h('div', { className: 'pick-top' }, headKids),
+      h('p', { className: 'pick-hint', text: t(isCur ? 'step1_hint' : 'step2_hint') }),
+      chips
+    ]);
+  }
+
+  function ctaNode() {
+    var n = state.cur.length + state.fut.length;
+    var btn = h('button', { type: 'button', className: 'btn', id: 'cta', 'data-act': 'go', disabled: n === 0 }, null);
+    if (n === 0) {
+      btn.appendChild(document.createTextNode(t('cta_empty')));
+    } else {
+      btn.appendChild(document.createTextNode(t('cta_go') + ' '));
+      btn.appendChild(h('span', { className: 'cnt', text: String(n) }));
+      btn.appendChild(document.createTextNode(' →'));
+    }
+    return h('div', { className: 'cta-bar' }, [btn]);
+  }
+
+  function renderPicker() {
+    var root = $('pick-root');
+    if (!root) return;
+    clear(root);
+    var ld = localizedData(state.lang);
+    var presets = h('div', { className: 'presets', id: 'presets' }, (ld.presets || []).map(function (ps) {
+      return h('button', { type: 'button', className: 'preset', 'data-act': 'preset', 'data-id': ps.id }, [
+        h('b', { text: ps.label }), h('span', { text: ps.tag || '' })
+      ]);
+    }));
+    var meta = ld.meta;
+    root.appendChild(h('div', { className: 'pick-grid' }, [pickCardNode(1), pickCardNode(2)]));
+    root.appendChild(ctaNode());
+    root.appendChild(h('div', { className: 'preset-wrap' }, [
+      h('p', { className: 'preset-title', text: t('preset_title') }),
+      presets
+    ]));
+    root.appendChild(h('div', { className: 'disclaim' }, [
+      h('b', { text: t('disclaimer_title') }),
+      document.createTextNode(meta.disclaimer),
+      h('br', null, null),
+      document.createTextNode(meta.loss_note)
+    ]));
+    root.appendChild(h('p', { className: 'foot' }, [
+      document.createTextNode(t('footer1')),
+      h('br', null, null),
+      document.createTextNode(t('footer2'))
+    ]));
+    root.appendChild(feedbackNode('pick'));
+  }
+
+  /* ───────────────────────── STEP 2: 결과 ───────────────────────── */
+  function stateTag(st) { return st === 'cur' ? t('state_cur') : t('state_fut'); }
+
+  function miniPair(it) {
+    var pa = P[it.a], pb = P[it.b];
+    if (!pa || !pb) return null;
+    var lpa = localizedData(state.lang).programs.filter(function (x) { return x.id === pa.id; })[0] || pa;
+    var lpb = localizedData(state.lang).programs.filter(function (x) { return x.id === pb.id; })[0] || pb;
+    return h('div', { className: 'pair' }, [
+      h('span', { className: 'mini' }, [lpa.emoji + ' ' + lpa.short + ' ', h('span', { className: 'st', text: stateTag(it.stateA) })]),
+      h('span', { className: 'pair-x', text: '↔' }),
+      h('span', { className: 'mini' }, [lpb.emoji + ' ' + lpb.short + ' ', h('span', { className: 'st', text: stateTag(it.stateB) })])
+    ]);
+  }
+
+  function srcRow(rel) {
+    return h('div', { className: 'src' }, [
+      h('span', { text: rel.basis }),
+      h('a', { href: rel.source_url, target: '_blank', rel: 'noopener noreferrer', text: t('src_official') }),
+      h('span', { className: 'date', text: t('src_date', { d: rel.verified_date }) })
+    ]);
+  }
+
+  function caveatDetails(rel) {
+    if (!rel.caveat) return null;
+    return h('details', { className: 'caveat' }, [
+      h('summary', { text: t('details_caveat') }),
+      h('p', { text: rel.caveat })
+    ]);
+  }
+
+  function issueCard(it) {
+    var rel = it.rel;
+    var bcls = it.level === 'danger' ? 'danger' : 'warn';
+    var fixTxt = it.fix || rel.fix || '';
+    var kids = [
+      h('div', { className: 'issue-top' }, [
+        h('span', { className: 'badge ' + bcls, text: TP(it.badge) }),
+        h('span', { className: 'conf', text: t('conf', { p: L.pct(rel.confidence) }) })
+      ]),
+      miniPair(it),
+      h('h3', { text: rel.title }),
+      h('p', { className: 'why', text: rel.why })
+    ];
+    if (rel.penalty) kids.push(h('div', { className: 'box ' + (it.level === 'danger' ? 'penalty' : 'warnbox') }, [h('b', { text: t('box_penalty') }), rel.penalty]));
+    if (fixTxt) kids.push(h('div', { className: 'box fix' }, [h('b', { text: t('box_fix') }), fixTxt]));
+    kids.push(srcRow(rel));
+    kids.push(caveatDetails(rel));
+    return h('article', { className: 'card issue ' + it.level, 'data-rel': rel.id, 'data-kind': it.kind }, kids);
+  }
+
+  function cautionCard(it) {
+    var rel = it.rel;
+    var kids = [
+      h('div', { className: 'issue-top' }, [
+        h('span', { className: 'badge info', text: t('badge_caution') }),
+        h('span', { className: 'conf', text: t('conf', { p: L.pct(rel.confidence) }) })
+      ]),
+      miniPair(it),
+      h('h3', { text: rel.title }),
+      h('p', { className: 'why', text: rel.why })
+    ];
+    if (rel.fix) kids.push(h('div', { className: 'box fix' }, [h('b', { text: t('box_fix') }), rel.fix]));
+    kids.push(srcRow(rel));
+    kids.push(caveatDetails(rel));
+    return h('article', { className: 'card issue info', 'data-rel': rel.id }, kids);
+  }
+
+  function okCard(it) {
+    var rel = it.rel;
+    var kids = [
+      h('div', { className: 'issue-top' }, [
+        h('span', { className: 'badge ok', text: t('badge_ok') }),
+        h('span', { className: 'conf', text: t('conf', { p: L.pct(rel.confidence) }) })
+      ]),
+      miniPair(it),
+      h('h3', { text: rel.title }),
+      h('p', { className: 'why', text: rel.why }),
+      srcRow(rel),
+      caveatDetails(rel)
+    ];
+    return h('article', { className: 'card issue', style: 'border-left-color:var(--green)', 'data-rel': rel.id }, kids);
+  }
+
+  function sectionHead(ic, title, cnt) {
+    var kids = [h('span', { className: 'ic', text: ic }), h('h2', { text: title })];
+    if (cnt) kids.push(h('span', { className: 'cnt', text: cnt }));
+    return h('div', { className: 'sec-head' }, kids);
+  }
+
+  function timelineNode(r) {
+    var tl = r.timeline;
+    var card = h('div', { className: 'card tl-card' }, null);
+    if (tl.now.length) {
+      var nowKids = [h('span', { className: 'lbl', text: t('now_label') })];
+      tl.now.forEach(function (s) {
+        nowKids.push(h('span', { className: 'now-item', text: s.program.emoji + ' ' + s.program.short }));
+      });
+      nowKids.push(h('span', { className: 'now-note', text: t('now_note') }));
+      card.appendChild(h('div', { className: 'now-block' }, nowKids));
+    }
+    (tl.exclusive || []).forEach(function (e) {
+      var k = P[e.kept], d = P[e.dropped];
+      var lk = progName(k), ld = progName(d);
+      if (e.transfer) card.appendChild(h('p', { className: 'excl transfer', text: t('excl_transfer', { from: ld, to: lk }) }));
+      else if (e.already) card.appendChild(h('p', { className: 'excl', text: t('excl_already', { kept: lk, dropped: ld }) }));
+      else card.appendChild(h('p', { className: 'excl', text: t('excl_choose', { kept: lk, dropped: ld }) }));
+    });
+    if (!tl.steps.length) {
+      card.appendChild(h('div', { className: 'empty', text: t('tl_empty') }));
+    } else {
+      var ol = h('ol', { className: 'timeline' }, tl.steps.map(function (st) {
+        var p = st.program;
+        var waiting = st.wait && st.wait.months > 0;
+        var bodyKids = [h('div', { className: 'tl-head' }, [
+          h('span', { className: 'em', text: p.emoji }),
+          h('b', { text: p.short }),
+          h('span', { className: 'full', text: p.name })
+        ])];
+        if (st.wait) {
+          var after = st.wait.after.join('·');
+          bodyKids.push(waiting
+            ? h('span', { className: 'tl-wait', text: t('tl_wait', { after: after, months: st.wait.months }) })
+            : h('span', { className: 'tl-imm', text: t('tl_imm', { after: after }) }));
+        }
+        if (p.step_tip) bodyKids.push(h('p', { className: 'tl-tip', text: p.step_tip }));
+        return h('li', { className: 'tl-step' + (waiting ? ' waiting' : ''), 'data-step': String(st.n), 'data-id': p.id }, [
+          h('span', { className: 'tl-node', text: String(st.n) }),
+          h('div', { className: 'tl-body' }, bodyKids)
+        ]);
+      }));
+      card.appendChild(ol);
+    }
+    card.appendChild(h('p', { className: 'tl-foot', text: t('tl_foot') }));
+    return card;
+  }
+
+  function progName(p) {
+    var l = localizedData(state.lang).programs.filter(function (x) { return x.id === p.id; })[0];
+    return (l || p).short;
+  }
+
+  function evidenceCard(p) {
+    var srcKids = [h('a', { href: p.source_url, target: '_blank', rel: 'noopener noreferrer', text: p.source_name + ' ↗' })];
+    (p.extra_sources || []).forEach(function (s) {
+      srcKids.push(h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer', text: s.name + ' ↗' }));
+    });
+    srcKids.push(h('span', { className: 'date', text: t('ev_date', { d: p.verified_date, p: L.pct(p.confidence) }) }));
+    return h('article', { className: 'card evidence', 'data-id': p.id }, [
+      h('div', { className: 'ev-head' }, [
+        h('span', { className: 'ev-em', text: p.emoji }),
+        h('div', null, [
+          h('h3', { text: p.name }),
+          h('p', { className: 'ev-status st-' + p.status, text: p.status_label })
+        ]),
+        h('span', { className: 'conf', text: t('conf', { p: L.pct(p.confidence) }) })
+      ]),
+      h('p', { className: 'ev-amount', text: p.amount }),
+      h('ul', { className: 'ev-elig' }, (p.eligibility || []).map(function (x) { return h('li', { text: x }); })),
+      h('div', { className: 'box caveat-box' }, [h('b', { text: t('box_caveat') }), p.caveat]),
+      h('div', { className: 'ev-src' }, srcKids)
+    ]);
+  }
+
+  function promptLinkHref() {
+    return 'prompt:' + t('prompt_href');
+  }
+
+  function aiWrapNode(r) {
+    var wrap = h('div', { className: 'ai-wrap', id: 'ai-wrap' }, null);
+    if (TARGET === 'mini') {
+      wrap.appendChild(h('a', { className: 'btn-ai', href: promptLinkHref(), 'data-act': 'ask-pickle', text: t('prompt_btn') }));
+      wrap.appendChild(h('p', { className: 'ai-note', text: t('ai_note_mini') }));
+    } else {
+      wrap.appendChild(h('button', { type: 'button', className: 'btn-ai', 'data-act': 'copy-prompt', text: t('copy_btn') }));
+      wrap.appendChild(h('p', { className: 'ai-note', text: t('ai_note_web') }));
+    }
+    return wrap;
+  }
+
+  function disclaimerNode(meta) {
+    var helps = (meta.help_numbers || []).map(function (x) { return x.name + ' ' + x.tel; }).join(' · ');
+    return h('div', { className: 'disclaim' }, [
+      h('b', { text: t('disclaimer_live') }),
+      document.createTextNode(meta.disclaimer),
+      h('br', null, null),
+      document.createTextNode(meta.loss_note),
+      h('p', { className: 'help', text: meta.privacy_note }),
+      helps ? h('p', { className: 'help', text: t('help_line', { list: helps }) }) : null
+    ]);
+  }
+
+  function feedbackNode(place) {
+    return h('div', { className: 'feedback' + (place === 'pick' ? ' foot-fb' : ''), 'data-place': place }, [
+      h('a', {
+        className: 'btn-feedback', href: FEEDBACK_URL, target: '_blank', rel: 'noopener noreferrer',
+        'data-act': 'feedback', text: t('feedback_btn')
+      }),
+      h('p', { className: 'feedback-note', text: t('feedback_note') })
+    ]);
+  }
+
+  function verdictNode(r) {
+    var v = r.verdict;
+    var showFix = v.fixLine && v.fixLine !== v.sub && v.level !== 'ok';
+    var stats = [];
+    if (v.counts.danger) stats.push(h('span', { className: 'stat red', text: t('stat_danger', { n: v.counts.danger }) }));
+    if (v.counts.warn) stats.push(h('span', { className: 'stat amber', text: t('stat_warn', { n: v.counts.warn }) }));
+    if (!v.counts.danger && !v.counts.warn) stats.push(h('span', { className: 'stat green', text: t('stat_zero') }));
+    if (v.counts.caution) stats.push(h('span', { className: 'stat amber', text: t('stat_caution', { n: v.counts.caution }) }));
+    stats.push(h('span', { className: 'stat green', text: t('stat_steps', { n: v.counts.steps }) }));
+    if (v.counts.ok) stats.push(h('span', { className: 'stat', text: t('stat_ok', { n: v.counts.ok }) }));
+
+    var kids = [
+      h('div', { className: 'v-kicker' }, [
+        h('span', { text: v.icon + ' ' + t('v_kicker') }),
+        h('span', { className: 'sp' }),
+        h('span', { text: t('v_meta', { n: r.programs.length }) }),
+        h('span', { className: 'sp' }),
+        h('span', { text: t('v_basis', { d: (DATA.meta || {}).verified_date }) })
+      ]),
+      h('h2', { className: 'v-head', text: TP(v.headline) }),
+      h('div', { className: 'v-big' }, [h('strong', { text: money(v.lossWon) }), h('span', { text: TP(v.bigLabel) })]),
+      h('p', { className: 'v-sub', text: TP(v.sub) })
+    ];
+    if (showFix) kids.push(h('p', { className: 'v-fix' }, [h('b', { text: t('fix_label') }), TP(v.fixLine)]));
+    kids.push(h('div', { className: 'stat-row' }, stats));
+    return h('div', { className: 'verdict v-' + v.level, 'data-level': v.level }, kids);
+  }
+
+  function buildResult(r) {
+    var meta = localizedData(state.lang).meta;
+    var frag = document.createDocumentFragment ? document.createDocumentFragment() : h('div', null, null);
+
+    frag.appendChild(h('div', { className: 'result-top' }, [
+      h('button', { type: 'button', className: 'back', 'data-act': 'back', text: t('result_back') }),
+      h('span', { className: 'pill', text: t('result_pill', { p: (DATA.programs || []).length, r: (DATA.relations || []).length, v: (DATA.meta || {}).version }) })
+    ]));
+    frag.appendChild(verdictNode(r));
+
+    var colA = h('div', { className: 'col-a' }, null);
+    var colB = h('div', { className: 'col-b' }, null);
+
+    var issuesSec = h('section', { className: 'sec', id: 'sec-issues' }, [
+      sectionHead('🔴', t('sec_issues'), t('sec_issues_cnt', { n: r.issues.length }))
+    ]);
+    if (r.issues.length) r.issues.forEach(function (it) { issuesSec.appendChild(issueCard(it)); });
+    else issuesSec.appendChild(h('div', { className: 'empty', text: t('sec_issues_empty') }));
+    colA.appendChild(issuesSec);
+
+    if (r.cautions.length) {
+      var cauSec = h('section', { className: 'sec', id: 'sec-caution' }, [
+        sectionHead('🟡', t('sec_caution'), t('sec_caution_cnt', { n: r.cautions.length })),
+        h('p', { className: 'sec-sub', text: t('sec_caution_sub') })
+      ]);
+      r.cautions.forEach(function (it) { cauSec.appendChild(cautionCard(it)); });
+      colA.appendChild(cauSec);
+    }
+
+    var orderSec = h('section', { className: 'sec', id: 'sec-order' }, [
+      sectionHead('🟢', t('sec_order'), t('sec_order_cnt', { n: r.timeline.steps.length })),
+      timelineNode(r)
+    ]);
+    colB.appendChild(orderSec);
+
+    if (r.oks.length) {
+      var okSec = h('section', { className: 'sec', id: 'sec-ok' }, [
+        sectionHead('✅', t('sec_ok'), t('sec_ok_cnt', { n: r.oks.length }))
+      ]);
+      r.oks.forEach(function (it) { okSec.appendChild(okCard(it)); });
+      colB.appendChild(okSec);
+    }
+
+    frag.appendChild(h('div', { className: 'result-cols' }, [colA, colB]));
+
+    var evSec = h('section', { className: 'sec', id: 'sec-evidence' }, [
+      sectionHead('📄', t('sec_evidence'), t('sec_evidence_cnt', { n: r.programs.length })),
+      h('p', { className: 'sec-sub', text: t('sec_evidence_sub') })
+    ]);
+    r.programs.forEach(function (p) { evSec.appendChild(evidenceCard(p)); });
+    frag.appendChild(evSec);
+
+    frag.appendChild(aiWrapNode(r));
+    frag.appendChild(disclaimerNode(meta));
+    frag.appendChild(feedbackNode('result'));
+    frag.appendChild(h('div', { style: 'margin-top:14px' }, [
+      h('button', { type: 'button', className: 'btn ghost', 'data-act': 'back', text: t('back_bottom') })
+    ]));
+    return frag;
+  }
+
+  /* ───────────────────────── 0원 AI 연동 프롬프트 ───────────────────────── */
+  function buildPromptText(r) {
+    r = r || L.evaluate(state, localizedData(state.lang));
+    var v = r.verdict;
+    var ld = localizedData(state.lang);
+    var byI = {};
+    ld.programs.forEach(function (p) { byI[p.id] = p; });
+    function names(list) { return list.length ? list.map(function (id) { return byI[id] ? byI[id].short : id; }).join(', ') : t('prompt_none'); }
+    var lines = [];
+    lines.push(t('prompt_header'));
+    lines.push(t('prompt_now', { list: names(r.selection.cur) }));
+    lines.push(t('prompt_fut', { list: names(r.selection.fut) }));
+    lines.push(t('prompt_verdict', { icon: v.icon, headline: TP(v.headline), big: money(v.lossWon) + ' ' + TP(v.bigLabel) }));
+    r.issues.forEach(function (it) {
+      lines.push(t('prompt_issue', { title: it.rel.title, penalty: it.rel.penalty || '-', fix: it.fix || it.rel.fix || '-' }));
+    });
+    var stepStr = r.timeline.steps.map(function (st) {
+      var w = '';
+      if (st.wait) w = st.wait.months > 0
+        ? t('prompt_wait', { after: st.wait.after.join('·'), months: st.wait.months })
+        : t('prompt_wait0', { after: st.wait.after.join('·') });
+      return t('prompt_step', { n: st.n, name: st.program.short, wait: w });
+    }).join(' → ');
+    lines.push(t('prompt_order', { steps: stepStr || t('prompt_none') }));
+    lines.push(t('prompt_question'));
+    lines.push(t('prompt_basis', { d: (DATA.meta || {}).verified_date }));
+    return lines.join('\n');
+  }
+
+  function showPromptFallback(text) {
+    var wrap = $('ai-wrap');
+    if (!wrap) return;
+    var box = document.getElementById('prompt-fallback');
+    if (!box) {
+      box = h('pre', { className: 'prompt-box', id: 'prompt-fallback' }, null);
+      wrap.appendChild(box);
+    }
+    box.textContent = text;
+  }
+
+  function copyPrompt() {
+    var r = lastResult || L.evaluate(state, localizedData(state.lang));
+    var text = buildPromptText(r);
+    var onOk = function () { toast(t('toast_copied')); };
+    var onFail = function () { showPromptFallback(text); toast(t('toast_copy_fail')); };
+    try {
+      if (typeof navigator !== 'undefined' && navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        var pr = navigator.clipboard.writeText(text);
+        if (pr && typeof pr.then === 'function') pr.then(onOk, onFail); else onOk();
+      } else {
+        onFail();
+      }
+    } catch (e) { onFail(); }
+  }
+
+  /* 저장값 요약(한국어: 피클이 mini-app state로 읽어 답할 수 있게) */
+  function saveSummary() {
+    var rk = L.evaluate(state, DATA);
+    var P4 = {};
+    DATA.programs.forEach(function (p) { P4[p.id] = p; });
+    function nm(list) { return list.length ? list.map(function (id) { return P4[id] ? P4[id].short : id; }).join(', ') : '없음'; }
+    var lines = [];
+    lines.push('[2027 청년 지원금 체커 저장 요약]');
+    lines.push('지금: ' + nm(rk.selection.cur));
+    lines.push('예정: ' + nm(rk.selection.fut));
+    lines.push('판정: ' + rk.verdict.icon + ' ' + rk.verdict.headline + ' | ' + L.fmtWon(rk.verdict.lossWon) + ' ' + rk.verdict.bigLabel);
+    rk.issues.forEach(function (it) { lines.push('주의: ' + it.rel.title + ' | 페널티: ' + (it.rel.penalty || '-') + ' | 해결: ' + (it.fix || it.rel.fix || '-')); });
+    lines.push('권장순서: ' + (rk.timeline.steps.map(function (st) {
+      return st.n + ') ' + st.program.short + (st.wait ? ('(' + st.wait.after.join('·') + ' 종료 후 ' + st.wait.months + '개월)') : '');
+    }).join(' → ') || '없음'));
+    lines.push('확인일: ' + DATA.meta.verified_date);
+    storePut(KEY_SUMMARY, lines.join('\n'));
+  }
+
+  /* ───────────────────────── 화면 전환 ───────────────────────── */
+  function renderResultInto() {
+    var r = L.evaluate(state, localizedData(state.lang));
+    lastResult = r;
+    var body = $('result-body');
+    if (body) {
+      clear(body);
+      body.appendChild(buildResult(r));
+    }
+    saveSummary();
+    return r;
+  }
+
+  function showPicker() {
+    var pv = $('view-pick'), rv = $('view-result');
+    if (pv) pv.hidden = false;
+    if (rv) rv.hidden = true;
+    if (document.body && document.body.classList) document.body.classList.remove('in-result');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function showResult() {
+    var r = renderResultInto();
+    var pv = $('view-pick'), rv = $('view-result');
+    if (pv) pv.hidden = true;
+    if (rv) rv.hidden = false;
+    if (document.body && document.body.classList) document.body.classList.add('in-result');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    return r;
+  }
+
+  function onClick(e) {
+    var target = e && e.target;
+    var el = target && target.closest ? target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'pick') {
+      toggle(el.getAttribute('data-sec'), el.getAttribute('data-id'));
+    } else if (act === 'preset') {
+      applyPreset(el.getAttribute('data-id'));
+    } else if (act === 'go') {
+      if (state.cur.length + state.fut.length === 0) { toast(t('toast_pick_first')); return; }
+      showResult();
+    } else if (act === 'back') {
+      showPicker();
+    } else if (act === 'lang') {
+      setLang(el.getAttribute('data-lang'));
+    } else if (act === 'copy-prompt') {
+      copyPrompt();
+    }
+  }
+
+  function init() {
+    loadState();
+    renderStatic();
+    renderPicker();
+    var pr = $('pick-root'), rb = $('result-body'), lsw = $('lang-switch');
+    if (pr) pr.addEventListener('click', onClick);
+    if (rb) rb.addEventListener('click', onClick);
+    if (lsw) lsw.addEventListener('click', onClick);
+    showPicker();
+  }
+
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  }
+
+  window.YBCApp = {
+    state: state,
+    target: TARGET,
+    toggle: toggle,
+    applyPreset: applyPreset,
+    setLang: setLang,
+    showPicker: showPicker,
+    showResult: showResult,
+    renderPicker: renderPicker,
+    copyPrompt: copyPrompt,
+    buildPromptText: function () { return buildPromptText(lastResult); },
+    evaluate: function () { return L.evaluate(state, localizedData(state.lang)); },
+    getResult: function () { return lastResult; },
+    _localizedData: localizedData
+  };
+})();
+</script>
+</body>
+</html>
