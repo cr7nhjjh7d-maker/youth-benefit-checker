@@ -187,7 +187,8 @@
       "sel_remove": "{name} 빼기",
       "onlynew": "아직 안 받은(신청 가능) 제도만 보기",
       "onlynew_hide": "{n}개는 겹치거나 막혀서 숨겼어요",
-      "blocked_by": "🚫 {name} 때문에 신청 제한"
+      "blocked_by": "🚫 {name} 때문에 신청 제한",
+      "fold_hint": "펼쳐 보기"
     }
   },
   "en": {
@@ -378,7 +379,8 @@
       "sel_remove": "Remove {name}",
       "onlynew": "Only programs I have not received yet",
       "onlynew_hide": "{n} hidden as overlapping or blocked",
-      "blocked_by": "🚫 Restricted by {name}"
+      "blocked_by": "🚫 Restricted by {name}",
+      "fold_hint": "Expand"
     },
     "phrases": {
       "지금 중복": "Overlapping now",
@@ -1068,7 +1070,8 @@
       "sel_remove": "{name}を外す",
       "onlynew": "まだ受けていない（申請できる）制度のみ",
       "onlynew_hide": "{n}件は重複・制限のため非表示",
-      "blocked_by": "🚫 {name}のため申請制限"
+      "blocked_by": "🚫 {name}のため申請制限",
+      "fold_hint": "開く"
     },
     "phrases": {
       "지금 중복": "現在重複",
@@ -1758,7 +1761,8 @@
       "sel_remove": "移除{name}",
       "onlynew": "只看还没领取（可申请）的制度",
       "onlynew_hide": "已隐藏 {n} 项（重复或受限）",
-      "blocked_by": "🚫 因{name}无法申请"
+      "blocked_by": "🚫 因{name}无法申请",
+      "fold_hint": "展开"
     },
     "phrases": {
       "지금 중복": "目前重复",
