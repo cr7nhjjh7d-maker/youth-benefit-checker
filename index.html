@@ -1161,7 +1161,7 @@ details.caveat summary{display:flex; align-items:center; gap:6px; min-height:44p
         var s = (Math.round(man * 10) / 10).toString();
         var parts = s.split('.');
         parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        return parts.join('.') + '万円';
+        return parts.join('.') + '万ウォン';
       }
       return '₩' + groupNumber(won);
     }
