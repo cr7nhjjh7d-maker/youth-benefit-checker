@@ -517,6 +517,9 @@ html[data-pu] body{
 }
 html[data-pu] input,
 html[data-pu] textarea,
+html[data-pu] pre,
+html[data-pu] code,
+html[data-pu] blockquote,
 html[data-pu] [contenteditable="true"],
 html[data-pu] .pu-selectable{
   -webkit-user-select:text !important; user-select:text !important;
@@ -3060,22 +3063,22 @@ window.PU_CFG={"app": "ybc", "hide": ["#lang-switch", "#pmThemeMount", "#pmTop"]
 
   /* ---------- 문구 ---------- */
   var TX = {
-    ko: { bar: '화면 설정', title: '화면 설정', close: '닫기', top: '맨 위로',
+    ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로',
       theme: '테마', light: '라이트', dark: '다크',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
-    en: { bar: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top',
+    en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top',
       theme: 'Theme', light: 'Light', dark: 'Dark',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
-    ja: { bar: '画面設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ',
+    ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ',
       theme: 'テーマ', light: 'ライト', dark: 'ダーク',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
-    zh: { bar: '屏幕设置', title: '屏幕设置', close: '关闭', top: '回到顶部',
+    zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部',
       theme: '主题', light: '浅色', dark: '深色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
@@ -3304,10 +3307,12 @@ window.PU_CFG={"app": "ybc", "hide": ["#lang-switch", "#pmThemeMount", "#pmTop"]
     body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
-    var lg = el('section', 'pu-grp');
-    var lgh = el('h3', '', ''); lgh.id = 'puLangH';
-    var grid = el('div', 'pu-grid'); grid.id = 'puLangBox';
-    lg.appendChild(lgh); lg.appendChild(grid); body.appendChild(lg);
+    if (LANGS.length > 1) {
+      var lg = el('section', 'pu-grp');
+      var lgh = el('h3', '', ''); lgh.id = 'puLangH';
+      var grid = el('div', 'pu-grid'); grid.id = 'puLangBox';
+      lg.appendChild(lgh); lg.appendChild(grid); body.appendChild(lg);
+    }
     var note = el('p', 'pu-note', ''); note.id = 'puNote';
     body.appendChild(note);
 
@@ -3390,7 +3395,7 @@ window.PU_CFG={"app": "ybc", "hide": ["#lang-switch", "#pmThemeMount", "#pmTop"]
     /* 하단 바 */
     if (btnOpen) {
       btnOpen.setAttribute('aria-label', t('bar'));
-      if (CFG.bar === 'nav') { var nl = btnOpen.querySelector('.nl'); if (nl) nl.textContent = t('bar'); }
+      if (CFG.bar === 'nav') { var nl = btnOpen.querySelector('.nl'); if (nl) nl.textContent = t('barShort'); }
       else { var pl = btnOpen.querySelector('.pu-lbl'); if (pl) pl.textContent = t('bar'); }
     }
     if (btnTop) { btnTop.setAttribute('aria-label', t('top')); btnTop.title = t('top'); }
@@ -3473,6 +3478,10 @@ window.PU_CFG={"app": "ybc", "hide": ["#lang-switch", "#pmThemeMount", "#pmTop"]
     syncAll();
     W.addEventListener('scroll', updTop, { passive: true });
     updTop();
+    /* 앱이 스스로 언어를 바꾼 경우(html lang 변경)에도 시트 문구를 맞춘다 */
+    try {
+      new MutationObserver(function () { syncAll(); }).observe(D.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    } catch (e) {}
     if (CFG.visibleWhen) {
       updVisible();
       var mo = new MutationObserver(function () { updVisible(); });
