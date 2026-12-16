@@ -1,0 +1,33 @@
+{
+ "name": "2027 청년 지원금 순서·중복 체커",
+ "short_name": "청년 지원금 체커",
+ "description": "2027 청년 지원금 제도의 중복·탈락 함정과 손해 안 보는 신청 순서를 3초 만에 확인하는 무료 참고 도구. 개인정보 입력 없음.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f3eee2",
+ "theme_color": "#0b7445",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
