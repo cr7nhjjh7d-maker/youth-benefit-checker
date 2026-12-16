@@ -180,7 +180,14 @@
       "map_kakao": "카카오맵",
       "map_naver": "네이버지도",
       "map_google": "구글맵",
-      "map_aria": "{svc}에서 '{q}' 검색 열기"
+      "map_aria": "{svc}에서 '{q}' 검색 열기",
+      "prog1": "1단계 · 이미 받은 것 {n}개",
+      "prog2": "2단계 · 앞으로 받을 것 {m}개",
+      "sel_title": "이미 받은 제도",
+      "sel_remove": "{name} 빼기",
+      "onlynew": "아직 안 받은(신청 가능) 제도만 보기",
+      "onlynew_hide": "{n}개는 겹치거나 막혀서 숨겼어요",
+      "blocked_by": "🚫 {name} 때문에 신청 제한"
     }
   },
   "en": {
@@ -364,7 +371,14 @@
       "map_kakao": "KakaoMap",
       "map_naver": "Naver Map",
       "map_google": "Google Maps",
-      "map_aria": "Open {q} search in {svc}"
+      "map_aria": "Open {q} search in {svc}",
+      "prog1": "Step 1 · received {n}",
+      "prog2": "Step 2 · to apply {m}",
+      "sel_title": "Already received",
+      "sel_remove": "Remove {name}",
+      "onlynew": "Only programs I have not received yet",
+      "onlynew_hide": "{n} hidden as overlapping or blocked",
+      "blocked_by": "🚫 Restricted by {name}"
     },
     "phrases": {
       "지금 중복": "Overlapping now",
@@ -1047,7 +1061,14 @@
       "map_kakao": "カカオマップ",
       "map_naver": "ネイバー地図",
       "map_google": "Googleマップ",
-      "map_aria": "{svc}で「{q}」検索を開く"
+      "map_aria": "{svc}で「{q}」検索を開く",
+      "prog1": "ステップ1 · 受給中 {n}件",
+      "prog2": "ステップ2 · これから申請 {m}件",
+      "sel_title": "受給中の制度",
+      "sel_remove": "{name}を外す",
+      "onlynew": "まだ受けていない（申請できる）制度のみ",
+      "onlynew_hide": "{n}件は重複・制限のため非表示",
+      "blocked_by": "🚫 {name}のため申請制限"
     },
     "phrases": {
       "지금 중복": "現在重複",
@@ -1730,7 +1751,14 @@
       "map_kakao": "KakaoMap",
       "map_naver": "Naver 地图",
       "map_google": "谷歌地图",
-      "map_aria": "在 {svc} 中搜索“{q}”"
+      "map_aria": "在 {svc} 中搜索“{q}”",
+      "prog1": "第1步 · 已领取 {n} 项",
+      "prog2": "第2步 · 今后申请 {m} 项",
+      "sel_title": "已领取的制度",
+      "sel_remove": "移除{name}",
+      "onlynew": "只看还没领取（可申请）的制度",
+      "onlynew_hide": "已隐藏 {n} 项（重复或受限）",
+      "blocked_by": "🚫 因{name}无法申请"
     },
     "phrases": {
       "지금 중복": "目前重复",
