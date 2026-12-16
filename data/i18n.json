@@ -154,7 +154,8 @@
       "resume_label": "어제 하던 거 이어서",
       "resume_n": "지난번 고른 {n}개 그대로 결과 보기 →",
       "today_task": "오늘 할 일 딱 1개: {task}",
-      "task_pick": "아래 '빠른 예시' 1탭으로 신청 순서 확인하기",
+      "closed_badge": "⚠️ 가입 종료/마감 제도 포함",
+      "task_pick": "여기를 눌러 빠른 예시로 신청 순서 바로 확인하기",
       "task_first": "{name} 신청 기간·준비물 확인하기",
       "copy_line": "📋 내 결과 1줄 복사",
       "line_box_label": "결과 1줄",
@@ -337,7 +338,8 @@
       "resume_label": "Continue where you left off",
       "resume_n": "See the result for the {n} you picked last time →",
       "today_task": "Today's one thing: {task}",
-      "task_pick": "Tap the quick example below to see your application order",
+      "closed_badge": "⚠️ Includes closed or ended programs",
+      "task_pick": "Tap here for a quick example to see your application order",
       "task_first": "Check the application period and documents for {name}",
       "copy_line": "📋 Copy my result as one line",
       "line_box_label": "Result in one line",
@@ -392,7 +394,9 @@
       "아래 추천 순서를 참고하세요.": "See the recommended order below.",
       "최대 손해 위험(추정)": "Max risk of loss (est.)",
       "방치하면 놓칠 수 있는 돈(추정)": "Money you could miss (est.)",
-      "피할 수 있는 손해 없음": "No avoidable loss"
+      "피할 수 있는 손해 없음": "No avoidable loss",
+      "가입 종료·접수 마감 제도 포함": "Includes programs closed to new sign-ups",
+      "지금 신청할 수 없는(가입 종료·접수 마감) 제도가 있어요. 아래 추천 순서와 신청 기간을 확인하세요.": "Some chosen programs cannot be applied for right now (closed or ended). Check the recommended order and application periods below."
     },
     "meta": {
       "disclaimer": "This tool is a reference simulator based on public guidelines. Final eligibility and overlap decisions must be confirmed with your local employment centre or Bokjiro.",
@@ -1017,7 +1021,8 @@
       "resume_label": "前回の続きから",
       "resume_n": "前回選んだ{n}件の結果をそのまま見る →",
       "today_task": "今日やることは1つだけ：{task}",
-      "task_pick": "下の「クイック例」を1タップして申請順を確認する",
+      "closed_badge": "⚠️ 受付終了・募集終了の制度を含む",
+      "task_pick": "ここを1タップして、クイック例で申請順を確認する",
       "task_first": "{name}の申請期間・必要書類を確認する",
       "copy_line": "📋 結果を1行でコピー",
       "line_box_label": "結果1行",
@@ -1072,7 +1077,9 @@
       "아래 추천 순서를 참고하세요.": "下のおすすめ順番を参考にしてください。",
       "최대 손해 위험(추정)": "最大の損リスク（推定）",
       "방치하면 놓칠 수 있는 돈(추정)": "放っておくと逃すかもしれないお金（推定）",
-      "피할 수 있는 손해 없음": "避けられる損はありません"
+      "피할 수 있는 손해 없음": "避けられる損はありません",
+      "가입 종료·접수 마감 제도 포함": "受付終了・募集終了の制度を含む",
+      "지금 신청할 수 없는(가입 종료·접수 마감) 제도가 있어요. 아래 추천 순서와 신청 기간을 확인하세요.": "現在申請できない（受付終了・募集終了）制度が含まれています。下のおすすめ順番と申請期間を確認してください。"
     },
     "meta": {
       "disclaimer": "本ツールは公開指針に基づく参考用シミュレーターです。最終的な受給資格・重複の有無は、管轄の雇用センターまたはBokjiroで必ず確認してください。",
@@ -1106,7 +1113,7 @@
         "tag": "🟠 順番が逆"
       },
       "p4": {
-        "label": "無職スタート3制度の順番",
+        "label": "はじめての3制度の順番",
         "tag": "🟠 順番どおりならOK"
       },
       "p5": {
@@ -1697,7 +1704,8 @@
       "resume_label": "继续上次查看",
       "resume_n": "直接查看上次所选的 {n} 项结果 →",
       "today_task": "今天只做一件事：{task}",
-      "task_pick": "点击下方“快速示例”查看申请顺序",
+      "closed_badge": "⚠️ 含已停止新加入或已截止的制度",
+      "task_pick": "点这里，用快速示例立即查看申请顺序",
       "task_first": "确认 {name} 的申请期限和所需材料",
       "copy_line": "📋 复制一行结果",
       "line_box_label": "一行结果",
@@ -1752,7 +1760,9 @@
       "아래 추천 순서를 참고하세요.": "请参考下方推荐顺序。",
       "최대 손해 위험(추정)": "最大损失风险（估算）",
       "방치하면 놓칠 수 있는 돈(추정)": "放任不管可能错失的钱（估算）",
-      "피할 수 있는 손해 없음": "没有可避免的损失"
+      "피할 수 있는 손해 없음": "没有可避免的损失",
+      "가입 종료·접수 마감 제도 포함": "包含已停止新加入或已截止的制度",
+      "지금 신청할 수 없는(가입 종료·접수 마감) 제도가 있어요. 아래 추천 순서와 신청 기간을 확인하세요.": "所选制度中有些目前无法申请（已停止新加入或已截止）。请查看下方推荐顺序和申请期间。"
     },
     "meta": {
       "disclaimer": "本工具是基于公开指南的参考模拟器，最终领取资格·是否重复请务必向管辖雇佣中心或Bokjiro确认。",
@@ -1786,7 +1796,7 @@
         "tag": "🟠 顺序颠倒"
       },
       "p4": {
-        "label": "无业起步 3 项制度顺序",
+        "label": "初职起步 3 项制度顺序",
         "tag": "🟠 按顺序则可行"
       },
       "p5": {
