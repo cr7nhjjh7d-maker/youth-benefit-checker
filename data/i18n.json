@@ -1,6 +1,8 @@
 {
   "ko": {
     "ui": {
+      "aria_pick": "제도 고르기",
+      "aria_result": "판정 결과",
       "kicker": "2027 신청 시즌 대비",
       "verified_short": "검증일 2026.12.16",
       "hero_l1": "청년 지원금",
@@ -98,6 +100,8 @@
   },
   "en": {
     "ui": {
+      "aria_pick": "Choose programs",
+      "aria_result": "Result",
       "kicker": "2027 application season",
       "verified_short": "Verified 2026.12.16",
       "hero_l1": "Youth benefits",
@@ -227,10 +231,10 @@
       "privacy_note": "We collect no personal data such as name, phone, region or income. Selections are not sent to a server and stay on this device only.",
       "loss_note": "Loss amounts are maximum estimates based on published figures; actual amounts depend on your situation.",
       "help_names": [
-        "MOEL Customer Call Centre (1350)",
-        "Bokjiro (129)",
-        "Korea Inclusive Finance Agency — Youth Future Savings (1397)",
-        "Asset Building Support Call Centre (1522-3690)"
+        "MOEL Customer Call Centre",
+        "Bokjiro",
+        "Korea Inclusive Finance Agency — Youth Future Savings",
+        "Asset Building Support Call Centre"
       ]
     },
     "groups": {
@@ -279,7 +283,12 @@
           "Own average monthly income below 60% of the single-person median"
         ],
         "caveat": "From 2027 the youth track (15–34) is expanded and reorganized into the '2027 Youth First-Job Support Program' (MOEL Notice No. 2026-552). The 3 Dec confirmed-budget release lists ₩650,000 only under the new youth program, so whether all Type I participants receive it and the 2027 budget size must be rechecked in the 2027 main notice and on Work24. Dependent allowance: +₩100,000 per dependent (under 18, over 70, or severe disability), max ₩400,000.",
-        "step_tip": "Apply → eligibility review (about 1 month) → build an Individual Action Plan (IAP) with a counselor. Start Learning Card training only after the IAP, or your co-payment will not be reduced."
+        "step_tip": "Apply → eligibility review (about 1 month) → build an Individual Action Plan (IAP) with a counselor. Start Learning Card training only after the IAP, or your co-payment will not be reduced.",
+        "source_name": "Work24 — National Employment Support Program application guide",
+        "extra_sources": [
+          "MOEL [2027 National Budget] Youth First-Job Support Program card news (2026-12-15)",
+          "MOEL Notice No. 2026-552 — 2027 National Employment Support Program private consignment agency recruitment (2026-12-02)"
+        ]
       },
       "nep2": {
         "name": "National Employment Support Program – Type II",
@@ -292,7 +301,11 @@
           "No monthly job-seeking allowance; counseling, training and work-experience services are the same as Type I"
         ],
         "caveat": "For applicants from 1 Jan 2026, the old training participation support allowance (max ₩284,000/month) was abolished and replaced by the participation allowance and participation incentive (MOEL Notice No. 2025-401). Recheck 2027 amounts and rules in the new notice.",
-        "step_tip": "Apply for Type I first; if rejected, ask about switching to Type II. Type II's allowance is one-off, so the gap with Type I is large."
+        "step_tip": "Apply for Type I first; if rejected, ask about switching to Type II. Type II's allowance is one-off, so the gap with Type I is large.",
+        "source_name": "Work24 — National Employment Support Program application guide",
+        "extra_sources": [
+          "MOEL Customer Call Centre 1350 — inquiry on combining the National Tomorrow Learning Card and NESP (2026-01-26)"
+        ]
       },
       "card": {
         "name": "National Tomorrow Learning Card",
@@ -305,7 +318,11 @@
           "Co-payment depends on the course's 3-year average employment rate: general 15–55%, NESP Type I / Type II specific groups 0–20%, Type II youth & mid-aged 15–50%"
         ],
         "caveat": "The training allowance applies to courses of 140 hours or more with 80%+ attendance per unit period (general unemployed). Remote, foreign-language and statutory-duty courses are excluded. NESP Type I qualifies regardless of hours with 80%+ attendance, but it is not paid when overlapping the job-seeking allowance period (Article 50, National Tomorrow Learning Card Operating Rules, MOEL Notice No. 2026-39). Check the exact co-payment on the Work24 course page.",
-        "step_tip": "Confirm NESP (or Youth First-Job Support) participation and set your IAP before paying for or starting a course. Starting earlier means the co-payment reduction cannot be applied retroactively."
+        "step_tip": "Confirm NESP (or Youth First-Job Support) participation and set your IAP before paying for or starting a course. Starting earlier means the co-payment reduction cannot be applied retroactively.",
+        "source_name": "National Tomorrow Learning Card Operating Rules (MOEL Notice No. 2026-39)",
+        "extra_sources": [
+          "MOEL Customer Call Centre 1350 — no retroactive co-payment exemption if training starts before NESP selection/IAP (2026-01-26)"
+        ]
       },
       "unemp": {
         "name": "Unemployment benefit (job-seeking allowance)",
@@ -318,7 +335,11 @@
           "Report job-seeking activities (unemployment recognition)"
         ],
         "caveat": "For people leaving on or after 1 Jan 2027 the daily floor is ₩68,480 (minimum wage ₩10,700 × 80% × 8h), but the daily ceiling (currently ₩68,100) awaits a decree linking it to 103% of the floor. The reform to pay 6 days a week, raise the contribution rate, etc. has not completed the National Assembly / decree steps as of 2026-12-16. A one-time youth benefit for voluntary leavers was not included in the 2027 budget.",
-        "step_tip": "All benefit days must be used within 12 months of the day after leaving, so check eligibility first."
+        "step_tip": "All benefit days must be used within 12 months of the day after leaving, so check eligibility first.",
+        "source_name": "Korea Policy Briefing [2027 MOEL Budget] Unemployment benefit reform (2026-09-30)",
+        "extra_sources": [
+          "MOEL Notice No. 2026-60 — 2027 minimum wage notice (National Law Information Center)"
+        ]
       },
       "pubwork": {
         "name": "Local public work / direct job schemes",
@@ -330,7 +351,9 @@
           "Publicly funded direct job scheme (classified as direct job in the integrated job-scheme network)"
         ],
         "caveat": "Each local notice has different exclusions (unemployment benefit recipients, NESP participants, etc.) and work periods. Read the 'excluded applicants' section of the notice before applying.",
-        "step_tip": "During public work and for 6 months after it ends, you cannot apply for NESP Type I. If NESP is your priority, postpone or skip public work."
+        "step_tip": "During public work and for 6 months after it ends, you cannot apply for NESP Type I. If NESP is your priority, postpone or skip public work.",
+        "source_name": "Work24 — NESP participation restrictions (participants in state-funded job programs)",
+        "extra_sources": []
       },
       "savings": {
         "name": "Youth Tomorrow Savings Account",
@@ -343,7 +366,11 @@
           "Own earned/business income ≥ ₩100,000/month"
         ],
         "caveat": "Since 2026, new sign-ups for the 50–100% of median band are suspended. The 2027 budget for 35,000 new accounts is confirmed, but the schedule and detailed criteria await the Q1 2027 notice. Unemployment benefit, public work (fully funded jobs), work-study grants and parental leave pay are not counted as earned income.",
-        "step_tip": "After selection, open the account at Hana Bank. To receive the maturity grant, keep working, complete 10 hours of self-reliance education and submit a fund-use plan."
+        "step_tip": "After selection, open the account at Hana Bank. To receive the maturity grant, keep working, complete 10 hours of self-reliance education and submit a fund-use plan.",
+        "source_name": "Asset Building Portal (Jasan e-Loomteo) — program guide",
+        "extra_sources": [
+          "Asset Building Portal — list of similar programs (overlap allowed)"
+        ]
       },
       "leap": {
         "name": "Youth Leap Account",
@@ -355,7 +382,11 @@
           "New sign-ups closed (tax exemption sunset)"
         ],
         "caveat": "New sign-ups ended in December 2025. If you already hold one, you can only choose to keep it to maturity or switch to Youth Future Savings.",
-        "step_tip": "To move, complete the Future Savings application and account opening first, then request the 'special early termination for Youth Future Savings'. Terminating first forfeits the contribution and tax exemption."
+        "step_tip": "To move, complete the Future Savings application and account opening first, then request the 'special early termination for Youth Future Savings'. Terminating first forfeits the contribution and tax exemption.",
+        "source_name": "Korea Inclusive Finance Agency — Youth Future Savings product guide (linked Youth Leap Account enrollment)",
+        "extra_sources": [
+          "FSC — procedure for switching from Youth Leap Account to Youth Future Savings (2026-06-15)"
+        ]
       },
       "future": {
         "name": "Youth Future Savings",
@@ -367,7 +398,11 @@
           "2026 general type: gross salary ≤ ₩75M etc. → income test for the general type is to be abolished from the 3rd round in 2027"
         ],
         "caveat": "The 2nd 2026 round (account opening 16–27 Nov) is closed; the 3rd round is due in Q1 2027. Removing the general income test and raising the preferential contribution to 15% (25% for local SMEs) are in the confirmed budget but require a Presidential Decree amendment and the 3rd-round notice. Whether switching is allowed in the 3rd round is not yet announced.",
-        "step_tip": "Switch-over order: ① apply and get approved for Future Savings → ② open the Future Savings account → ③ special early termination of the Youth Leap Account. Terminating the Leap Account first makes the switch impossible."
+        "step_tip": "Switch-over order: ① apply and get approved for Future Savings → ② open the Future Savings account → ③ special early termination of the Youth Leap Account. Terminating the Leap Account first makes the switch impossible.",
+        "source_name": "FSC — 2nd enrollment period for Youth Future Savings (2026-10-15)",
+        "extra_sources": [
+          "Korea Inclusive Finance Agency — Youth Future Savings product guide"
+        ]
       },
       "rent": {
         "name": "Youth Monthly Rent Support",
@@ -381,7 +416,11 @@
           "Parents' household income ≤ 140% of median · assets ≤ ₩470M"
         ],
         "caveat": "The 2027 budget (₩269.4bn) is confirmed, but detailed eligibility, asset limits and application dates are set by MOLIT's notice (March 2027, tentative). You cannot apply while receiving central or local youth rent support, and housing benefit recipients receive only the difference. From 2027 the student housing stability scholarship is merged into this program.",
-        "step_tip": "Apply yourself via Bokjiro or the local administrative welfare centre. Collect your lease contract and rent transfer records in advance."
+        "step_tip": "Apply yourself via Bokjiro or the local administrative welfare centre. Collect your lease contract and rent transfer records in advance.",
+        "source_name": "Korea Policy Briefing — 2027 MOLIT budget: Youth Monthly Rent support expansion (2026-09-16)",
+        "extra_sources": [
+          "Korea Student Aid Foundation — 2027 Housing Stability Scholarship consolidation·expansion guide (2026-11-17)"
+        ]
       },
       "jobleap": {
         "name": "Youth Employment Leap Incentive",
@@ -394,7 +433,11 @@
           "28+ contracted hours/week, at least minimum wage, average monthly pay ≤ ₩4.5M (2026)"
         ],
         "caveat": "The employer applies, not the youth. The 2027 headcount (160,000) and budget (₩981bn) are confirmed, but per-person amounts, eligible employers and conditions are set in the 2027 operating guidelines (₩18M non-capital / ₩4.8M capital are from the government draft).",
-        "step_tip": "Ask HR whether the company applied within 3 months of your hire date, and whether it is eligible."
+        "step_tip": "Ask HR whether the company applied within 3 months of your hire date, and whether it is eligible.",
+        "source_name": "MOEL [2027 National Budget] Youth Employment Leap Incentive card news (2026-12-15)",
+        "extra_sources": [
+          "MOEL 1350 counselling — Youth Employment Leap Incentive and NESP Employment Success Allowance can overlap (2025-12-16)"
+        ]
       },
       "firstjob": {
         "name": "2027 Youth First-Job Support Program (K-Youth Guarantee)",
@@ -408,7 +451,11 @@
           "No work experience required"
         ],
         "caveat": "As of 2026-12-16 only the budget is confirmed; the detailed notice has not been published. Exact eligibility, income/asset limits, payment period, application start date and the relationship with the existing NESP must be checked in the follow-up notice and on Work24. From 2027 the youth types of NESP Type I and II are expanded and reorganized into this program.",
-        "step_tip": "Apply on Work24 when the detailed notice appears. If you need help now, you can consult or apply under the current NESP first."
+        "step_tip": "Apply on Work24 when the detailed notice appears. If you need help now, you can consult or apply under the current NESP first.",
+        "source_name": "MOEL [2027 National Budget] Youth First-Job Support Program card news (2026-12-15)",
+        "extra_sources": [
+          "Korea Policy Briefing [2027 National Budget] Youth first-job support program (2026-12-08)"
+        ]
       },
       "challenge": {
         "name": "Youth Challenge Support Program (2027 Youth Challenge & Growth Support)",
@@ -421,7 +468,11 @@
           "Score 21+ of 30 on the counsellor's job-seeking readiness questionnaire"
         ],
         "caveat": "From 2027 it is planned to merge with the Youth Growth Project into the 'Youth Challenge & Growth Support Program' (government draft ₩90.3bn, 67,000 people). Allowances, schedule and detailed criteria await the 2027 guidelines. There are exceptions to the 6-month rule (e.g. high-school graduates who did not go on to higher education).",
-        "step_tip": "Apply on Work24 → initial counselling and questionnaire at the operator → course placement. Records in the 6 months before the application date are checked."
+        "step_tip": "Apply on Work24 → initial counselling and questionnaire at the operator → course placement. Records in the 6 months before the application date are checked.",
+        "source_name": "Work24 Employment Policy — Youth Challenge Support Program",
+        "extra_sources": [
+          "Ministry of Government Legislation first interpretation — Youth Challenge Support Program participation criteria (MOEL, 2026-07-13)"
+        ]
       }
     },
     "relations": {
@@ -645,6 +696,8 @@
   },
   "ja": {
     "ui": {
+      "aria_pick": "制度を選ぶ",
+      "aria_result": "判定結果",
       "kicker": "2027年 申請シーズン",
       "verified_short": "確認日 2026.12.16",
       "hero_l1": "若者支援金",
@@ -774,10 +827,10 @@
       "privacy_note": "氏名・連絡先・地域・所得などの個人情報は受け取りません。選択表示はサーバーに送信されず、この端末にのみ保存されます。",
       "loss_note": "損害額は公開金額に基づく最大値の推定で、実際の受給額は個々の状況によって異なります。",
       "help_names": [
-        "雇用労働部 カスタマーセンター（1350）",
-        "Bokjiro（129）",
-        "韓国信用金融振興院 — 青年未来貯蓄（1397）",
-        "資産形成支援コールセンター（1522-3690）"
+        "雇用労働部 カスタマーセンター",
+        "Bokjiro",
+        "韓国信用金融振興院 — 青年未来貯蓄",
+        "資産形成支援コールセンター"
       ]
     },
     "groups": {
@@ -826,7 +879,12 @@
           "本人の月平均所得が単身世帯の中央値60%未満"
         ],
         "caveat": "2027年から15〜34歳の青年類型は「2027 青年初就職支援制度」に拡大・改編されます（雇用労働部告示 第2026-552号）。12月3日の確定予算発表では月65万ウォンが新制度の項目にのみ記載されているため、2027年のⅠ類型全体への適用可否と予算規模は、2027年本告示と雇用24の金額表示で再確認が必要です。扶養家族加算：1人月10万ウォン、最大40万ウォン。",
-        "step_tip": "参加申請 → 受給資格審査（約1か月）→ 担当カウンセラーと就職活動計画（IAP）を作成。内定学習カードの訓練はIAP作成後に始めないと自己負担の軽減が適用されません。"
+        "step_tip": "参加申請 → 受給資格審査（約1か月）→ 担当カウンセラーと就職活動計画（IAP）を作成。内定学習カードの訓練はIAP作成後に始めないと自己負担の軽減が適用されません。",
+        "source_name": "Work24 国民就職支援制度 就職支援申請の紹介",
+        "extra_sources": [
+          "雇用労働部〔2027 国民予算〕青年初就職支援制度 カードニュース（2026-12-15）",
+          "雇用労働部告示第2026-552号 2027年度国民就職支援制度 民間委託機関募集公告（2026-12-02）"
+        ]
       },
       "nep2": {
         "name": "国民就職支援制度 Ⅱ類型",
@@ -839,7 +897,11 @@
           "毎月の求職促進手当はなく、相談・訓練・職場経験などの就職支援サービスはⅠ類型と同じ"
         ],
         "caveat": "2026年1月1日以降の申請者から、従来の訓練参加支援手当（月最大28万4千ウォン）が廃止され、参加手当・参加奨励手当の仕組みに変わりました（雇用労働部告示 第2025-401号）。2027年度の金額・細則は新しい告示で再確認が必要です。",
-        "step_tip": "Ⅰ類型を先に申請し、落選したらⅡ類型への切替を相談してください。Ⅱ類型の手当は1回限りなので、Ⅰ類型との差が大きいです。"
+        "step_tip": "Ⅰ類型を先に申請し、落選したらⅡ類型への切替を相談してください。Ⅱ類型の手当は1回限りなので、Ⅰ類型との差が大きいです。",
+        "source_name": "Work24 国民就職支援制度 就職支援申請の紹介",
+        "extra_sources": [
+          "雇用労働部カスタマーセンター 1350 — 国民明日学習カード・国民就職支援制度の併行に関するお問い合わせ（2026-01-26）"
+        ]
       },
       "card": {
         "name": "国民内日学習カード",
@@ -852,7 +914,11 @@
           "自己負担率は課程の3年平均就職率の区間別：一般15〜55%、就職支援Ⅰ・Ⅱ特定層0〜20%、Ⅱ類型の青年・中高年15〜50%"
         ],
         "caveat": "訓練奨励金は総訓練時間140時間以上・単位期間の出席率80%以上の課程（一般失業者）が対象で、遠隔訓練・外国語・法定職務課程は支給されません。就職支援Ⅰは訓練時間に関係なく出席率80%以上で対象ですが、求職促進手当の受給期間と重なると支給されません（国民内日学習カード運営規則 第50条、雇用労働部告示 第2026-39号）。正確な自己負担額は雇用24の課程画面の「自己負担額」で確認してください。",
-        "step_tip": "就職支援（または青年初就職支援）の参加確定・IAP作成の後で課程を決済・開始してください。先に始めると自己負担の軽減は遡及されません。"
+        "step_tip": "就職支援（または青年初就職支援）の参加確定・IAP作成の後で課程を決済・開始してください。先に始めると自己負担の軽減は遡及されません。",
+        "source_name": "国民明日学習カード運営規定（雇用労働部告示第2026-39号）",
+        "extra_sources": [
+          "雇用労働部カスタマーセンター 1350 — 国就選定・IAP以前の訓練開始時は自己負担の遡及不可（2026-01-26）"
+        ]
       },
       "unemp": {
         "name": "失業給付（求職給与）",
@@ -865,7 +931,11 @@
           "再就職活動（失業認定）の履行"
         ],
         "caveat": "2027年1月1日以降の離職者の下限額は68,480ウォン（最低賃金10,700ウォン×80%×8時間）で確定ですが、上限額（現行68,100ウォン）は下限の103%連動の施行令改正前です。週6日支給・保険料率引上げなどの制度改編は、2026-12-16時点で国会・施行令の手続きが終わっていません。自発的離職の青年への生涯1回支給は2027年予算案に反映されていません。",
-        "step_tip": "離職日の翌日から12か月以内に所定給付日数をすべて受給する必要があるので、まず受給資格を確認してください。"
+        "step_tip": "離職日の翌日から12か月以内に所定給付日数をすべて受給する必要があるので、まず受給資格を確認してください。",
+        "source_name": "大韓民国政策ブリーフィング〔2027年雇用労働部予算案〕失業給与制度改編（2026-09-30）",
+        "extra_sources": [
+          "雇用労働部告示第2026-60号 2027年適用最低賃金告示（国家法令情報センター）"
+        ]
       },
       "pubwork": {
         "name": "自治体の公共勤労・直接雇用",
@@ -877,7 +947,9 @@
           "財政支援の直接雇用事業（統合情報ネットワークで直接雇用に分類）"
         ],
         "caveat": "自治体の告知ごとに除外対象（失業給付受給者、国民就職支援制度の参加者など）と勤務期間が異なります。申請前に対象告知の「選抜除外対象」を必ず確認してください。",
-        "step_tip": "参加中・終了後6か月は就職支援Ⅰの申請ができません。就職支援を優先するなら、公共勤労を延期するか諦めてください。"
+        "step_tip": "参加中・終了後6か月は就職支援Ⅰの申請ができません。就職支援を優先するなら、公共勤労を延期するか諦めてください。",
+        "source_name": "Work24 国民就職支援制度 参加制限（財政支援雇用事業参加者）",
+        "extra_sources": []
       },
       "savings": {
         "name": "青年内日貯蓄口座",
@@ -890,7 +962,11 @@
           "本人の勤労・事業所得が月10万ウォン以上"
         ],
         "caveat": "2026年から中央値50%超〜100%区間の新規募集は停止されました。2027年の新規3万5千人規模の予算は確定していますが、加入日程・詳細基準は2027年第1四半期の告知前です。失業給付・公共勤労（人件費全額支援の仕事）・勤労奨学金・育児休職給与は勤労所得として認められません。",
-        "step_tip": "申請・選定の後、ハナ銀行で口座を開設。3年間の勤労維持・自立力量教育10時間・資金活用計画書が満期支給の要件です。"
+        "step_tip": "申請・選定の後、ハナ銀行で口座を開設。3年間の勤労維持・自立力量教育10時間・資金活用計画書が満期支給の要件です。",
+        "source_name": "資産形成ポータル（資産eルムタ）事業紹介",
+        "extra_sources": [
+          "資産形成ポータル 類似事業（重複可能）リスト"
+        ]
       },
       "leap": {
         "name": "青年跳躍口座",
@@ -902,7 +978,11 @@
           "新規加入は終了（非課税の日没）"
         ],
         "caveat": "2025年12月に新規加入が終了しました。すでに保有している場合のみ「満期まで維持」か「青年未来貯蓄へ乗り換え」を選べます。",
-        "step_tip": "すでに跳躍口座を持っているなら、未来貯蓄の申請・口座開設を先に済ませてから「青年未来貯蓄加入目的の特別中途解約」を申請してください。先に解約すると拠出金・非課税を失います。"
+        "step_tip": "すでに跳躍口座を持っているなら、未来貯蓄の申請・口座開設を先に済ませてから「青年未来貯蓄加入目的の特別中途解約」を申請してください。先に解約すると拠出金・非課税を失います。",
+        "source_name": "韓国信用金融振興院 青年未来貯蓄 商品案内（青年跳躍口座 連携加入）",
+        "extra_sources": [
+          "金融委員会 青年跳躍口座→青年未来貯蓄 乗り換え手続き案内（2026-06-15）"
+        ]
       },
       "future": {
         "name": "青年未来貯蓄",
@@ -914,7 +994,11 @@
           "2026年基準の一般型は総給与7,500万ウォン以下など → 2027年第3回から一般型の所得要件を撤廃予定"
         ],
         "caveat": "2026年の第2回募集（口座開設 11月16〜27日）は終了し、第3回は2027年第1四半期予定です。一般型の所得要件撤廃・優待型拠出金15%（地方中小企業25%）は予算確定事項ですが、租税特例制限法施行令の改正と第3回告知を経て効力が生じます。第3回の乗換可否も告知前です。",
-        "step_tip": "乗換は ① 未来貯蓄の申請・承認 → ② 未来貯蓄口座の開設 → ③ 青年跳躍口座の特別中途解約 の順。跳躍口座を先に解約すると乗換できません。"
+        "step_tip": "乗換は ① 未来貯蓄の申請・承認 → ② 未来貯蓄口座の開設 → ③ 青年跳躍口座の特別中途解約 の順。跳躍口座を先に解約すると乗換できません。",
+        "source_name": "金融委員会 青年未来貯蓄 第2次加入申請期間案内（2026-10-15）",
+        "extra_sources": [
+          "韓国信用金融振興院 青年未来貯蓄 商品案内"
+        ]
       },
       "rent": {
         "name": "青年家賃支援",
@@ -928,7 +1012,11 @@
           "親世帯 所得が中央値の140%以下 · 財産4億7千万ウォン以下"
         ],
         "caveat": "2027年の予算（2,694億ウォン）は確定しましたが、詳細な資格・財産基準・申請日程は国土交通部の募集告知（2027年3月予定、暫定）で最終決定されます。国土部・自治体の青年家賃を受けている間は申請できず、住居給与受給者は家賃分を差し引いた金額のみ受け取ります。2027年から大学生の住居安定奨学金は青年家賃に統合されます。",
-        "step_tip": "Bokjiro または住所地の行政福祉センターで本人が申請。賃貸借契約書・家賃振込履歴を前もって準備してください。"
+        "step_tip": "Bokjiro または住所地の行政福祉センターで本人が申請。賃貸借契約書・家賃振込履歴を前もって準備してください。",
+        "source_name": "大韓民国政策ブリーフィング 2027年国土交通部予算案 — 青年月謝支援拡大（2026-09-16）",
+        "extra_sources": [
+          "韓国奨学財団 2027年住居安定奨学金 統合・拡大案内（2026-11-17）"
+        ]
       },
       "jobleap": {
         "name": "青年雇用跳躍奨励金",
@@ -941,7 +1029,11 @@
           "週所定労働時間28時間以上、最低賃金以上、月平均賃金450万ウォン以下（2026年基準）"
         ],
         "caveat": "青年本人ではなく事業主が申請する制度です。2027年の人員（16万人）・予算（9,810億ウォン）は確定しましたが、1人当たりの支給額・対象企業・要件は2027年事業運営指針で確定します（非首都圏最大1,800万ウォン・首都圏480万ウォンは政府案）。",
-        "step_tip": "採用会社が参加申請をしたか、採用日から3か月以内に申請したかを人事担当者に確認してください。"
+        "step_tip": "採用会社が参加申請をしたか、採用日から3か月以内に申請したかを人事担当者に確認してください。",
+        "source_name": "雇用労働部〔2027 国民予算〕青年雇用跳躍奨励金 カードニュース（2026-12-15）",
+        "extra_sources": [
+          "雇用労働部 1350 相談 — 青年雇用跳躍奨励金・国就就職成功手当 重複可能（2025-12-16）"
+        ]
       },
       "firstjob": {
         "name": "2027 青年初就職支援制度（K-ユースギャランティー）",
@@ -955,7 +1047,11 @@
           "就労経験がなくても参加可能"
         ],
         "caveat": "2026-12-16時点で予算のみ確定し、詳細な施行告知前です。正確な対象・所得・財産基準、支給期間、申請開始日、既存の国民就職支援制度との関係は、後続告知と雇用24で確認が必要です。2027年から既存の国民就職支援制度Ⅰ・Ⅱ類型の青年類型はこの制度に拡大・改編されます。",
-        "step_tip": "詳細告知が出たら雇用24で申請。今すぐ必要なら、現行の国民就職支援制度で先に相談・申請できます。"
+        "step_tip": "詳細告知が出たら雇用24で申請。今すぐ必要なら、現行の国民就職支援制度で先に相談・申請できます。",
+        "source_name": "雇用労働部〔2027 国民予算〕青年初就職支援制度 カードニュース（2026-12-15）",
+        "extra_sources": [
+          "大韓民国政策ブリーフィング〔2027 国民予算〕青年初就職支援制度（2026-12-08）"
+        ]
       },
       "challenge": {
         "name": "青年挑戦支援事業（2027 青年挑戦成長支援事業）",
@@ -968,7 +1064,11 @@
           "求職断念青年カウンセラー問答表で21点以上（30点満点）"
         ],
         "caveat": "2027年から青年成長プロジェクトと統合し「青年挑戦成長支援事業」として運営予定です（政府案 903億ウォン・6.7万人）。参加手当・募集日程・詳細基準は2027年施行指針の前です。高校卒業（予定）後に進学しない場合など、6か月要件の例外があります。",
-        "step_tip": "雇用24で申請 → 運営機関の初期相談・問答表 → 課程配定。事業の申請日基準で「直近6か月」の履歴を確認します。"
+        "step_tip": "雇用24で申請 → 運営機関の初期相談・問答表 → 課程配定。事業の申請日基準で「直近6か月」の履歴を確認します。",
+        "source_name": "Work24 雇用政策 — 青年挑戦支援事業",
+        "extra_sources": [
+          "法制処 中央省庁1次解釈 — 青年挑戦支援事業 参加基準（雇用労働部、2026-07-13）"
+        ]
       }
     },
     "relations": {
@@ -1192,6 +1292,8 @@
   },
   "zh": {
     "ui": {
+      "aria_pick": "选择制度",
+      "aria_result": "判定结果",
       "kicker": "2027 申请季准备",
       "verified_short": "核验日 2026.12.16",
       "hero_l1": "青年支援金",
@@ -1321,10 +1423,10 @@
       "privacy_note": "不收集姓名·联系方式·地区·收入等个人信息。所选标记不会发送到服务器，仅保存在本设备。",
       "loss_note": "损失金额是基于公开金额的最大估算，实际领取金额因个人情况而异。",
       "help_names": [
-        "雇佣劳动部客户咨询中心（1350）",
-        "Bokjiro（129）",
-        "韩国信用金融振兴院 — 青年未来储蓄（1397）",
-        "资产形成支援呼叫中心（1522-3690）"
+        "雇佣劳动部客户咨询中心",
+        "Bokjiro",
+        "韩国信用金融振兴院 — 青年未来储蓄",
+        "资产形成支援呼叫中心"
       ]
     },
     "groups": {
@@ -1373,7 +1475,12 @@
           "本人月平均收入低于单人家庭中位收入的 60%"
         ],
         "caveat": "从 2027 年起 15～34 岁青年类型将扩大并改编为“2027 青年首次就业支援制度”（雇佣劳动部公告 第2026-552号）。12 月 3 日确定的预算发表中，每月 65 万韩元只列在新制度项目中，因此 2027 年是否适用于Ⅰ类型整体及其预算规模，需要查看 2027 年正式公告和 Work24 的金额显示再次确认。抚养家属加算：每人每月 10 万韩元，最多 40 万韩元。",
-        "step_tip": "参加申请 → 领取资格审核（约 1 个月）→ 与负责咨询员制定就业活动计划（IAP）。已选定的学习卡培训必须在制定 IAP 之后开始，才能享受自付费用减免。"
+        "step_tip": "参加申请 → 领取资格审核（约 1 个月）→ 与负责咨询员制定就业活动计划（IAP）。已选定的学习卡培训必须在制定 IAP 之后开始，才能享受自付费用减免。",
+        "source_name": "Work24 国民就业支援制度 就业支援申请介绍",
+        "extra_sources": [
+          "雇佣劳动部〔2027 国民预算〕青年首次就业支援制度 卡新闻（2026-12-15）",
+          "雇佣劳动部公告第2026-552号 2027年度国民就业支援制度 民间委托机构招募公告（2026-12-02）"
+        ]
       },
       "nep2": {
         "name": "国民就业支援制度 Ⅱ类型",
@@ -1386,7 +1493,11 @@
           "没有每月的求职促进津贴，咨询·培训·职场体验等就业支援服务与Ⅰ类型相同"
         ],
         "caveat": "自 2026 年 1 月 1 日以后的申请人起，原有培训参与支援津贴（每月最多 28 万 4 千韩元）被废止，改为参与津贴·参与奖励津贴机制（雇佣劳动部公告 第2025-401号）。2027 年度的金额·细则需在新公告中再次确认。",
-        "step_tip": "先申请Ⅰ类型，若落选再咨询转换为Ⅱ类型。Ⅱ类型的津贴仅限一次，与Ⅰ类型的差距很大。"
+        "step_tip": "先申请Ⅰ类型，若落选再咨询转换为Ⅱ类型。Ⅱ类型的津贴仅限一次，与Ⅰ类型的差距很大。",
+        "source_name": "Work24 国民就业支援制度 就业支援申请介绍",
+        "extra_sources": [
+          "雇佣劳动部客户咨询中心 1350 — 国民明日学习卡·国民就业支援制度并行咨询（2026-01-26）"
+        ]
       },
       "card": {
         "name": "国民明日学习卡",
@@ -1399,7 +1510,11 @@
           "自付率按课程 3 年平均就业率区间划分：一般 15～55%，就业支援Ⅰ·Ⅱ特定阶层 0～20%，Ⅱ类型青年·中壮年 15～50%"
         ],
         "caveat": "训练奖励金以总培训时间 140 小时以上·单位期间出勤率 80% 以上的课程（一般失业者）为对象，远程培训·外语·法定职务课程不予发放。就业支援Ⅰ不受培训时间限制，出勤率 80% 以上即可领取，但与求职促进津贴领取期间重叠时不予发放（国民明日学习卡运营规则 第50条，雇佣劳动部公告 第2026-39号）。准确的自付金额请在 Work24 课程画面的“自付金额”中确认。",
-        "step_tip": "请在就业支援（或青年首次就业支援）参加确定·制定 IAP 之后，再结算并开始课程。若提前开始，自付费用减免不会追溯适用。"
+        "step_tip": "请在就业支援（或青年首次就业支援）参加确定·制定 IAP 之后，再结算并开始课程。若提前开始，自付费用减免不会追溯适用。",
+        "source_name": "国民明日学习卡运营规定（雇佣劳动部公告第2026-39号）",
+        "extra_sources": [
+          "雇佣劳动部客户咨询中心 1350 — 国就选定·IAP之前开始培训时自付费用不可追溯（2026-01-26）"
+        ]
       },
       "unemp": {
         "name": "失业补贴（求职补贴）",
@@ -1412,7 +1527,11 @@
           "履行再就业活动（失业认定）"
         ],
         "caveat": "2027 年 1 月 1 日以后离职者的下限额确定为 68,480 韩元（最低工资 10,700 韩元×80%×8 小时），但上限额（现行 68,100 韩元）尚待与下限 103% 联动的施行令修改。每周 6 日发放·提高保险费率等制度改革，截至 2026-12-16 国会·施行令程序尚未完成。向自愿离职青年提供终身 1 次的发放方案未反映在 2027 年预算案中。",
-        "step_tip": "必须在离职日的次日起 12 个月内领完全部规定给付日数，请先确认领取资格。"
+        "step_tip": "必须在离职日的次日起 12 个月内领完全部规定给付日数，请先确认领取资格。",
+        "source_name": "大韩民国政策简报〔2027年雇佣劳动部预算案〕失业给付制度改革（2026-09-30）",
+        "extra_sources": [
+          "雇佣劳动部公告第2026-60号 2027年适用最低工资公告（国家法令信息中心）"
+        ]
       },
       "pubwork": {
         "name": "地方自治团体公共工作·直接就业岗位",
@@ -1424,7 +1543,9 @@
           "财政支援的直接就业事业（在统合信息网络中分类为直接就业）"
         ],
         "caveat": "各自治团体公告的排除对象（失业补贴领取者、国民就业支援制度参加者等）和工作期间各不相同。申请前请务必确认招募公告中的“选拔排除对象”。",
-        "step_tip": "参加中·结束后 6 个月内无法申请就业支援Ⅰ。若优先考虑就业支援，请推迟或放弃公共工作。"
+        "step_tip": "参加中·结束后 6 个月内无法申请就业支援Ⅰ。若优先考虑就业支援，请推迟或放弃公共工作。",
+        "source_name": "Work24 国民就业支援制度 参与限制（财政支援就业事业参与者）",
+        "extra_sources": []
       },
       "savings": {
         "name": "青年明日储蓄账户",
@@ -1437,7 +1558,11 @@
           "本人劳动·事业收入每月 10 万韩元以上"
         ],
         "caveat": "自 2026 年起停止招募中位收入 50% 以上～100% 区间的新加入者。2027 年新增 3 万 5 千人规模的预算已确定，但加入日程·详细标准要等 2027 年第 1 季度公告。失业补贴·公共工作（全额人件费支援的工作）·劳动奖学金·育儿休职津贴不被认定为劳动收入。",
-        "step_tip": "申请·选定后，在韩亚银行（하나은행）开户。3 年劳动维持·自立能力教育 10 小时·资金运用计划书是到期领取的条件。"
+        "step_tip": "申请·选定后，在韩亚银行（하나은행）开户。3 年劳动维持·自立能力教育 10 小时·资金运用计划书是到期领取的条件。",
+        "source_name": "资产形成门户（资产e室）事业介绍",
+        "extra_sources": [
+          "资产形成门户 类似事业（可重复）列表"
+        ]
       },
       "leap": {
         "name": "青年飞跃账户",
@@ -1449,7 +1574,11 @@
           "新加入已结束（免税日落条款）"
         ],
         "caveat": "2025 年 12 月新加入已结束。只有已持有时，才可在“维持到期”或“切换到青年未来储蓄”之间选择。",
-        "step_tip": "如已持有飞跃账户，请先完成未来储蓄的申请·开户，再申请“以加入青年未来储蓄为目的的特别中途解约”。若先解约，将失去政府缴款和免税优惠。"
+        "step_tip": "如已持有飞跃账户，请先完成未来储蓄的申请·开户，再申请“以加入青年未来储蓄为目的的特别中途解约”。若先解约，将失去政府缴款和免税优惠。",
+        "source_name": "韩国信用金融振兴院 青年未来储蓄 商品介绍（青年飞跃账户 联动加入）",
+        "extra_sources": [
+          "金融委员会 青年飞跃账户→青年未来储蓄 转换流程介绍（2026-06-15）"
+        ]
       },
       "future": {
         "name": "青年未来储蓄",
@@ -1461,7 +1590,11 @@
           "以 2026 年为准普通型为总工资 7,500 万韩元以下等 → 预计从 2027 年第 3 轮起取消普通型收入条件"
         ],
         "caveat": "2026 年第 2 轮招募（开户 11 月 16～27 日）已结束，第 3 轮预计在 2027 年第 1 季度。取消普通型收入条件·优待型缴款 15%（地方中小企业 25%）是已确定的预算事项，但须经税收特例限制法施行令修改和第 3 轮公告后才生效。第 3 轮能否切换也要等公告。",
-        "step_tip": "切换顺序：① 申请并获批未来储蓄 → ② 开设未来储蓄账户 → ③ 青年飞跃账户特别中途解约。若先解约飞跃账户，将无法切换。"
+        "step_tip": "切换顺序：① 申请并获批未来储蓄 → ② 开设未来储蓄账户 → ③ 青年飞跃账户特别中途解约。若先解约飞跃账户，将无法切换。",
+        "source_name": "金融委员会 青年未来储蓄 第2次加入申请期间介绍（2026-10-15）",
+        "extra_sources": [
+          "韩国信用金融振兴院 青年未来储蓄 商品介绍"
+        ]
       },
       "rent": {
         "name": "青年房租支援",
@@ -1475,7 +1608,11 @@
           "父母家庭收入在中位收入 140% 以下 · 财产 4 亿 7 千万韩元以下"
         ],
         "caveat": "2027 年预算（2,694 亿韩元）已确定，但详细资格·财产标准·申请日程将在国土交通部的招募公告（预计 2027 年 3 月，暂定）中最终决定。正在领取国土部·自治团体青年房租补贴期间不能申请，领取居住津贴者只能领取扣除房租后的金额。从 2027 年起大学生居住稳定奖学金将并入青年房租支援。",
-        "step_tip": "本人到 Bokjiro 或住所地行政福利中心申请。请提前准备租赁合同·房租转账记录。"
+        "step_tip": "本人到 Bokjiro 或住所地行政福利中心申请。请提前准备租赁合同·房租转账记录。",
+        "source_name": "大韩民国政策简报 2027年国土交通部预算案 — 青年月租支援扩大（2026-09-16）",
+        "extra_sources": [
+          "韩国奖学财团 2027年居住安定奖学金 整合·扩大介绍（2026-11-17）"
+        ]
       },
       "jobleap": {
         "name": "青年就业飞跃奖励金",
@@ -1488,7 +1625,11 @@
           "每周规定劳动时间 28 小时以上，最低工资以上，月平均工资 450 万韩元以下（2026 年为准）"
         ],
         "caveat": "不是由青年本人而是由企业主申请的制度。2027 年人员（16 万人）·预算（9,810 亿韩元）已确定，但每人发放金额·对象企业·条件将在 2027 年事业运营指南中确定（非首都圈最多 1,800 万韩元·首都圈 480 万韩元为政府方案）。",
-        "step_tip": "请向人事负责人确认录用公司是否已提交参加申请，或在录用日起 3 个月内提交了申请。"
+        "step_tip": "请向人事负责人确认录用公司是否已提交参加申请，或在录用日起 3 个月内提交了申请。",
+        "source_name": "雇佣劳动部〔2027 国民预算〕青年就业飞跃奖励金 卡新闻（2026-12-15）",
+        "extra_sources": [
+          "雇佣劳动部 1350 咨询 — 青年就业飞跃奖励金·国就就业成功津贴 可重复（2025-12-16）"
+        ]
       },
       "firstjob": {
         "name": "2027 青年首次就业支援制度（K-Youth Guarantee）",
@@ -1502,7 +1643,11 @@
           "即使没有工作经历也可参加"
         ],
         "caveat": "截至 2026-12-16 仅预算确定，详细施行公告尚未发布。准确的对象·收入·财产标准、发放期间、申请开始日、与现有国民就业支援制度的关系，需要在后续公告和 Work24 中确认。从 2027 年起，现有国民就业支援制度Ⅰ·Ⅱ类型的青年类型将扩大并改编为该制度。",
-        "step_tip": "详细公告发布后请在 Work24 申请。如现在急需，可以先通过现行国民就业支援制度进行咨询·申请。"
+        "step_tip": "详细公告发布后请在 Work24 申请。如现在急需，可以先通过现行国民就业支援制度进行咨询·申请。",
+        "source_name": "雇佣劳动部〔2027 国民预算〕青年首次就业支援制度 卡新闻（2026-12-15）",
+        "extra_sources": [
+          "大韩民国政策简报〔2027 国民预算〕青年首次就业支援制度（2026-12-08）"
+        ]
       },
       "challenge": {
         "name": "青年挑战支援事业（2027 青年挑战成长支援事业）",
@@ -1515,7 +1660,11 @@
           "放弃求职青年咨询员问答表 21 分以上（满分 30 分）"
         ],
         "caveat": "从 2027 年起预计与青年成长项目整合，以“青年挑战成长支援事业”运营（政府方案 903 亿韩元·6.7 万人）。参与津贴·招募日程·详细标准要等 2027 年施行指南。高中毕业（预定）后不升学等情形有 6 个月条件的例外。",
-        "step_tip": "在 Work24 申请 → 运营机构的初期咨询·问答表 → 分配课程。以事业申请日为准确认“最近 6 个月”的经历。"
+        "step_tip": "在 Work24 申请 → 运营机构的初期咨询·问答表 → 分配课程。以事业申请日为准确认“最近 6 个月”的经历。",
+        "source_name": "Work24 雇佣政策 — 青年挑战支援事业",
+        "extra_sources": [
+          "法制处 中央部门1次解释 — 青年挑战支援事业 参与标准（雇佣劳动部，2026-07-13）"
+        ]
       }
     },
     "relations": {
