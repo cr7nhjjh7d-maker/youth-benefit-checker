@@ -4,7 +4,7 @@
       "aria_pick": "제도 고르기",
       "aria_result": "판정 결과",
       "kicker": "2027 신청 시즌 대비",
-      "verified_short": "검증일 2026.12.16",
+      "verified_short": "검증일 2026.12.18",
       "hero_l1": "청년 지원금",
       "hero_l2mark": "순서·중복",
       "hero_l2rest": " 체커",
@@ -16,7 +16,7 @@
       "step2_hint": "최대 3개까지. 지금 고른 것과 겹치면 여기로 옮겨져요.",
       "preset_title": "빠른 예시 — 한 번 눌러 3초 만에 결과 보기",
       "disclaimer_title": "법적 면책",
-      "footer1": "공식 확인일 2026-12-16 · 공개된 고용24·고용노동부·복지로·자산형성포털·금융위·국토부 자료 기준",
+      "footer1": "공식 확인일 2026-12-18 · 공개된 고용24·고용노동부·복지로·자산형성포털·금융위·국토부 자료 기준",
       "footer2": "개인정보(이름·연락처·지역·소득)를 받지 않으며, 선택 표시는 이 기기에만 저장됩니다.",
       "cta_empty": "제도를 하나 이상 골라 주세요",
       "cta_go": "조합 판정 보기",
@@ -212,7 +212,7 @@
       "aria_pick": "Choose programs",
       "aria_result": "Result",
       "kicker": "2027 application season",
-      "verified_short": "Verified 2026.12.16",
+      "verified_short": "Verified 2026.12.18",
       "hero_l1": "Youth benefits",
       "hero_l2mark": "Order & overlap",
       "hero_l2rest": " checker",
@@ -224,7 +224,7 @@
       "step2_hint": "Up to 3. If it overlaps with section 1, it moves here.",
       "preset_title": "Quick examples — tap once for a 3-second result",
       "disclaimer_title": "Disclaimer",
-      "footer1": "Official verification date 2026-12-16 · Based on public Work24, MOEL, Bokjiro, Asset Building Portal, FSC and MOLIT materials",
+      "footer1": "Official verification date 2026-12-18 · Based on public Work24, MOEL, Bokjiro, Asset Building Portal, FSC and MOLIT materials",
       "footer2": "We collect no personal data (name, phone, region, income); your selections stay on this device only.",
       "cta_empty": "Pick at least one program",
       "cta_go": "Check this combination",
@@ -502,12 +502,13 @@
           "Selection track (youth special): household income ≤ 120% of median, assets ≤ ₩500M, no work experience needed — selected within budget",
           "Own average monthly income below 60% of the single-person median"
         ],
-        "caveat": "From 2027 the youth track (15–34) is expanded and reorganized into the '2027 Youth First-Job Support Program' (MOEL Notice No. 2026-552). The 3 Dec confirmed-budget release lists ₩650,000 only under the new youth program, so whether all Type I participants receive it and the 2027 budget size must be rechecked in the 2027 main notice and on Work24. Dependent allowance: +₩100,000 per dependent (under 18, over 70, or severe disability), max ₩400,000.",
+        "caveat": "From 2027 the youth track (15–34) is expanded and reorganized into the '2027 Youth First-Job Support Program' (MOEL Notice No. 2026-552). On 17 December 2026 the 8th Employment Policy Council decided to raise the job-seeking promotion allowance from ₩600,000 to ₩650,000 a month from January 2027, applying to all Type I participants and to existing participants for their remaining payment period (up to ₩3.9M over 6 months). Recheck the 2027 budget size and detailed payment rules in the 2027 main notice and on Work24. Dependent allowance: +₩100,000 per dependent (under 18, over 70, or severe disability), max ₩400,000.",
         "step_tip": "Apply → eligibility review (about 1 month) → build an Individual Action Plan (IAP) with a counselor. Start Learning Card training only after the IAP, or your co-payment will not be reduced.",
         "source_name": "Work24 — National Employment Support Program application guide",
         "extra_sources": [
           "MOEL [2027 National Budget] Youth First-Job Support Program card news (2026-12-15)",
-          "MOEL Notice No. 2026-552 — 2027 National Employment Support Program private consignment agency recruitment (2026-12-02)"
+          "MOEL Notice No. 2026-552 — 2027 National Employment Support Program private consignment agency recruitment (2026-12-02)",
+          "MOEL press release — 2026 8th Employment Policy Council: job-seeking allowance raised to ₩650,000 (2026-12-17)"
         ]
       },
       "nep2": {
@@ -670,11 +671,12 @@
           "40,000 youth above those limits: employment services + participation allowance up to ₩250,000",
           "No work experience required"
         ],
-        "caveat": "As of 2026-12-16 only the budget is confirmed; the detailed notice has not been published. Exact eligibility, income/asset limits, payment period, application start date and the relationship with the existing NESP must be checked in the follow-up notice and on Work24. From 2027 the youth types of NESP Type I and II are expanded and reorganized into this program.",
+        "caveat": "For 2027 the budget and the ₩650,000 monthly job-seeking allowance were decided at the 8th Employment Policy Council on 17 December 2026; the detailed notice is not published yet. Exact eligibility, income/asset limits, payment period, application start date and the relationship with the existing National Employment Support Program must be checked in the follow-up notice and on Work24. From 2027 the youth tracks of NESP Types I and II are expanded and reorganized into this program.",
         "step_tip": "Apply on Work24 when the detailed notice appears. If you need help now, you can consult or apply under the current NESP first.",
         "source_name": "MOEL [2027 National Budget] Youth First-Job Support Program card news (2026-12-15)",
         "extra_sources": [
-          "Korea Policy Briefing [2027 National Budget] Youth first-job support program (2026-12-08)"
+          "Korea Policy Briefing [2027 National Budget] Youth first-job support program (2026-12-08)",
+          "MOEL press release — 2026 8th Employment Policy Council: job-seeking allowance raised to ₩650,000 (2026-12-17)"
         ]
       },
       "challenge": {
@@ -919,7 +921,7 @@
       "aria_pick": "制度を選ぶ",
       "aria_result": "判定結果",
       "kicker": "2027年 申請シーズン",
-      "verified_short": "確認日 2026.12.16",
+      "verified_short": "確認日 2026.12.18",
       "hero_l1": "若者支援金",
       "hero_l2mark": "順番・重複",
       "hero_l2rest": "チェッカー",
@@ -931,7 +933,7 @@
       "step2_hint": "最大3つまで。上の選択と重なるとこちらへ移ります。",
       "preset_title": "クイック例 — 1タップで3秒結果",
       "disclaimer_title": "法的免責",
-      "footer1": "公式確認日 2026-12-16 · 公開されている雇用24・雇用労働部・Bokjiro・資産形成ポータル・金融委員会・国土交通部の資料に基づく",
+      "footer1": "公式確認日 2026-12-18 · 公開されている雇用24・雇用労働部・Bokjiro・資産形成ポータル・金融委員会・国土交通部の資料に基づく",
       "footer2": "個人情報（氏名・連絡先・地域・所得）は受け取りません。選択表示はこの端末にのみ保存されます。",
       "cta_empty": "制度を1つ以上選んでください",
       "cta_go": "組み合わせを判定",
@@ -1209,12 +1211,13 @@
           "選抜型（青年特例）：世帯所得が中央値の120%以下・財産5億ウォン以下・就労経験不問、予算の範囲で選抜",
           "本人の月平均所得が単身世帯の中央値60%未満"
         ],
-        "caveat": "2027年から15〜34歳の青年類型は「2027 青年初就職支援制度」に拡大・改編されます（雇用労働部告示 第2026-552号）。12月3日の確定予算発表では月65万ウォンが新制度の項目にのみ記載されているため、2027年のⅠ類型全体への適用可否と予算規模は、2027年本告示と雇用24の金額表示で再確認が必要です。扶養家族加算：1人月10万ウォン、最大40万ウォン。",
+        "caveat": "2027年から15〜34歳の青年類型は「2027 青年初就職支援制度」に拡大・改編されます（雇用労働部公告第2026-552号）。2026年12月17日の第8回雇用政策審議会で、2027年1月から求職促進手当を月60万ウォンから65万ウォンへ引き上げることが議決され、Ⅰ類型の参加者全員と既存参加者の残りの支給期間にも適用されます（最大6か月390万ウォン）。2027年の予算規模・細部の支給基準は2027年の本公告と雇用24の金額表示で再確認してください。扶養家族（18歳以下・70歳以上・重度障害者）1人につき月10万ウォン、最大40万ウォン加算。",
         "step_tip": "参加申請 → 受給資格審査（約1か月）→ 担当カウンセラーと就職活動計画（IAP）を作成。内定学習カードの訓練はIAP作成後に始めないと自己負担の軽減が適用されません。",
         "source_name": "Work24 国民就職支援制度 就職支援申請の紹介",
         "extra_sources": [
           "雇用労働部〔2027 国民予算〕青年初就職支援制度 カードニュース（2026-12-15）",
-          "雇用労働部告示第2026-552号 2027年度国民就職支援制度 民間委託機関募集公告（2026-12-02）"
+          "雇用労働部告示第2026-552号 2027年度国民就職支援制度 民間委託機関募集公告（2026-12-02）",
+          "雇用労働部 報道資料 2026年第8回雇用政策審議会 — 求職促進手当を月65万ウォンに引き上げ（2026-12-17）"
         ]
       },
       "nep2": {
@@ -1377,11 +1380,12 @@
           "所得・財産要件を超える青年4万人：就職支援サービス＋参加手当 最大25万ウォン",
           "就労経験がなくても参加可能"
         ],
-        "caveat": "2026-12-16時点で予算のみ確定し、詳細な施行告知前です。正確な対象・所得・財産基準、支給期間、申請開始日、既存の国民就職支援制度との関係は、後続告知と雇用24で確認が必要です。2027年から既存の国民就職支援制度Ⅰ・Ⅱ類型の青年類型はこの制度に拡大・改編されます。",
+        "caveat": "2027年の予算と求職促進手当 月65万ウォンは2026年12月17日の第8回雇用政策審議会で議決され、細部の施行告知はまだです。正確な対象・所得・財産基準、支給期間、申請開始日、既存の国民就職支援制度との関係は、後続の告知と雇用24で確認が必要だ。2027年から既存の国民就職支援制度Ⅰ・Ⅱ類型の青年類型は本制度に拡大・改編されます。",
         "step_tip": "詳細告知が出たら雇用24で申請。今すぐ必要なら、現行の国民就職支援制度で先に相談・申請できます。",
         "source_name": "雇用労働部〔2027 国民予算〕青年初就職支援制度 カードニュース（2026-12-15）",
         "extra_sources": [
-          "大韓民国政策ブリーフィング〔2027 国民予算〕青年初就職支援制度（2026-12-08）"
+          "大韓民国政策ブリーフィング〔2027 国民予算〕青年初就職支援制度（2026-12-08）",
+          "雇用労働部 報道資料 2026年第8回雇用政策審議会 — 求職促進手当を月65万ウォンに引き上げ（2026-12-17）"
         ]
       },
       "challenge": {
@@ -1626,7 +1630,7 @@
       "aria_pick": "选择制度",
       "aria_result": "判定结果",
       "kicker": "2027 申请季准备",
-      "verified_short": "核验日 2026.12.16",
+      "verified_short": "核验日 2026.12.18",
       "hero_l1": "青年支援金",
       "hero_l2mark": "顺序·重复",
       "hero_l2rest": " 检查器",
@@ -1638,7 +1642,7 @@
       "step2_hint": "最多 3 个。若与现在选择的重叠，会自动移到这里。",
       "preset_title": "快速示例 — 轻触一次，3 秒看结果",
       "disclaimer_title": "法律免责声明",
-      "footer1": "官方核验日 2026-12-16 · 依据公开的 Work24·雇佣劳动部·Bokjiro·资产形成门户·金融委员会·国土交通部资料",
+      "footer1": "官方核验日 2026-12-18 · 依据公开的 Work24·雇佣劳动部·Bokjiro·资产形成门户·金融委员会·国土交通部资料",
       "footer2": "不收集个人信息（姓名·联系方式·地区·收入），选择标记仅保存在本设备。",
       "cta_empty": "请至少选择一个制度",
       "cta_go": "查看组合判定",
@@ -1916,12 +1920,13 @@
           "选拔型（青年特例）：家庭收入在中位收入 120% 以下·财产 5 亿韩元以下，不限工作经历，在预算范围内选拔",
           "本人月平均收入低于单人家庭中位收入的 60%"
         ],
-        "caveat": "从 2027 年起 15～34 岁青年类型将扩大并改编为“2027 青年首次就业支援制度”（雇佣劳动部公告 第2026-552号）。12 月 3 日确定的预算发表中，每月 65 万韩元只列在新制度项目中，因此 2027 年是否适用于Ⅰ类型整体及其预算规模，需要查看 2027 年正式公告和 Work24 的金额显示再次确认。抚养家属加算：每人每月 10 万韩元，最多 40 万韩元。",
+        "caveat": "自2027年起，15~34岁青年类型将扩大并改编为“2027 青年首次就业支援制度”（雇佣劳动部公告第2026-552号）。2026年12月17日第8次雇佣政策审议会决定，自2027年1月起将求职促进津贴从每月60万韩元提高至65万韩元，适用于Ⅰ类型全体参加者以及既有参加者剩余发放期间（最多6个月390万韩元）。2027年预算规模及细部发放标准，请通过2027年正式公告和Work24的金额标示再次确认。抚养家属（18岁以下·70岁以上·重度残疾人）每人每月加10万韩元，最多40万韩元。",
         "step_tip": "参加申请 → 领取资格审核（约 1 个月）→ 与负责咨询员制定就业活动计划（IAP）。已选定的学习卡培训必须在制定 IAP 之后开始，才能享受自付费用减免。",
         "source_name": "Work24 国民就业支援制度 就业支援申请介绍",
         "extra_sources": [
           "雇佣劳动部〔2027 国民预算〕青年首次就业支援制度 卡新闻（2026-12-15）",
-          "雇佣劳动部公告第2026-552号 2027年度国民就业支援制度 民间委托机构招募公告（2026-12-02）"
+          "雇佣劳动部公告第2026-552号 2027年度国民就业支援制度 民间委托机构招募公告（2026-12-02）",
+          "雇佣劳动部新闻稿 2026年第8次雇佣政策审议会 — 求职促进津贴提高至每月65万韩元（2026-12-17）"
         ]
       },
       "nep2": {
@@ -2084,11 +2089,12 @@
           "超过收入·财产条件的青年 4 万人：就业支援服务＋参与津贴 最多 25 万韩元",
           "即使没有工作经历也可参加"
         ],
-        "caveat": "截至 2026-12-16 仅预算确定，详细施行公告尚未发布。准确的对象·收入·财产标准、发放期间、申请开始日、与现有国民就业支援制度的关系，需要在后续公告和 Work24 中确认。从 2027 年起，现有国民就业支援制度Ⅰ·Ⅱ类型的青年类型将扩大并改编为该制度。",
+        "caveat": "2027年预算与求职促进津贴每月65万韩元已于2026年12月17日第8次雇佣政策审议会议决，细部施行公告尚未发布。准确的对象·收入·财产标准、发放期间、申请开始日、与现有国民就业支援制度的关系，需通过后续公告和Work24确认。自2027年起，现有国民就业支援制度Ⅰ·Ⅱ类型的青年类型将扩大并改编为本制度。",
         "step_tip": "详细公告发布后请在 Work24 申请。如现在急需，可以先通过现行国民就业支援制度进行咨询·申请。",
         "source_name": "雇佣劳动部〔2027 国民预算〕青年首次就业支援制度 卡新闻（2026-12-15）",
         "extra_sources": [
-          "大韩民国政策简报〔2027 国民预算〕青年首次就业支援制度（2026-12-08）"
+          "大韩民国政策简报〔2027 国民预算〕青年首次就业支援制度（2026-12-08）",
+          "雇佣劳动部新闻稿 2026年第8次雇佣政策审议会 — 求职促进津贴提高至每月65万韩元（2026-12-17）"
         ]
       },
       "challenge": {
