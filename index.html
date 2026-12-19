@@ -2,27 +2,8 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<!--PWA-HEAD-START-->
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<meta name="application-name" content="청년 지원금 체커">
-<meta name="apple-mobile-web-app-title" content="청년 지원금 체커">
-<meta property="og:title" content="2027 청년 지원금 순서·중복 체커">
-<meta property="og:description" content="2027 청년 지원금 제도의 중복·탈락 함정과 손해 안 보는 신청 순서를 3초 만에 확인하는 무료 참고 도구. 개인정보 입력 없음.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/youth-benefit-checker/">
-<meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/youth-benefit-checker/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="청년 지원금 체커">
-<meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2027 청년 지원금 순서·중복 체커">
-<meta name="twitter:description" content="2027 청년 지원금 제도의 중복·탈락 함정과 손해 안 보는 신청 순서를 3초 만에 확인하는 무료 참고 도구. 개인정보 입력 없음.">
-<meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/youth-benefit-checker/og-image.png">
-<!--PWA-HEAD-END-->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; manifest-src 'self'; worker-src 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none';">
 <meta name="color-scheme" content="light dark">
 <script>try{var _t=null;try{_t=localStorage.getItem('px.theme');}catch(e){}if(_t!=='dark'&&_t!=='light'){_t='auto';}document.documentElement.setAttribute('data-theme',_t);try{var _m=document.querySelector('meta[name="color-scheme"]');if(_m&&_t!=='auto')_m.setAttribute('content',(_t==='dark'?'dark light':'light dark'));}catch(e){}}catch(e){}</script>
 <meta name="referrer" content="no-referrer">
@@ -463,6 +444,8 @@ a{color:var(--blue)}
   font-size:17px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;
   opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease}
 .pm-top.show{opacity:1;pointer-events:auto;transform:none}
+/* 하단 공용 바(PU)가 있으면 앱 자체 ⬆ 버튼은 숨긴다 — 바 오른쪽 ⚙️ 설정 버튼과 겹쳐 탭을 가로채던 문제(2026-12-20) */
+html[data-pu] .pm-top{display:none !important}
 @media (prefers-reduced-motion: reduce){ .pm-top{transition:none} .pm-theme{transition:none} }
 
 /* ── 1·2단계 진행 바 ── */
@@ -4197,197 +4180,6 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
   };
 })();
 
-/*PWA-JS-START*/
-/* 공개 웹 PWA 도우미 — 홈 화면 설치 칩 · iOS/인앱 브라우저 안내 · Service Worker 등록
-   공개 웹(dist)에만 들어간다. 미니앱 버전에는 넣지 않는다.
-   외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
-(function () {
-  'use strict';
-  var CFG = {"id": "ybc", "theme": "#0F766E", "chip": {"bg": "#0F172A", "fg": "#F4F7FB", "goBg": "#2DD4BF", "goFg": "#0F172A"}, "chipMount": ""};
-  if (!CFG) return;
-  var STR = {
-    ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
-    en: { install: '📲 Install app', ios: 'Share (□↑) → Add to Home Screen to use it like an app', inapp: 'In-app browser · Open in Safari/Chrome: top-right ⋯ menu', close: 'Close', copy: 'Copy link', copied: 'Copied', copyFail: 'Copy the address bar link and paste it in Safari/Chrome' },
-    ja: { install: '📲 アプリとしてインストール', ios: '共有(□↑) → ホーム画面に追加でアプリのように使えます', inapp: 'アプリ内ブラウザです · Safari/Chromeで開く：右上の ⋯ メニュー', close: '閉じる', copy: 'リンクをコピー', copied: 'コピーしました', copyFail: 'アドレスバーのリンクをコピーしてSafari/Chromeに貼り付けてください' },
-    zh: { install: '📲 安装为应用', ios: '分享(□↑) → 添加到主屏幕，像应用一样使用', inapp: '应用内浏览器 · 在 Safari/Chrome 中打开：右上角 ⋯ 菜单', close: '关闭', copy: '复制链接', copied: '已复制', copyFail: '请复制地址栏链接并粘贴到 Safari/Chrome' }
-  };
-  function normLang(l) {
-    l = String(l || '').toLowerCase().replace(/^"|"$/g, '');
-    if (l.indexOf('zh') === 0) return 'zh';
-    if (l.indexOf('ja') === 0) return 'ja';
-    if (l.indexOf('en') === 0) return 'en';
-    return '';
-  }
-  function pickLang() {
-    var l = '';
-    try { l = String((document.documentElement && document.documentElement.getAttribute && document.documentElement.getAttribute('lang')) || '').toLowerCase(); } catch (e) {}
-    var got = normLang(l);
-    if (got) return got;
-    /* 앱이 html lang 을 바꾸기 전(logical: 첫 로드)에는 저장된 언어 설정을 참고한다 */
-    try {
-      var keys = ['bg.lang', 'ybc.lang', 'tf27.lang', 'hp.lang', 'eq.lang'];
-      for (var i = 0; i < keys.length; i++) {
-        var v = window.localStorage.getItem(keys[i]);
-        if (v && v !== 'ko' && v !== '"ko"') { var g2 = normLang(v); if (g2) return g2; }
-      }
-    } catch (e2) {}
-    if (!l) { try { l = String(navigator.language || '').toLowerCase(); } catch (e3) {} }
-    return normLang(l) || 'ko';
-  }
-  var LANG = pickLang();
-  function S(k) { return (STR[LANG] && STR[LANG][k]) || STR.ko[k]; }
-  function safe(fn) { try { fn(); } catch (e) {} }
-  function store(key, val) { try { if (val === undefined) return window.localStorage.getItem(key); window.localStorage.setItem(key, val); } catch (e) {} return null; }
-
-  function registerSW() {
-    safe(function () {
-      if (typeof navigator === 'undefined' || !navigator.serviceWorker) return;
-      if (typeof location === 'undefined') return;
-      if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
-    });
-  }
-
-  function isStandalone() {
-    var r = false;
-    safe(function () {
-      if (window.navigator && window.navigator.standalone === true) r = true;
-      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) r = true;
-      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) r = true;
-    });
-    return r;
-  }
-  function ua() { try { return String(navigator.userAgent || ''); } catch (e) { return ''; } }
-
-  var deferred = null;
-  var chipEl = null;
-
-  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
-  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
-
-  function copyLink(btn) {
-    var url = '';
-    try { url = String(location.href); } catch (e) { return; }
-    var ok = false;
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = url; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
-      document.body.appendChild(ta); ta.select(); try { ta.setSelectionRange(0, url.length); } catch (e2) {}
-      ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-    } catch (e3) { ok = false; }
-    try { btn.textContent = ok ? S('copied') : S('copyFail'); } catch (e4) {}
-  }
-
-  function mountChip(kind, onClick) {
-    safe(function () {
-      if (chipEl || !document.body) return;
-      var st = document.getElementById('pwaChipStyle');
-      if (!st) {
-        st = document.createElement('style');
-        st.setAttribute('id', 'pwaChipStyle');
-        var cb = (CFG && CFG.chip) || {};
-        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
-          '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
-          '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
-          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
-          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
-        (document.head || document.documentElement || document.body).appendChild(st);
-      }
-      chipEl = document.createElement('div');
-      chipEl.setAttribute('id', 'pwaChip');
-      chipEl.setAttribute('role', 'region');
-      chipEl.setAttribute('aria-label', 'PWA');
-      var tx = document.createElement('span');
-      tx.setAttribute('class', 'pwa-tx');
-      tx.textContent = kind === 'install' ? S('install') : kind === 'ios' ? S('ios') : S('inapp');
-      chipEl.appendChild(tx);
-      if (kind === 'install' && onClick) {
-        var go = document.createElement('button');
-        go.setAttribute('type', 'button'); go.setAttribute('class', 'pwa-go'); go.textContent = S('install');
-        go.addEventListener('click', function () { onClick(); });
-        chipEl.appendChild(go);
-      }
-      if (kind === 'inapp') {
-        var cp = document.createElement('button');
-        cp.setAttribute('type', 'button'); cp.setAttribute('class', 'pwa-go'); cp.textContent = S('copy');
-        cp.addEventListener('click', function () { copyLink(cp); });
-        chipEl.appendChild(cp);
-      }
-      var x = document.createElement('button');
-      x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
-      x.addEventListener('click', closeChip);
-      chipEl.appendChild(x);
-      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
-         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
-      var host = document.body;
-      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
-      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
-      chipKind = kind;
-      refreshChipText();
-    });
-  }
-  var chipKind = '';
-  function refreshChipText() {
-    safe(function () {
-      if (!chipEl) return;
-      var nl = pickLang();
-      if (nl !== LANG) { LANG = nl; }
-      var tx = chipEl.querySelector ? chipEl.querySelector('.pwa-tx') : null;
-      if (tx) tx.textContent = chipKind === 'install' ? S('install') : chipKind === 'ios' ? S('ios') : S('inapp');
-      var go = chipEl.querySelector ? chipEl.querySelector('.pwa-go') : null;
-      if (go) go.textContent = chipKind === 'install' ? S('install') : S('copy');
-      var x = chipEl.querySelector ? chipEl.querySelector('.pwa-x') : null;
-      if (x) x.setAttribute('aria-label', S('close'));
-    });
-  }
-  function watchLang() {
-    safe(function () {
-      if (typeof MutationObserver !== 'function' || !document.documentElement) return;
-      var mo = new MutationObserver(function () { refreshChipText(); });
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    });
-  }
-
-  function init() {
-    safe(registerSW);
-    watchLang();
-    if (!document || !document.body) return;
-    if (isStandalone()) return;
-    if (store(dismissKey()) === '1') return;
-    var u = ua();
-    var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
-    if (inapp) { mountChip('inapp'); return; }
-    var ios = /iPhone|iPad|iPod/i.test(u);
-    if (ios) { mountChip('ios'); return; }
-    /* Android·PC(크로미움): 설치 이벤트가 오면 설치 버튼 칩을 띄운다 */
-    safe(function () {
-      window.addEventListener('beforeinstallprompt', function (ev) {
-        try { ev.preventDefault(); } catch (e) {}
-        deferred = ev;
-        if (store(dismissKey()) === '1' || isStandalone()) return;
-        mountChip('install', function () {
-          safe(function () {
-            if (!deferred) return;
-            deferred.prompt();
-            var p = deferred.userChoice;
-            deferred = null;
-            if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl);
-            chipEl = null;
-            if (p && p.then) p.then(function () {}, function () {});
-          });
-        });
-      });
-      window.addEventListener('appinstalled', function () { if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; });
-    });
-  }
-
-  if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('DOMContentLoaded', init);
-  safe(function () { if (document && (document.readyState === 'interactive' || document.readyState === 'complete')) init(); });
-})();
-
-/*PWA-JS-END*/
 </script>
 
 <!--VOICE-START-->
@@ -4489,6 +4281,13 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
 }
 #vbModal .vb-modal-acts .vb-yes{background:#c94040;border-color:#c94040;color:#ffffff;}
 #vbModal .vb-modal-hint{margin:10px 2px 0;font-size:11.5px;line-height:1.45;color:#5a6575;}
+#vbModal .vb-modal-mic{
+  margin-top:8px;width:100%;min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid #d4dbe4;background:#ffffff;color:#1d4ed8;font:inherit;font-weight:800;font-size:13.5px;
+}
+#vbModal .vb-modal-mic svg{width:18px;height:18px;display:block;}
+#vbModal .vb-modal-mic[hidden]{display:none !important;}
 
 @keyframes vbPulse{0%,100%{opacity:1}50%{opacity:.62}}
 @media (prefers-reduced-motion: reduce){
@@ -4529,7 +4328,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
       unknown: '무슨 명령인지 못 알아들었어요: "{text}" · 예: 설정 열기, 전체 초기화',
       needYesNo: '확인 또는 취소라고 말해 주세요.',
       confirmTitle: '정말 실행할까요?', confirmBody: '이 기기에 저장된 내용이 모두 지워지고 되돌릴 수 없어요. 계속할까요?',
-      confirmYes: '확인', confirmNo: '취소', confirmHint: '마이크에 "확인" 또는 "취소"라고 말해도 돼요.',
+      confirmYes: '확인', confirmNo: '취소', confirmHint: '마이크에 "확인" 또는 "취소"라고 말해도 돼요.', modalMic: '말로 확인·취소하기',
       settingsOpened: '화면 설정을 열었어요.', selected: '"{name}" 실행했어요.', copied: '복사했어요.',
       copyNo: '지금 화면에는 복사할 결과가 없어요.', resetDone: '초기화했어요.', resetNo: '지금은 초기화할 수 없어요.',
       runDone: '실행했어요.', runNo: '지금 화면에는 실행할 동작이 없어요.', notFound: '"{q}"에 맞는 항목을 찾지 못했어요.',
@@ -4558,7 +4357,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
       unknown: 'I didn’t understand "{text}". Try "open settings" or "reset all".',
       needYesNo: 'Please say confirm or cancel.',
       confirmTitle: 'Are you sure?', confirmBody: 'Everything stored on this device will be erased and cannot be undone. Continue?',
-      confirmYes: 'Confirm', confirmNo: 'Cancel', confirmHint: 'You can also say "confirm" or "cancel" into the mic.',
+      confirmYes: 'Confirm', confirmNo: 'Cancel', confirmHint: 'You can also say "confirm" or "cancel" into the mic.', modalMic: 'Say confirm or cancel',
       settingsOpened: 'Opened display settings.', selected: 'Ran "{name}".', copied: 'Copied.',
       copyNo: 'There is nothing to copy on this screen.', resetDone: 'Reset done.', resetNo: 'Nothing to reset here.',
       runDone: 'Done.', runNo: 'There is nothing to run on this screen.', notFound: 'Couldn’t find anything matching "{q}".',
@@ -4586,7 +4385,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
       unknown: 'コマンドを理解できませんでした: "{text}" · 例: 設定を開く、全リセット',
       needYesNo: '「確認」または「キャンセル」と話してください。',
       confirmTitle: '本当に実行しますか？', confirmBody: 'この端末に保存された内容がすべて消え、元に戻せません。続けますか？',
-      confirmYes: '確認', confirmNo: 'キャンセル', confirmHint: 'マイクに「確認」「キャンセル」と話しても大丈夫です。',
+      confirmYes: '確認', confirmNo: 'キャンセル', confirmHint: 'マイクに「確認」「キャンセル」と話しても大丈夫です。', modalMic: '声で確認・キャンセル',
       settingsOpened: '画面設定を開きました。', selected: '「{name}」を実行しました。', copied: 'コピーしました。',
       copyNo: 'この画面にコピーできる結果がありません。', resetDone: '初期化しました。', resetNo: 'ここでは初期化できません。',
       runDone: '実行しました。', runNo: 'この画面には実行できる操作がありません。', notFound: '「{q}」に合う項目が見つかりません。',
@@ -4614,7 +4413,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
       unknown: '没听懂这条指令：“{text}” · 例如：打开设置、全部重置',
       needYesNo: '请说“确认”或“取消”。',
       confirmTitle: '确定要执行吗？', confirmBody: '此设备上保存的内容将被全部清除，且无法恢复。要继续吗？',
-      confirmYes: '确认', confirmNo: '取消', confirmHint: '也可以对着麦克风说“确认”或“取消”。',
+      confirmYes: '确认', confirmNo: '取消', confirmHint: '也可以对着麦克风说“确认”或“取消”。', modalMic: '用语音确认·取消',
       settingsOpened: '已打开屏幕设置。', selected: '已执行“{name}”。', copied: '已复制。',
       copyNo: '当前画面没有可复制的结果。', resetDone: '已重置。', resetNo: '这里无法重置。',
       runDone: '已执行。', runNo: '当前画面没有可执行的操作。', notFound: '没有找到与“{q}”相符的项目。',
@@ -4993,6 +4792,68 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
         zh: ['咖啡因', '睡眠', '复制结果', '全部重置', '夜猫型']
       }
     },
+    'tax-refund-checker': {
+      mount: '#main', copy: ['#btnCopy'],
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      syn: [
+        { w: ['진단', 'diag', 'check', '診断', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['결과', 'result'], sel: '.tab[data-tab="result"]' },
+        { w: ['준비물', '서류', 'checklist', 'docs', 'documents', '書類', '材料'], sel: '.tab[data-tab="check"]' },
+        { w: ['안내', 'guide', '案内', '指南'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['결과', '결과 복사', '준비물', '안내', '전체 초기화'],
+        en: ['result', 'copy result', 'docs', 'guide', 'reset all'],
+        ja: ['結果', '結果をコピー', '書類', '案内', '全リセット'],
+        zh: ['结果', '复制结果', '材料', '指南', '全部重置']
+      }
+    },
+    'used-trade-guard': {
+      mount: '#main', primary: ['#btnDiag'], copy: ['#btnCopy'], summary: ['#hero'], special: 'used-trade-guard',
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['평균시세', '시세', '시장가', 'averageprice', 'marketprice', 'average', 'market', '相場', '平均相場', '市価', '平均价', '市价', '均价'], sel: '#f_avg' },
+        { w: ['제시가', '판매가', '가격', '값', 'askingprice', 'asking', 'offer', 'price', '提示価格', '提示', '価格', '报价', '价格'], sel: '#f_offer' }
+      ],
+      syn: [
+        { w: ['진단', '감별', '위험도', 'diagnosis', 'diagnose', 'check', '診断', '鉴别', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['수수료', '안전결제', '수수료계산', 'fees', 'fee', '手数料', '手续费'], sel: '.tab[data-tab="fee"]' },
+        { w: ['체크리스트', 'checklist', 'list', 'チェックリスト', '检查清单', '清单'], sel: '.tab[data-tab="check"]' },
+        { w: ['조회', '공식링크', '신고', '대응', 'links', 'official', 'report', '照会', '通報', 'リンク', '查询', '举报', '链接'], sel: '.tab[data-tab="links"]' }
+      ],
+      ex: {
+        ko: ['진단 실행', '수수료', '체크리스트', '조회', '시세 45만', '제시가 18만', '전체 초기화'],
+        en: ['run check', 'fees', 'checklist', 'links', 'market price 450000', 'asking price 180000', 'reset all'],
+        ja: ['診断を実行', '手数料', 'チェックリスト', '照会', '相場 45万', '提示価格 18万', '全リセット'],
+        zh: ['开始诊断', '手续费', '检查清单', '查询', '市价 45万', '报价 18万', '全部重置']
+      }
+    },
+    'char-counter': {
+      /* 글세 — 자체 인라인 음성 바(#btnDictate·#cmdIn 등)가 있어 공통 모듈은 UI를 만들지 않고,
+         아래 SPECIALS['char-counter']가 앱의 __CC_VOICE.run 으로 명령을 넘기는 어댑터만 둔다. */
+      mount: '#main', special: 'char-counter', nativeUi: true,
+      copy: ['#btnCopy', '#btnToneCopy', '#btnSumCopy', '#btnTableCopy'],
+      reset: { prefix: 'cc.' },
+      syn: [
+        { w: ['톤변환', '톤바꾸기', '톤', 'tone', 'トーン', '语气'], sel: '#qbTone' },
+        { w: ['3줄요약', '핵심요약', '요약', 'summary', '要約', '总结'], sel: '#qbSum' },
+        { w: ['목록으로', '글머리', 'bullets', '箇条書き', '转列表'], sel: '#qbList' },
+        { w: ['표로정리', '표만들기', 'table', '表に整理', '整理成表'], sel: '#qbTable' },
+        { w: ['찾기바꾸기', '찾기', 'find', '検索', '查找'], sel: '#qbFind' },
+        { w: ['상용구', 'phrases', '定型文', '常用语'], sel: '#qbPhr' },
+        { w: ['읽어주기', 'readaloud', '読み上げ', '朗读'], sel: '#qbTts' },
+        { w: ['한번에다듬기', '일괄다듬기', '전체다듬기', 'polishall', '一括添削', '一键润色'] },
+        { w: ['공백정리', '연속공백정리', 'extraspaces', '空白整理', '整理空格'], sel: '#btnSpaces' },
+        { w: ['빈줄정리', 'blanklines', '空行整理', '整理空行'], sel: '#btnBlanks' },
+        { w: ['일괄정리', '전체정리', 'tidy', '一括整理', '一键整理'] }
+      ],
+      ex: {
+        ko: ['한 번에 다듬기', '핵심 요약', '격식으로 바꿔', '읽어주기', '상용구 열기'],
+        en: ['polish all', 'key summary', 'make it formal', 'read aloud', 'quick phrases'],
+        ja: ['一括添削', '要約して', '正式にして', '読み上げ', '定型文'],
+        zh: ['一键润色', '总结一下', '改成正式语气', '朗读', '常用语']
+      }
+    },
     'board-games': {
       mode: 'fab', mount: 'body', special: 'board-games',
       settingsSel: ['#btnSettingsGame', '#btnSettingsHome'],
@@ -5121,6 +4982,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
           '<button type="button" class="vb-yes" id="vbYes"></button>' +
         '</div>' +
         '<p class="vb-modal-hint" id="vbModalH"></p>' +
+        '<button type="button" class="vb-modal-mic" id="vbModalMic">' + MIC_SVG + '<span id="vbModalMicT"></span></button>' +
       '</div>';
     D.body.appendChild(modalEl);
 
@@ -5142,6 +5004,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
     if (fab) fab.addEventListener('click', function () { if (state.open) closePanel(); else openPanel(); });
     $('vbYes').addEventListener('click', confirmYes);
     $('vbNo').addEventListener('click', confirmNo);
+    if ($('vbModalMic')) $('vbModalMic').addEventListener('click', onMic);
     modalEl.addEventListener('click', function (e) { if (e.target === modalEl) confirmNo(); });
     D.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
@@ -5257,6 +5120,8 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
     $('vbYes').textContent = T('confirmYes');
     $('vbNo').textContent = T('confirmNo');
     if ($('vbModalH')) $('vbModalH').textContent = T('confirmHint');
+    if ($('vbModalMicT')) $('vbModalMicT').textContent = T('modalMic');
+    if ($('vbModalMic')) $('vbModalMic').hidden = !voice.supported;
   }
 
   /* ---------- 음성 인식 ---------- */
@@ -5351,6 +5216,7 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
   /* ---------- 확인 모달 ---------- */
   function askConfirm(act, body, kind) {
     state.modal = { act: act, body: body || '', kind: kind || 'reset' };
+    if (!modalEl) { toast(T('confirmTitle')); return; } /* 자체 UI 앱(nativeUi): 확인 모달이 없으면 실행하지 않는다 */
     fillModal();
     modalEl.hidden = false;
     try { $('vbNo').focus(); } catch (e) {}
@@ -6185,6 +6051,21 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
     }
     return false;
   }
+  /* --- 글세(char-counter): 앱 자체 음성 명령(__CC_VOICE.run)으로 넘긴다 --- */
+  SPECIALS['char-counter'] = function (raw, s, c) {
+    var CC = W.__CC_VOICE;
+    if (!CC || typeof CC.run !== 'function') return false;
+    try { return CC.run(raw) === true; } catch (e) { return false; }
+  };
+  /* --- 중고거래 30초 감별기: 어느 탭에서든 '진단 실행' → 진단 탭으로 이동 후 진단 버튼 실행 --- */
+  SPECIALS['used-trade-guard'] = function (raw, s, c) {
+    if (!matchAny(c, W_RUN)) return false;
+    var sc = $('scDiag');
+    if (sc && sc.hidden) { var tb = D.querySelector('.tab[data-tab="diag"]'); if (tb) click(tb); }
+    setTimeout(function () { var el = $('btnDiag'); if (el) click(el); }, 140);
+    toast(T('runDone'));
+    return true;
+  };
   SPECIALS.crownReset = function () {
     var prefix = APP === 'crownfall' ? 'cf.' : (APP === 'stack-omok' ? 'so.' : 'sl.');
     clearKeys(function (k) { return k.indexOf(prefix) === 0 && k !== prefix + 'lang' && k !== prefix + 'theme'; });
@@ -6306,6 +6187,18 @@ window.PU_CFG={"app": "ybc", "asOf": "2026-12-18", "hide": ["#lang-switch", "#pm
     if (W.__VOICE_BOOTED) return;
     W.__VOICE_BOOTED = 1;
     MODE = (CFG.mode || A.mode || 'inline') === 'fab' ? 'fab' : 'inline';
+    if (A.nativeUi) {
+      /* 앱이 자체 음성 바를 이미 그린다(글세 등): 공통 UI를 만들지 않고 명령만 앱으로 넘긴다 */
+      state.lang = curLang();
+      state.theme = detectTheme();
+      voice.supported = !MINI && !!(W.SpeechRecognition || W.webkitSpeechRecognition);
+      W.__VOICE_API = {
+        run: function (raw, fromMic) { runVoiceCommand(raw, fromMic); },
+        open: function () {}, close: function () {}, supported: function () { return voice.supported; },
+        state: state, native: true
+      };
+      return;
+    }
     buildUI();
   }
   var MODE = 'inline';
