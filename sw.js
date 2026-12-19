@@ -1,6 +1,6 @@
 /* Service Worker — ybc (정적 에셋만 캐시 · 외부/동적 API는 캐시하지 않고 네트워크 통과) */
 'use strict';
-var VERSION = 'bg-pwa-ybc-20261216q-e81ed5d6';
+var VERSION = 'bg-pwa-ybc-20261219a-voice';
 var PRECACHE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener('install', function (e) {
