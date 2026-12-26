@@ -205,7 +205,13 @@
       "hf3": "OK",
       "hf1b": "앞으로 신청",
       "hf2b": "겹치면 이동",
-      "hf3b": "자동"
+      "hf3b": "자동",
+      "asof_warn": "⏳ 기준일로부터 {n}일 경과 — 최신 기준 확인 권장",
+      "asof_danger": "⚠️ 기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요",
+      "official_title": "공식 기관에서 바로 확인",
+      "official_aria": "공식 기관 링크",
+      "gov_youthcenter": "온통청년 — 청년정책 통합검색",
+      "gov_bokjiro": "복지로 — 복지급여 신청·확인"
     }
   },
   "en": {
@@ -414,7 +420,13 @@
       "hf3": "OK",
       "hf1b": "Apply later",
       "hf2b": "Overlap→move",
-      "hf3b": "Auto"
+      "hf3b": "Auto",
+      "asof_warn": "⏳ {n} days since the reference date — we recommend checking the latest figures",
+      "asof_danger": "⚠️ {n} days since the reference date — rules may have changed; please confirm on the official site",
+      "official_title": "Check directly with the official agency",
+      "official_aria": "Official agency links",
+      "gov_youthcenter": "Youth Center — youth policy search",
+      "gov_bokjiro": "Bokjiro — apply for and check welfare benefits"
     },
     "phrases": {
       "지금 중복": "Overlapping now",
@@ -1124,7 +1136,13 @@
       "hf3": "OK",
       "hf1b": "これから",
       "hf2b": "重複は移動",
-      "hf3b": "自動"
+      "hf3b": "自動",
+      "asof_warn": "⏳ 基準日から{n}日経過 — 最新の基準をご確認ください",
+      "asof_danger": "⚠️ 基準日から{n}日経過 — 規定変更の可能性が高いため、公式サイトで必ずご確認ください",
+      "official_title": "公式機関ですぐ確認",
+      "official_aria": "公式機関リンク",
+      "gov_youthcenter": "ユースセンター — 青年政策の統合検索",
+      "gov_bokjiro": "ボクジロ — 福祉給付の申請・確認"
     },
     "phrases": {
       "지금 중복": "現在重複",
@@ -1834,7 +1852,13 @@
       "hf3": "OK",
       "hf1b": "将申请",
       "hf2b": "重复则移动",
-      "hf3b": "自动"
+      "hf3b": "自动",
+      "asof_warn": "⏳ 距基准日已过 {n} 天 — 建议确认最新标准",
+      "asof_danger": "⚠️ 距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认",
+      "official_title": "前往官方机构直接确认",
+      "official_aria": "官方机构链接",
+      "gov_youthcenter": "青年中心 — 青年政策综合检索",
+      "gov_bokjiro": "Bokjiro 福利门户 — 福利补贴申请·查询"
     },
     "phrases": {
       "지금 중복": "目前重复",
